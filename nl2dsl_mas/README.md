@@ -1,54 +1,45 @@
-# Nl2DslMas Crew
+# Nl2DslMas 项目
 
-Welcome to the Nl2DslMas Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+欢迎来到 Nl2DslMas 智能体团队项目，项目主要由 [crewAI](https://crewai.com) 提供支持。
 
-## Installation
+## 安装
 
-Ensure you have Python >=3.10 <3.14 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
+确保您的系统已安装 `Python >=3.10 <3.14`。本项目使用 [UV](https://docs.astral.sh/uv/) 进行依赖管理和包处理，提供无缝的设置和执行体验。
 
-First, if you haven't already, install uv:
+首先，如果您尚未安装 uv，请先安装：
 
 ```bash
 pip install uv
 ```
 
-Next, navigate to your project directory and install the dependencies:
+接下来，导航到您的项目目录并安装依赖项：
 
-(Optional) Lock the dependencies and install them by using the CLI command:
+（可选）使用 CLI 命令锁定依赖项并安装：
 ```bash
 crewai install
 ```
-### Customizing
 
-**Add your `OPENAI_API_KEY` into the `.env` file**
+### 自定义
 
-- Modify `src/nl2dsl_mas/config/agents.yaml` to define your agents
-- Modify `src/nl2dsl_mas/config/tasks.yaml` to define your tasks
-- Modify `src/nl2dsl_mas/crew.py` to add your own logic, tools and specific args
-- Modify `src/nl2dsl_mas/main.py` to add custom inputs for your agents and tasks
+**将您的 `OPENAI_API_KEY` 添加到 `.env` 文件中**
 
-## Running the Project
+- 修改 `src/nl2dsl_mas/config/agents.yaml` 来定义您的智能体
+- 修改 `src/nl2dsl_mas/config/tasks.yaml` 来定义您的任务
+- 修改 `src/nl2dsl_mas/crew.py` 来添加您自己的逻辑、工具和特定参数
+- 修改 `src/nl2dsl_mas/main.py` 来为您的智能体和任务添加自定义输入
 
-To kickstart your crew of AI agents and begin task execution, run this from the root folder of your project:
+## 运行项目
+
+要启动您的 AI 智能体团队并开始任务执行，请从项目根文件夹运行以下命令：
 
 ```bash
 $ crewai run
 ```
 
-This command initializes the NL2DSL-MAS Crew, assembling the agents and assigning them tasks as defined in your configuration.
+此命令将初始化 NL2DSL-MAS 团队，组装智能体并根据您的配置分配任务。
 
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
+此示例未修改时，将运行一个关于 LLM 研究的报告，并在根文件夹中创建一个 `report.md` 文件来存储输出。
 
-## Understanding Your Crew
+## 了解 Crew
 
-The NL2DSL-MAS Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
-
-## Support
-
-For support, questions, or feedback regarding the Nl2DslMas Crew or crewAI.
-- Visit our [documentation](https://docs.crewai.com)
-- Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
-- [Join our Discord](https://discord.com/invite/X4JWnZnxPb)
-- [Chat with our docs](https://chatg.pt/DWjSBZn)
-
-Let's create wonders together with the power and simplicity of crewAI.
+NL2DSL-MAS 团队由多个 AI 智能体组成，每个智能体都有独特的角色、目标和工作。这些智能体在定义在 `config/tasks.yaml` 中的一系列任务上进行协作，利用它们的集体技能来实现复杂目标。`config/agents.yaml` 文件概述了团队中每个智能体的能力和配置。
