@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-测试ChromaDB搜索功能
+测试ChromaDB搜索功能  
 """
 
 import chromadb
@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 
 def test_chromadb():
-    """测试ChromaDB搜索功能"""
+    """测试ChromaDB搜索"""
     try:
         # 连接到ChromaDB
         client = chromadb.PersistentClient(path="./chroma_db")
