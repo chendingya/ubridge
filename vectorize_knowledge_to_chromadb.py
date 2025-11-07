@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# sentence_transformers无法安装
 """
 将knowledge_records.json中的知识向量化存储到ChromaDB
 """
