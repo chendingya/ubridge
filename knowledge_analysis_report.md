@@ -2,7 +2,7 @@
 
 ## 概述
 
-本报告总结了从 schemas 目录下 55 个 JSON Schema 文件中抽取的核心知识元素。通过使用 Python 脚本，我们成功分析了 Farris UI 组件库的完整结构。
+本报告总结了从 schemas 目录下 55 个 JSON Schema 文件中抽取的核心知识元素。通过使用 Python 脚本，成功分析了 Farris UI 组件库的完整结构。
 
 ## 统计摘要
 
