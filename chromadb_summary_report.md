@@ -1,7 +1,7 @@
 # ChromaDB向量化存储完成报告
 
 ## 任务概述
-成功将`knowledge_records.json`中的1338条Farris组件知识记录向量化存储到ChromaDB中。
+成功将`knowledge_records.json`中的1338条Farris组件知识记录向量化存储到ChromaDB。
 
 ## 执行结果
 
