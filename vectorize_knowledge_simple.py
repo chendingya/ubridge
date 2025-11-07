@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-简化版：将knowledge_records.json中的知识向量化存储到ChromaDB
 使用ChromaDB内置的嵌入函数
 """
 
