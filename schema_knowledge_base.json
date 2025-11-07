@@ -1,0 +1,6682 @@
+{
+  "summary": {
+    "total_schemas": 55,
+    "total_properties": 779,
+    "total_events": 2,
+    "data_types_used": [
+      "Array",
+      "Object",
+      "String",
+      "array",
+      "boolean",
+      "enum",
+      "events",
+      "function",
+      "number",
+      "obejct",
+      "object",
+      "ojbect",
+      "sting",
+      "string",
+      "切换标签页事件"
+    ],
+    "component_categories": {
+      "input_components": [
+        "button",
+        "button-edit",
+        "check-box",
+        "check-group",
+        "combo-list",
+        "combo-tree",
+        "date-picker",
+        "field-selector",
+        "form-group",
+        "input-group",
+        "item-collection-editor",
+        "lookup",
+        "number-range",
+        "number-spinner",
+        "radio-group",
+        "schema-editor",
+        "textarea",
+        "time-picker"
+      ],
+      "layout_components": [
+        "response-layout-editor-setting",
+        "response-layout-splitter",
+        "section",
+        "section-toolbar-item",
+        "splitter-pane",
+        "tab-page",
+        "tab-toolbar-item",
+        "tabs"
+      ],
+      "data_components": [
+        "data-grid",
+        "data-grid-column",
+        "list-nav",
+        "list-view",
+        "response-form-layout-setting",
+        "tree-grid",
+        "tree-grid-column",
+        "tree-view"
+      ],
+      "container_components": [
+        "drawer",
+        "external-container",
+        "fieldset",
+        "filter-bar-config",
+        "page-header",
+        "query-solution",
+        "query-solution-config"
+      ],
+      "editor_components": [
+        "code-editor",
+        "configuration-parameter-editor",
+        "events-editor",
+        "expression-editor",
+        "property-editor"
+      ],
+      "other_components": [
+        "Dragging Rules",
+        "component",
+        "filter-bar",
+        "html-template",
+        "menu-lookup",
+        "response-form",
+        "response-toolbar",
+        "response-toolbar-item",
+        "switch"
+      ]
+    }
+  },
+  "schemas": {
+    "button-edit.schema": {
+      "file_name": "button-edit.schema.json",
+      "basic_info": {
+        "title": "button-edit",
+        "description": "A Farris Input Component",
+        "$id": "https://farris-design.gitee.io/button-edit.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a Input Group"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of Input Group component",
+          "default": "button-edit"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "type": "object"
+        },
+        "disable": {
+          "type": "string",
+          "default": false
+        },
+        "editable": {
+          "type": "boolean",
+          "default": true
+        },
+        "enableLinkLabel": {
+          "type": "boolean",
+          "default": false
+        },
+        "label": {
+          "type": "string"
+        },
+        "lableWidth": {
+          "type": "number"
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "forcePlaceholder": {
+          "type": "boolean",
+          "default": false
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "require": {
+          "type": "boolean",
+          "default": false
+        },
+        "tabindex": {
+          "type": "number",
+          "default": -1
+        },
+        "textAlign": {
+          "type": "string",
+          "default": "left",
+          "enum": [
+            "left",
+            "middle",
+            "right"
+          ]
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "onBlur": {
+          "type": "string"
+        },
+        "onClickLinkLabel": {
+          "type": "sting"
+        },
+        "autoComplete": {
+          "type": "boolean",
+          "default": false
+        },
+        "buttonContent": {
+          "type": "string"
+        },
+        "enableClear": {
+          "type": "boolean",
+          "default": true
+        },
+        "inputType": {
+          "type": "string",
+          "default": "text",
+          "enum": [
+            "text",
+            "tag"
+          ]
+        },
+        "multiSelect": {
+          "type": "boolean",
+          "default": false
+        },
+        "popup": {
+          "type": "object",
+          "properties": {
+            "footerButtons": {
+              "type": "array"
+            },
+            "height": {
+              "type": "number",
+              "default": 600
+            },
+            "dataMapping": {
+              "type": "object"
+            },
+            "contents": {
+              "type": "array"
+            },
+            "showMaxButton": {
+              "type": "boolean",
+              "default": true
+            },
+            "showCloseButton": {
+              "type": "boolean",
+              "default": true
+            },
+            "showFooter": {
+              "type": "boolean",
+              "default": true
+            },
+            "title": {
+              "type": "string"
+            },
+            "width": {
+              "type": "number",
+              "default": 800
+            }
+          }
+        },
+        "popupClass": {
+          "type": "sting"
+        },
+        "separator": {
+          "type": "string",
+          "default": ","
+        },
+        "showButtonWhenDisabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "wrapText": {
+          "type": "boolean",
+          "default": false
+        },
+        "onClear": {
+          "type": "string"
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "number",
+        "object",
+        "sting",
+        "string"
+      ],
+      "property_count": 29,
+      "required_count": 2,
+      "has_events": false
+    },
+    "button.schema": {
+      "file_name": "button.schema.json",
+      "basic_info": {
+        "title": "button",
+        "description": "按钮组件",
+        "$id": "https://farris-design.gitee.io/button.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "按钮组件的唯一标识"
+        },
+        "type": {
+          "type": "string",
+          "description": "按钮组件的类型标识",
+          "default": "button"
+        },
+        "appearance": {
+          "type": "object",
+          "description": "按钮组件的外观样式",
+          "properties": {
+            "class": {
+              "type": "string",
+              "description": "按钮组件的类名"
+            },
+            "style": {
+              "type": "string",
+              "description": "按钮组件的样式"
+            }
+          }
+        },
+        "disable": {
+          "type": "string",
+          "description": "按钮组件的禁用状态",
+          "default": false
+        },
+        "text": {
+          "type": "string",
+          "description": "按钮组件的文本"
+        },
+        "textAlign": {
+          "type": "string",
+          "description": "按钮组件的文本对齐方式",
+          "default": "left",
+          "enum": [
+            "left",
+            "middle",
+            "right"
+          ]
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "按钮组件的可见状态",
+          "default": true
+        },
+        "onClick": {
+          "type": "sting",
+          "description": "按钮组件的点击事件"
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "object",
+        "sting",
+        "string"
+      ],
+      "property_count": 8,
+      "required_count": 2,
+      "has_events": false
+    },
+    "check-group.schema": {
+      "file_name": "check-group.schema.json",
+      "basic_info": {
+        "title": "check-group",
+        "description": "A Farris Input Component",
+        "$id": "https://farris-design.gitee.io/check-box.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a check box"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of check box component",
+          "default": "check-group"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "type": "object"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "textField": {
+          "type": "string",
+          "default": "name"
+        },
+        "valueField": {
+          "type": "string",
+          "default": "value"
+        },
+        "dataSourceType": {
+          "type": "string",
+          "default": "static"
+        },
+        "data": {
+          "type": "array"
+        },
+        "bindDataSource": {
+          "type": "string"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "tabindex": {
+          "type": "number",
+          "default": -1
+        },
+        "separator": {
+          "type": "string",
+          "default": ","
+        },
+        "name": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        },
+        "direction": {
+          "type": "string",
+          "default": "horizontal"
+        }
+      },
+      "constraints": {
+        "required": [
+          "type"
+        ],
+        "ignore": [
+          "id",
+          "appearance",
+          "binding",
+          "visible"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "array",
+        "boolean",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 16,
+      "required_count": 1,
+      "has_events": false
+    },
+    "checkbox.schema": {
+      "file_name": "checkbox.schema.json",
+      "basic_info": {
+        "title": "check-box",
+        "description": "A Farris Input Component",
+        "$id": "https://farris-design.gitee.io/check-box.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a check box"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of check box component",
+          "default": "check-box"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "type": "object"
+        },
+        "disabled": {
+          "type": "string",
+          "default": false
+        },
+        "editable": {
+          "type": "boolean",
+          "default": true
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "tabindex": {
+          "type": "number",
+          "default": -1
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "constraints": {
+        "required": [
+          "type"
+        ],
+        "ignore": [
+          "id",
+          "appearance",
+          "binding",
+          "visible"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 13,
+      "required_count": 1,
+      "has_events": false
+    },
+    "code-editor.schema": {
+      "file_name": "code-editor.schema.json",
+      "basic_info": {
+        "title": "code-editor",
+        "description": "A Farris Code Editor Component",
+        "$id": "https://farris-design.gitee.io/code-editor.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a Code Editor"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of Code Editor component",
+          "default": "code-editor"
+        },
+        "language": {
+          "type": "string",
+          "default": "json"
+        },
+        "theme": {
+          "type": "string",
+          "default": "vs-dark"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "monacoEditorOptions": {
+          "type": "object"
+        },
+        "configPath": {
+          "type": "string",
+          "default": "assets/monaco-editor.config.json"
+        },
+        "modalTitle": {
+          "type": "string"
+        },
+        "onSubmitModal": {
+          "type": "function",
+          "default": null
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "function",
+        "object",
+        "string"
+      ],
+      "property_count": 9,
+      "required_count": 2,
+      "has_events": false
+    },
+    "combo-list.schema": {
+      "file_name": "combo-list.schema.json",
+      "basic_info": {
+        "title": "combo-list",
+        "description": "A Farris Input Component",
+        "$id": "https://farris-design.gitee.io/combo-list.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a combo list"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of number combo list component",
+          "default": "combo-list"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "type": "object"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "enableClear": {
+          "type": "boolean",
+          "default": false
+        },
+        "editable": {
+          "type": "boolean",
+          "default": false
+        },
+        "enableLinkLabel": {
+          "type": "boolean",
+          "default": false
+        },
+        "label": {
+          "type": "string"
+        },
+        "lableWidth": {
+          "type": "number"
+        },
+        "placeholder": {
+          "type": "string",
+          "default": "请选择"
+        },
+        "idField": {
+          "type": "string",
+          "default": "id"
+        },
+        "valueField": {
+          "type": "string",
+          "default": "id"
+        },
+        "titleField": {
+          "type": "string",
+          "default": "name"
+        },
+        "textField": {
+          "type": "string",
+          "default": "name"
+        },
+        "dataSourceType": {
+          "type": "string",
+          "default": "static"
+        },
+        "data": {
+          "type": "array"
+        },
+        "remote": {
+          "type": "string"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        },
+        "tabindex": {
+          "type": "number",
+          "default": -1
+        },
+        "textAlign": {
+          "type": "string",
+          "default": "left",
+          "enum": [
+            "left",
+            "middle",
+            "right"
+          ]
+        },
+        "multiSelect": {
+          "type": "boolean",
+          "default": false
+        },
+        "maxLength": {
+          "type": "number",
+          "default": null
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "onBlur": {
+          "type": "string"
+        },
+        "onClickLinkLabel": {
+          "type": "sting"
+        },
+        "maxHeight": {
+          "type": "number",
+          "default": 350
+        },
+        "minPanelWidth": {
+          "type": "number",
+          "default": 160
+        },
+        "popupOnClick": {
+          "type": "boolean",
+          "default": true
+        },
+        "separator": {
+          "type": "string",
+          "default": ","
+        }
+      },
+      "constraints": {
+        "required": [
+          "type"
+        ],
+        "ignore": [
+          "id",
+          "appearance",
+          "binding",
+          "visible"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "array",
+        "boolean",
+        "number",
+        "object",
+        "sting",
+        "string"
+      ],
+      "property_count": 31,
+      "required_count": 1,
+      "has_events": false
+    },
+    "combo-tree.schema": {
+      "file_name": "combo-tree.schema.json",
+      "basic_info": {
+        "title": "combo-tree",
+        "description": "A Farris Input Component",
+        "$id": "https://farris-design.gitee.io/combo-list.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a combo list"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of number combo list component",
+          "default": "combo-tree"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "type": "object"
+        },
+        "editable": {
+          "type": "boolean",
+          "default": true
+        },
+        "enableLinkLabel": {
+          "type": "boolean",
+          "default": false
+        },
+        "label": {
+          "type": "string"
+        },
+        "lableWidth": {
+          "type": "number"
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "valueField": {
+          "type": "string",
+          "default": "id"
+        },
+        "titleField": {
+          "type": "string",
+          "default": "name"
+        },
+        "textField": {
+          "type": "string",
+          "default": "name"
+        },
+        "data": {
+          "type": "array"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        },
+        "tabindex": {
+          "type": "number",
+          "default": -1
+        },
+        "textAlign": {
+          "type": "string",
+          "default": "left",
+          "enum": [
+            "left",
+            "middle",
+            "right"
+          ]
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "onBlur": {
+          "type": "string"
+        },
+        "onClickLinkLabel": {
+          "type": "sting"
+        },
+        "formatter": {
+          "type": "object",
+          "default": null
+        },
+        "customRowStatus": {
+          "type": "object",
+          "default": null
+        },
+        "minPanelWidth": {
+          "type": "number",
+          "default": 160
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "array",
+        "boolean",
+        "number",
+        "object",
+        "sting",
+        "string"
+      ],
+      "property_count": 23,
+      "required_count": 2,
+      "has_events": false
+    },
+    "component.schema": {
+      "file_name": "component.schema.json",
+      "basic_info": {
+        "title": "component",
+        "description": "A Farris Visual Component",
+        "$id": "https://farris-design.gitee.io/component.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a component"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of component",
+          "default": "component"
+        },
+        "componentType": {
+          "type": "string",
+          "description": "The type string of component"
+        },
+        "viewModel": {
+          "type": "string",
+          "description": "The viewModel string of component"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "contents": {
+          "type": "array"
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "onInit": {
+          "type": "string",
+          "description": "初始化事件"
+        },
+        "onAfterViewInit": {
+          "type": "string",
+          "description": "视图初始化后事件"
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type",
+          "contents"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "array",
+        "boolean",
+        "object",
+        "string"
+      ],
+      "property_count": 9,
+      "required_count": 3,
+      "has_events": false
+    },
+    "configuration-parameter-editor.schema": {
+      "file_name": "configuration-parameter-editor.schema.json",
+      "basic_info": {
+        "title": "configuration-parameter-editor",
+        "description": "A Farris Component",
+        "$id": "https://farris-design.gitee.io/configuration-parameter-editor.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The type string of configuration-parameter-editor",
+          "default": "configuration-parameter-editor"
+        },
+        "parameterDescriptors": {
+          "type": "array",
+          "description": "Description of parameters to be configured"
+        },
+        "formContextData": {
+          "type": "object",
+          "description": "Form context data"
+        },
+        "beforeOpen": {
+          "type": "function",
+          "description": "Before opening the configuration dialog, the callback function is executed",
+          "default": null
+        }
+      },
+      "constraints": {},
+      "events": {},
+      "data_types": [
+        "array",
+        "function",
+        "object",
+        "string"
+      ],
+      "property_count": 4,
+      "required_count": 0,
+      "has_events": false
+    },
+    "data-grid-column.schema": {
+      "file_name": "data-grid-column.schema.json",
+      "basic_info": {
+        "title": "data-grid-column",
+        "description": "A Farris data-grid-column Component",
+        "$id": "https://farris-design.gitee.io/data-grid-column.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a data-grid-column"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of data-grid-column component",
+          "default": "data-grid-column"
+        },
+        "allowGrouping": {
+          "type": "boolean",
+          "default": true
+        },
+        "colspan": {
+          "type": "number"
+        },
+        "dataType": {
+          "type": "string"
+        },
+        "editor": {
+          "type": "obejct"
+        },
+        "field": {
+          "type": "string"
+        },
+        "filterable": {
+          "type": "boolean",
+          "default": true
+        },
+        "fixed": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "align": {
+          "type": "enum",
+          "default": "left",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "halign": {
+          "type": "enum",
+          "default": "left",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": true
+        },
+        "resizable": {
+          "type": "boolean",
+          "default": true
+        },
+        "rowspan": {
+          "type": "number"
+        },
+        "showTips": {
+          "type": "boolean",
+          "default": true
+        },
+        "sort": {
+          "type": "string",
+          "default": "none",
+          "enum": [
+            "asc",
+            "desc",
+            "none"
+          ]
+        },
+        "sortable": {
+          "type": "boolean",
+          "default": true
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "tipMode": {
+          "type": "string",
+          "enum": [
+            "allways",
+            "auto"
+          ]
+        },
+        "valign": {
+          "type": "enum",
+          "default": "middle",
+          "enum": [
+            "top",
+            "middle",
+            "bottom"
+          ]
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "width": {
+          "type": "number",
+          "default": 120
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "enum",
+        "number",
+        "obejct",
+        "object",
+        "string"
+      ],
+      "property_count": 23,
+      "required_count": 2,
+      "has_events": false
+    },
+    "data-grid.schema": {
+      "file_name": "data-grid.schema.json",
+      "basic_info": {
+        "title": "data-grid",
+        "description": "A Farris Data Grid Component",
+        "$id": "https://farris-design.gitee.io/data-grid.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a Input Group"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of Input Group component",
+          "default": "data-grid"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "fit": {
+          "type": "boolean",
+          "default": false
+        },
+        "showStripe": {
+          "type": "boolean",
+          "default": true
+        },
+        "showBorder": {
+          "type": "boolean",
+          "default": false
+        },
+        "showSetting": {
+          "type": "boolean",
+          "default": false
+        },
+        "size": {
+          "type": "object",
+          "default": null,
+          "properties": {
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            }
+          }
+        },
+        "dataSource": {
+          "type": "string"
+        },
+        "columns": {
+          "type": "array"
+        },
+        "identifyField": {
+          "type": "string"
+        },
+        "editable": {
+          "type": "boolean",
+          "default": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "fieldEditable": {
+          "type": "boolean",
+          "description": "是否可编辑",
+          "default": false
+        },
+        "cell": {
+          "type": "object",
+          "properties": {
+            "highlightFocusingCell": {
+              "type": "boolean",
+              "default": false
+            },
+            "mergeCell": {
+              "type": "boolean",
+              "default": false
+            },
+            "showEditableIcon": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "column": {
+          "type": "object",
+          "properties": {
+            "fitColumns": {
+              "type": "boolean",
+              "default": false
+            },
+            "fitMode": {
+              "type": "string",
+              "default": "average"
+            },
+            "groups": {
+              "type": "array"
+            },
+            "reorderColumn": {
+              "type": "boolean",
+              "description": "Enable to drag column to reorder",
+              "default": false
+            },
+            "resizeColumn": {
+              "type": "boolean",
+              "default": true
+            },
+            "resizeColumnOnDoubleClick": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        "command": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            },
+            "commands": {
+              "type": "array"
+            },
+            "commandColumnWidth": {
+              "type": "number",
+              "default": 120
+            },
+            "onClickDeleteCommand": {
+              "type": "string"
+            },
+            "onClickEditCommand": {
+              "type": "string"
+            }
+          }
+        },
+        "contextMenu": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "customizaiton": {
+          "type": "object",
+          "properties": {
+            "enableScheme": {
+              "type": "boolean",
+              "default": false
+            },
+            "enableSetting": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "edit": {
+          "type": "obejct"
+        },
+        "filter": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            },
+            "filterStyle": {
+              "type": "string",
+              "default": "filter-column",
+              "enum": [
+                "filter-column",
+                "filter-row"
+              ]
+            },
+            "mode": {
+              "type": "string",
+              "default": "server",
+              "enum": [
+                "client",
+                "server"
+              ]
+            },
+            "showSummary": {
+              "type": "boolean",
+              "default": true
+            },
+            "onFilterChange": {
+              "type": "string"
+            }
+          }
+        },
+        "footer": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            },
+            "customFooterStyle": {
+              "type": "object"
+            },
+            "footerDataCommand": {
+              "type": "string"
+            },
+            "footerDataFrom": {
+              "type": "string",
+              "default": "client"
+            },
+            "footerHeight": {
+              "type": "number",
+              "default": 29
+            },
+            "footerPosition": {
+              "type": "string",
+              "default": "bottom"
+            },
+            "footerTemplate": {
+              "type": "string"
+            }
+          }
+        },
+        "group": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            },
+            "customGroupRow": {
+              "type": "object"
+            },
+            "customGroupRowStyle": {
+              "type": "obejct"
+            },
+            "customSummaryStyle": {
+              "type": "obejct"
+            },
+            "groupColSpan": {
+              "type": "number",
+              "default": 1
+            },
+            "groupFields": {
+              "type": "array"
+            },
+            "showGroupedColumn": {
+              "type": "boolean",
+              "default": true
+            },
+            "showGroupPanel": {
+              "type": "boolean",
+              "default": false
+            },
+            "showSummary": {
+              "type": "boolean",
+              "default": false
+            },
+            "summaryPosition": {
+              "type": "string",
+              "default": "separate",
+              "enum": [
+                "separate",
+                "merge-to-group"
+              ]
+            },
+            "disableGroupOnEditing": {
+              "type": "boolean",
+              "default": true
+            },
+            "expandGroupRows": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        "header": {
+          "type": "object",
+          "properties": {
+            "wrapHeadings": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "pagination": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            },
+            "disablePagination": {
+              "type": "string"
+            },
+            "contentTemplate": {
+              "type": "string"
+            },
+            "index": {
+              "type": "number",
+              "default": 1
+            },
+            "mode": {
+              "type": "enum",
+              "default": "server",
+              "enum": [
+                "server",
+                "client"
+              ]
+            },
+            "showGoto": {
+              "type": "boolean",
+              "default": false
+            },
+            "showIndex": {
+              "type": "boolean",
+              "default": true
+            },
+            "showLimits": {
+              "type": "boolean",
+              "default": false
+            },
+            "showPageInfo": {
+              "type": "boolean",
+              "default": true
+            },
+            "size": {
+              "type": "number",
+              "default": 20
+            },
+            "sizeLimits": {
+              "type": "array",
+              "default": [
+                10,
+                20,
+                30,
+                50,
+                100
+              ]
+            },
+            "onPageChange": {
+              "type": "string"
+            },
+            "onPageSizeChange": {
+              "type": "string"
+            }
+          }
+        },
+        "row": {
+          "type": "object",
+          "properties": {
+            "customRowStyle": {
+              "type": "object"
+            },
+            "disable": {
+              "type": "obejct"
+            },
+            "height": {
+              "type": "number",
+              "default": 30
+            },
+            "showHovering": {
+              "type": "boolean",
+              "default": true
+            },
+            "wrapContent": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "rowNumber": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": true
+            },
+            "heading": {
+              "type": "string",
+              "default": "序号"
+            },
+            "width": {
+              "type": "number",
+              "default": 36
+            },
+            "showEllipsis": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        "onClickRow": {
+          "type": "string",
+          "description": "行点击事件"
+        },
+        "onSelectionChange": {
+          "type": "string",
+          "description": "行切换事件"
+        },
+        "onPageIndexChanged": {
+          "type": "string",
+          "description": "切换页码事件"
+        },
+        "onPageSizeChanged": {
+          "type": "string",
+          "description": "分页条数变化事件"
+        },
+        "selection": {
+          "type": "object",
+          "properties": {
+            "enableSelectRow": {
+              "type": "boolean",
+              "description": "允许选中行",
+              "default": true
+            },
+            "enable": {
+              "type": "boolean",
+              "default": true
+            },
+            "checkOnSelect": {
+              "type": "boolean",
+              "default": false
+            },
+            "clearSelectionOnEmpty": {
+              "type": "boolean",
+              "default": true
+            },
+            "customSelectionItem": {
+              "type": "object"
+            },
+            "focusSelection": {
+              "type": "string",
+              "default": "current",
+              "enum": [
+                "current",
+                "all"
+              ]
+            },
+            "keepSelectingOnClick": {
+              "type": "boolean",
+              "default": true
+            },
+            "keepSelectingOnPaging": {
+              "type": "boolean",
+              "default": true
+            },
+            "multiSelect": {
+              "type": "boolean",
+              "default": false
+            },
+            "selectionMode": {
+              "type": "string",
+              "default": "default"
+            },
+            "selectOnCheck": {
+              "type": "boolean",
+              "default": false
+            },
+            "selectOnEditing": {
+              "type": "boolean",
+              "default": false
+            },
+            "showCheckbox": {
+              "type": "boolean",
+              "default": false
+            },
+            "showSelectAll": {
+              "type": "boolean",
+              "default": false
+            },
+            "showSelection": {
+              "type": "boolean",
+              "default": false
+            },
+            "onBeforeSelect": {
+              "type": "string"
+            },
+            "onBeforeUnCheck": {},
+            "onBeforeUnSelect": {
+              "type": "string"
+            },
+            "onCheckAll": {
+              "type": "string"
+            },
+            "onChecked": {
+              "type": "string"
+            },
+            "onSelectionChange": {
+              "type": "string"
+            },
+            "onUnCheckAll": {
+              "type": "string"
+            },
+            "onUnChecked": {
+              "type": "string"
+            },
+            "onCheckedChange": {
+              "type": "string"
+            }
+          }
+        },
+        "sort": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            },
+            "fields": {
+              "type": "array"
+            },
+            "mode": {
+              "type": "string",
+              "default": "client",
+              "enum": [
+                "client",
+                "server"
+              ]
+            },
+            "multiSort": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            },
+            "customSummaryStyle": {
+              "type": "object"
+            },
+            "groupFields": {
+              "type": "array"
+            },
+            "mode": {
+              "type": "string",
+              "default": "client",
+              "enum": [
+                "client",
+                "server"
+              ]
+            },
+            "position": {
+              "type": "boolean",
+              "default": "bottom",
+              "enum": [
+                "bottom",
+                "top",
+                "both"
+              ]
+            }
+          }
+        },
+        "toolbar": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "visualization": {}
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type",
+          "columns"
+        ]
+      },
+      "events": {
+        "onClickRow": "行点击事件",
+        "onSelectionChange": "行切换事件",
+        "onPageIndexChanged": "切换页码事件",
+        "onPageSizeChanged": "分页条数变化事件"
+      },
+      "data_types": [
+        "array",
+        "boolean",
+        "obejct",
+        "object",
+        "string"
+      ],
+      "property_count": 37,
+      "required_count": 3,
+      "has_events": true
+    },
+    "date-picker.schema": {
+      "file_name": "date-picker.schema.json",
+      "basic_info": {
+        "title": "date-picker",
+        "description": "A Farris Input Component",
+        "$id": "https://farris-design.gitee.io/date-picker.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for date picker"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of date picker",
+          "default": "date-picker"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "type": "object"
+        },
+        "disabled": {
+          "type": "string",
+          "default": false
+        },
+        "editable": {
+          "type": "boolean",
+          "default": false
+        },
+        "placeholder": {
+          "type": "string",
+          "default": "请选择日期"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        },
+        "tabindex": {
+          "type": "number",
+          "default": -1
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "displayFormat": {
+          "type": "enum",
+          "default": "yyyy-MM-dd"
+        },
+        "valueFormat": {
+          "type": "enum",
+          "default": "yyyy-MM-dd"
+        },
+        "maxDate": {
+          "type": "string"
+        },
+        "minDate": {
+          "type": "string"
+        },
+        "showTime": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "constraints": {
+        "required": [
+          "type"
+        ],
+        "ignore": [
+          "id",
+          "appearance",
+          "binding",
+          "visible"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "enum",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 16,
+      "required_count": 1,
+      "has_events": false
+    },
+    "drag-drop-rules.schema": {
+      "file_name": "drag-drop-rules.schema.json",
+      "basic_info": {
+        "title": "Dragging Rules",
+        "description": "The rules of designer canvas",
+        "$id": "https://farris-design.gitee.io/dragging-rules.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "f-page": {
+          "type": "object",
+          "description": "The root class of page designed by farris.",
+          "properties": {
+            "contents": {
+              "type": "object",
+              "properties": {
+                "f-page-header": {
+                  "type": "string",
+                  "description": "The class of page header designed by farris."
+                },
+                "f-page-main": {
+                  "type": "object",
+                  "description": "The class of page body designed by farris.",
+                  "properties": {
+                    "contents": {
+                      "type": "object",
+                      "properties": {
+                        "f-struct-like-card": {
+                          "type": "object",
+                          "properties": {
+                            "contents": {
+                              "type": "object",
+                              "properties": {
+                                "f-struct-form": {
+                                  "type": "object",
+                                  "description": "The class of form component which has a hierarchical structure of component -> section -> respnse-form.",
+                                  "properties": {
+                                    "contents": {
+                                      "type": "object",
+                                      "properties": {
+                                        "f-section-form": {
+                                          "type": "object",
+                                          "description": "The class of section which has wrapped a reponse-form component.",
+                                          "properties": {
+                                            "contents": {
+                                              "type": "object",
+                                              "properties": {
+                                                "f-form-layout": {
+                                                  "type": "object",
+                                                  "description": "The class of reponse form",
+                                                  "properties": {
+                                                    "rules": {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "canAccept": {
+                                                          "type": "boolean"
+                                                        },
+                                                        "fixed": {
+                                                          "type": "boolean"
+                                                        },
+                                                        "hidePadding": {
+                                                          "type": "boolean"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "rules": {
+                                              "type": "object",
+                                              "properties": {
+                                                "canAccept": {
+                                                  "type": "boolean"
+                                                },
+                                                "fixed": {
+                                                  "type": "boolean"
+                                                },
+                                                "hidePadding": {
+                                                  "type": "boolean"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "rules": {
+                                      "type": "object",
+                                      "properties": {
+                                        "canAccept": {
+                                          "type": "boolean"
+                                        },
+                                        "fixed": {
+                                          "type": "boolean"
+                                        },
+                                        "hidePadding": {
+                                          "type": "boolean"
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "f-struct-wrapper": {
+                                  "type": "object",
+                                  "properties": {
+                                    "contents": {
+                                      "type": "object",
+                                      "properties": {
+                                        "f-section-tabs": {
+                                          "type": "object",
+                                          "description": "The class of section which has wrapped sub-grid tabs.",
+                                          "properties": {
+                                            "contents": {
+                                              "type": "object",
+                                              "properties": {
+                                                "f-tabs-in-card": {
+                                                  "type": "object",
+                                                  "description": "The class of tabs which contains sub-grid.",
+                                                  "properties": {
+                                                    "contents": {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "f-struct-data-grid-in-card": {
+                                                          "type": "object",
+                                                          "description": "The class of sub-grid component",
+                                                          "properties": {
+                                                            "contents": {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "f-grid-is-sub": {
+                                                                  "type": "object",
+                                                                  "description": "The class of sub-grid",
+                                                                  "properties": {
+                                                                    "rules": {
+                                                                      "type": "object",
+                                                                      "properties": {
+                                                                        "canAccept": {
+                                                                          "type": "boolean"
+                                                                        },
+                                                                        "fixed": {
+                                                                          "type": "boolean"
+                                                                        },
+                                                                        "hidePadding": {
+                                                                          "type": "boolean"
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            },
+                                                            "rules": {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "canAccept": {
+                                                                  "type": "boolean"
+                                                                },
+                                                                "fixed": {
+                                                                  "type": "boolean"
+                                                                },
+                                                                "hidePadding": {
+                                                                  "type": "boolean"
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "rules": {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "canAccept": {
+                                                          "type": "boolean"
+                                                        },
+                                                        "fixed": {
+                                                          "type": "boolean"
+                                                        },
+                                                        "hidePadding": {
+                                                          "type": "boolean"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "rules": {
+                                              "type": "object",
+                                              "properties": {
+                                                "canAccept": {
+                                                  "type": "boolean"
+                                                },
+                                                "fixed": {
+                                                  "type": "boolean"
+                                                },
+                                                "hidePadding": {
+                                                  "type": "boolean"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "f-section-in-main": {
+                                          "type": "object",
+                                          "description": "The class of section which has wrapped a reponse-form component.",
+                                          "properties": {
+                                            "rules": {
+                                              "type": "object",
+                                              "properties": {
+                                                "canAccept": {
+                                                  "type": "boolean"
+                                                },
+                                                "fixed": {
+                                                  "type": "boolean"
+                                                },
+                                                "hidePadding": {
+                                                  "type": "boolean"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "rules": {
+                                      "type": "object",
+                                      "properties": {
+                                        "canAccept": {
+                                          "type": "boolean"
+                                        },
+                                        "fixed": {
+                                          "type": "boolean"
+                                        },
+                                        "hidePadding": {
+                                          "type": "boolean"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "rules": {
+                              "type": "object",
+                              "properties": {
+                                "canAccept": {
+                                  "type": "boolean"
+                                },
+                                "fixed": {
+                                  "type": "boolean"
+                                },
+                                "hidePadding": {
+                                  "type": "object"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "f-struct-data-grid": {
+                          "type": "object",
+                          "properties": {
+                            "rules": {
+                              "type": "object",
+                              "properties": {
+                                "canAccept": {
+                                  "type": "object"
+                                },
+                                "fixed": {
+                                  "type": "boolean"
+                                },
+                                "hidePadding": {
+                                  "type": "boolean"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "f-page-main-content": {
+                          "type": "object",
+                          "properties": {
+                            "contents": {
+                              "type": "object",
+                              "properties": {
+                                "f-page-content-nav": {
+                                  "type": "object",
+                                  "properties": {
+                                    "contents": {
+                                      "type": "object",
+                                      "properties": {
+                                        "f-struct-data-grid-in-nav": {
+                                          "type": "object",
+                                          "properties": {
+                                            "contents": {
+                                              "type": "object",
+                                              "properties": {
+                                                "f-page-content-nav-extend": {
+                                                  "type": "object"
+                                                },
+                                                "f-section-in-nav": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "rules": {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "canAccept": {
+                                                          "type": "boolean"
+                                                        },
+                                                        "fixed": {
+                                                          "type": "boolean"
+                                                        },
+                                                        "hidePadding": {
+                                                          "type": "boolean"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "rules": {
+                                              "type": "object",
+                                              "properties": {
+                                                "canAccept": {
+                                                  "type": "boolean"
+                                                },
+                                                "fixed": {
+                                                  "type": "boolean"
+                                                },
+                                                "hidePadding": {
+                                                  "type": "boolean"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "f-page-content-main": {
+                                  "type": "object"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "f-page-content": {
+                          "type": "object",
+                          "properties": {
+                            "contents": {
+                              "type": "object",
+                              "properties": {
+                                "f-page-content-nav": {
+                                  "type": "object",
+                                  "properties": {
+                                    "contents": {
+                                      "type": "object",
+                                      "properties": {
+                                        "f-list-nav": {
+                                          "type": "object"
+                                        },
+                                        "f-list-nav-left": {
+                                          "type": "object"
+                                        },
+                                        "f-struct-data-grid-in-nav": {
+                                          "type": "object",
+                                          "properties": {
+                                            "contents": {
+                                              "type": "object",
+                                              "properties": {
+                                                "f-section-form": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "rules": {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "canAccept": {
+                                                          "type": "boolean"
+                                                        },
+                                                        "fixed": {
+                                                          "type": "boolean"
+                                                        },
+                                                        "hidePadding": {
+                                                          "type": "boolean"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "f-section-grid": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "rules": {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "canAccept": {
+                                                          "type": "boolean"
+                                                        },
+                                                        "fixed": {
+                                                          "type": "boolean"
+                                                        },
+                                                        "hidePadding": {
+                                                          "type": "boolean"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "rules": {
+                                              "type": "object",
+                                              "properties": {
+                                                "canAccept": {
+                                                  "type": "boolean"
+                                                },
+                                                "fixed": {
+                                                  "type": "boolean"
+                                                },
+                                                "hidePadding": {
+                                                  "type": "boolean"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "f-page-content-main": {
+                                  "type": "object",
+                                  "properties": {
+                                    "rules": {
+                                      "type": "object",
+                                      "properties": {
+                                        "canAccept": {
+                                          "type": "boolean"
+                                        },
+                                        "fixed": {
+                                          "type": "boolean"
+                                        },
+                                        "hidePadding": {
+                                          "type": "boolean"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "rules": {
+                              "type": "object",
+                              "properties": {
+                                "canAccept": {
+                                  "type": "boolean"
+                                },
+                                "fixed": {
+                                  "type": "boolean"
+                                },
+                                "hidePadding": {
+                                  "type": "boolean"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "rules": {
+                      "type": "object",
+                      "properties": {
+                        "canAccept": {
+                          "type": "object"
+                        },
+                        "fixed": {
+                          "type": "boolean"
+                        },
+                        "hidePadding": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  }
+                },
+                "f-page-footer": {
+                  "type": "string",
+                  "description": "The class of page footer designed by farris."
+                }
+              }
+            },
+            "rules": {
+              "type": "object",
+              "properties": {
+                "canAccept": {
+                  "type": "boolean"
+                },
+                "fixed": {
+                  "type": "boolean"
+                },
+                "hidePadding": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        },
+        "f-page-is-managelist": {
+          "type": "string",
+          "description": "The root class of mangement list page."
+        },
+        "f-page-card": {
+          "type": "object"
+        },
+        "f-page-is-mainsubcard": {
+          "type": "object"
+        }
+      },
+      "constraints": {},
+      "events": {},
+      "data_types": [
+        "object",
+        "string"
+      ],
+      "property_count": 4,
+      "required_count": 0,
+      "has_events": false
+    },
+    "drawer.schema": {
+      "file_name": "drawer.schema.json",
+      "basic_info": {
+        "title": "drawer",
+        "description": "A Farris Component",
+        "$id": "https://farris-design.gitee.io/drawer.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for drawer"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of drawer",
+          "default": "drawer"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "title": {
+          "type": "string",
+          "default": "标题"
+        },
+        "position": {
+          "type": "string",
+          "default": "right"
+        },
+        "width": {
+          "type": "number"
+        },
+        "showMask": {
+          "type": "boolean",
+          "default": true
+        },
+        "toolbar": {
+          "type": "object",
+          "properties": {
+            "appearance": {
+              "type": "object",
+              "properties": {
+                "class": {
+                  "type": "string",
+                  "default": "col-3"
+                }
+              }
+            },
+            "id": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "default": "response-toolbar"
+            },
+            "alignment": {
+              "type": "string",
+              "description": "The alignment of Response Toolbar Button.",
+              "default": "right"
+            },
+            "buttons": {
+              "type": "array",
+              "description": "The items of Response Toolbar."
+            }
+          }
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type",
+          "contents"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 9,
+      "required_count": 3,
+      "has_events": false
+    },
+    "events-editor.schema": {
+      "file_name": "events-editor.schema.json",
+      "basic_info": {
+        "title": "events-editor",
+        "description": "A Farris Component",
+        "$id": "https://farris-design.gitee.io/events-editor.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for events-editor"
+        },
+        "type": {
+          "type": "events",
+          "description": "The type events of events-editor",
+          "default": "events-editor"
+        },
+        "initialData": {
+          "type": "object"
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "events",
+        "object",
+        "string"
+      ],
+      "property_count": 3,
+      "required_count": 2,
+      "has_events": false
+    },
+    "expression-editor.schema": {
+      "file_name": "expression-editor.schema.json",
+      "basic_info": {
+        "title": "expression-editor",
+        "description": "A Farris Expression Editor Component",
+        "$id": "https://farris-design.gitee.io/expression-editor.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a Expression Editor"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of Expression Editor component",
+          "default": "expression-editor"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "beforeOpen": {
+          "type": "object",
+          "default": null
+        },
+        "modelValue": {
+          "type": "string",
+          "description": "The value of Expression Editor"
+        },
+        "variables": {
+          "type": "array",
+          "description": "The variables of Expression Editor"
+        },
+        "entities": {
+          "type": "array",
+          "description": "The entities of Expression Editor"
+        },
+        "onSubmitModal": {
+          "type": "function",
+          "description": "The event of Expression Editor",
+          "default": null
+        },
+        "onExpressionChanged": {
+          "type": "function",
+          "description": "The event of Expression Editor",
+          "default": null
+        },
+        "esprimaPath": {
+          "type": "string",
+          "description": "The path of esprima",
+          "default": "assets/esprima-config.json"
+        },
+        "singleExpand": {
+          "type": "boolean",
+          "description": "The singleExpand of Expression Editor",
+          "default": true
+        },
+        "showMessage": {
+          "type": "boolean",
+          "description": "The showMessage of Expression Editor",
+          "default": false
+        },
+        "dialogTitle": {
+          "type": "string",
+          "description": "The dialogTitle of Expression Editor",
+          "default": "表达式编辑器"
+        },
+        "dialogWidth": {
+          "type": "string",
+          "description": "The dialogWidth of Expression Editor",
+          "default": 975
+        },
+        "dialogHeight": {
+          "type": "string",
+          "description": "The dialogHeight of Expression Editor",
+          "default": 600
+        },
+        "beforeSubmit": {
+          "type": "function",
+          "description": "The beforeSubmit of Expression Editor",
+          "default": null
+        },
+        "showMessageType": {
+          "type": "boolean",
+          "description": "The showMessageType of Expression Editor",
+          "default": false
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "array",
+        "boolean",
+        "function",
+        "object",
+        "string"
+      ],
+      "property_count": 17,
+      "required_count": 2,
+      "has_events": false
+    },
+    "external-container.schema": {
+      "file_name": "external-container.schema.json",
+      "basic_info": {
+        "title": "external-container",
+        "description": "A Farris Visual Component",
+        "$id": "https://farris-design.gitee.io/external-container.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a external-container"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of external-container",
+          "default": "external-container"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "url": {
+          "type": "string",
+          "description": "The url that load the schema from"
+        },
+        "externalComponent": {
+          "type": "ojbect",
+          "description": "The unique identifier for component"
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type",
+          "externalComponent"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "object",
+        "ojbect",
+        "string"
+      ],
+      "property_count": 6,
+      "required_count": 3,
+      "has_events": false
+    },
+    "field-selector.schema": {
+      "file_name": "field-selector.schema.json",
+      "basic_info": {
+        "title": "field-selector",
+        "description": "A Farris Input Component",
+        "$id": "https://farris-design.gitee.io/field-selector.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "disabled": {
+          "type": "boolean",
+          "default": "false"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false"
+        },
+        "modelValue": {
+          "type": "object",
+          "default": null
+        },
+        "data": {
+          "type": "array"
+        },
+        "idField": {
+          "type": "string",
+          "default": "id"
+        },
+        "columns": {
+          "type": "array"
+        },
+        "title": {
+          "type": "string",
+          "default": "字段选择器"
+        },
+        "modalWidth": {
+          "type": "number",
+          "default": 800
+        },
+        "modalHeight": {
+          "type": "number",
+          "default": 600
+        },
+        "multiSelect": {
+          "type": "boolean",
+          "default": false
+        },
+        "separator": {
+          "type": "string",
+          "default": ","
+        },
+        "bindingData": {
+          "type": "array"
+        },
+        "textField": {
+          "type": "string",
+          "default": "code"
+        },
+        "beforeOpenDialog": {
+          "type": "object",
+          "default": null
+        },
+        "editorParams": {
+          "type": "object",
+          "default": null
+        },
+        "onSubmitModal": {
+          "type": "object",
+          "default": null
+        },
+        "onFieldSelected": {
+          "type": "object",
+          "default": null
+        },
+        "repositoryToken": {
+          "type": "object",
+          "default": null
+        }
+      },
+      "constraints": {},
+      "events": {},
+      "data_types": [
+        "array",
+        "boolean",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 18,
+      "required_count": 0,
+      "has_events": false
+    },
+    "fieldset.schema": {
+      "file_name": "fieldset.schema.json",
+      "basic_info": {
+        "title": "fieldset",
+        "description": "A Farris Container Component",
+        "$id": "https://farris-design.gitee.io/fieldset.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a fieldset"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of fieldset component",
+          "default": "fieldset"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "title": {
+          "type": "string",
+          "description": "The title for a fieldset"
+        },
+        "contents": {
+          "type": "array"
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type",
+          "contents"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "array",
+        "object",
+        "string"
+      ],
+      "property_count": 5,
+      "required_count": 3,
+      "has_events": false
+    },
+    "filter-bar-config.schema": {
+      "file_name": "filter-bar-config.schema.json",
+      "basic_info": {
+        "title": "filter-bar-config",
+        "description": "A Farris Container Component",
+        "$id": "https://farris-design.gitee.io/filter-bar-config.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "properties": {
+        "fields": {
+          "type": "array",
+          "description": "The unique identifier for a query solution"
+        }
+      },
+      "constraints": {},
+      "events": {},
+      "data_types": [
+        "array"
+      ],
+      "property_count": 1,
+      "required_count": 0,
+      "has_events": false
+    },
+    "filter-bar.schema": {
+      "file_name": "filter-bar.schema.json",
+      "basic_info": {
+        "title": "filter-bar",
+        "description": "A Farris Component",
+        "$id": "https://farris-design.gitee.io/filter-bar.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for filter-bar"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of filter-bar",
+          "default": "filter-bar"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "type": "object"
+        },
+        "disable": {
+          "type": "string",
+          "default": false
+        },
+        "editable": {
+          "type": "boolean",
+          "default": true
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "require": {
+          "type": "boolean",
+          "default": false
+        },
+        "tabindex": {
+          "type": "number",
+          "default": -1
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 11,
+      "required_count": 2,
+      "has_events": false
+    },
+    "form-group.schema": {
+      "file_name": "form-group.schema.json",
+      "basic_info": {
+        "title": "form-group",
+        "description": "A Farris Input Component",
+        "$id": "https://farris-design.gitee.io/form-group.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a form group"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of form group component",
+          "default": "form-group"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "enableLinkLabel": {
+          "type": "boolean",
+          "default": false
+        },
+        "editor": {
+          "type": "obejct",
+          "default": null
+        },
+        "label": {
+          "type": "string"
+        },
+        "lableWidth": {
+          "type": "number"
+        },
+        "binding": {
+          "type": "object"
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "errors": {
+          "type": "object",
+          "default": null
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type",
+          "editor"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "number",
+        "obejct",
+        "object",
+        "string"
+      ],
+      "property_count": 10,
+      "required_count": 3,
+      "has_events": false
+    },
+    "html-template.schema": {
+      "file_name": "html-template.schema.json",
+      "basic_info": {
+        "title": "html-template",
+        "description": "A Farris Component",
+        "$id": "https://farris-design.gitee.io/html-template.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a html-template"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of html-template",
+          "default": "html-template"
+        },
+        "html": {
+          "type": "string"
+        },
+        "renderFunction": {
+          "type": "function",
+          "default": null
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "function",
+        "object",
+        "string"
+      ],
+      "property_count": 4,
+      "required_count": 2,
+      "has_events": false
+    },
+    "input-group.schema": {
+      "file_name": "input-group.schema.json",
+      "basic_info": {
+        "title": "input-group",
+        "description": "A Farris Input Component",
+        "$id": "https://farris-design.gitee.io/input-group.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a Input Group"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of Input Group component",
+          "default": "input-group"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "type": "object"
+        },
+        "formatValidation": {
+          "type": "object"
+        },
+        "editable": {
+          "type": "boolean",
+          "default": true
+        },
+        "enableLinkLabel": {
+          "type": "boolean",
+          "default": false
+        },
+        "label": {
+          "type": "string"
+        },
+        "labelWidth": {
+          "type": "number"
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        },
+        "tabIndex": {
+          "type": "number",
+          "default": -1
+        },
+        "maxLength": {
+          "type": "number"
+        },
+        "textAlign": {
+          "type": "enum",
+          "default": "left",
+          "enum": [
+            "left",
+            "middle",
+            "right"
+          ]
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "onBlur": {
+          "type": "string"
+        },
+        "onClickLinkLabel": {
+          "type": "sting"
+        },
+        "addonDisabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "addonContent": {
+          "type": "string"
+        },
+        "autoHeight": {
+          "type": "boolean",
+          "default": false
+        },
+        "enableAddon": {
+          "type": "boolean",
+          "default": false
+        },
+        "addonType": {
+          "type": "string",
+          "default": "button",
+          "enum": [
+            "button",
+            "static"
+          ]
+        },
+        "enableClear": {
+          "type": "boolean",
+          "default": true
+        },
+        "enableViewPassword": {
+          "type": "boolean",
+          "default": false
+        },
+        "inputType": {
+          "type": "string",
+          "default": "input",
+          "enum": [
+            "input",
+            "password",
+            "text"
+          ]
+        },
+        "maxHeight": {
+          "type": "number",
+          "default": 500
+        },
+        "popUp": {
+          "type": "object",
+          "properties": {
+            "footerButtons": {
+              "type": "array"
+            },
+            "height": {
+              "type": "number",
+              "default": 600
+            },
+            "dataMapping": {
+              "type": "object"
+            },
+            "contents": {
+              "type": "array"
+            },
+            "showMaxButton": {
+              "type": "boolean",
+              "default": true
+            },
+            "showCloseButton": {
+              "type": "boolean",
+              "default": true
+            },
+            "showFooter": {
+              "type": "boolean",
+              "default": true
+            },
+            "title": {
+              "type": "string"
+            },
+            "width": {
+              "type": "number",
+              "default": 800
+            }
+          }
+        },
+        "groupText": {
+          "type": "string"
+        },
+        "onClickHandle": {
+          "type": "string"
+        },
+        "showButtonWhenDisabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "onClear": {
+          "type": "string"
+        },
+        "updateOn": {
+          "type": "string",
+          "default": "blur"
+        }
+      },
+      "constraints": {
+        "required": [
+          "type"
+        ],
+        "ignore": [
+          "id",
+          "appearance",
+          "binding",
+          "visible"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "enum",
+        "number",
+        "object",
+        "sting",
+        "string"
+      ],
+      "property_count": 34,
+      "required_count": 1,
+      "has_events": false
+    },
+    "item-collection-editor.schema": {
+      "file_name": "item-collection-editor.schema.json",
+      "basic_info": {
+        "title": "item-collection-editor",
+        "description": "A Farris Input Component",
+        "$id": "https://farris-design.gitee.io/radio-group.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a item-collection-editor"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of item-collection-editor component",
+          "default": "item-collection-editor"
+        },
+        "requiredFields": {
+          "type": "array"
+        },
+        "uniqueFields": {
+          "type": "array"
+        },
+        "dynamicMappingKeys": {
+          "type": "boolean",
+          "default": false
+        },
+        "columns": {
+          "type": "array"
+        },
+        "modalTitle": {
+          "type": "string"
+        },
+        "canEmpty": {
+          "type": "boolean",
+          "default": true
+        },
+        "valueField": {
+          "type": "string",
+          "default": "value"
+        },
+        "nameField": {
+          "type": "string",
+          "default": "name"
+        },
+        "idField": {
+          "type": "string",
+          "default": "value"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "modelValue": {
+          "type": "string"
+        },
+        "beforeSubmit": {
+          "type": "object",
+          "default": null
+        },
+        "title": {
+          "type": "string",
+          "default": "项编辑器"
+        },
+        "modalWidth": {
+          "type": "number",
+          "default": 900
+        },
+        "modalHeight": {
+          "type": "number",
+          "default": 600
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "array",
+        "boolean",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 17,
+      "required_count": 2,
+      "has_events": false
+    },
+    "list-nav.schema": {
+      "file_name": "list-nav.schema.json",
+      "basic_info": {
+        "title": "list-nav",
+        "description": "A Farris Container Component",
+        "$id": "https://farris-design.gitee.io/list-nav.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a list-nav"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of list-nav component",
+          "default": "list-nav"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "contents": {
+          "type": "array"
+        },
+        "size": {
+          "type": "object",
+          "default": null,
+          "properties": {
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            }
+          }
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type",
+          "contents"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "array",
+        "boolean",
+        "object",
+        "string"
+      ],
+      "property_count": 6,
+      "required_count": 3,
+      "has_events": false
+    },
+    "list-view.schema": {
+      "file_name": "list-view.schema.json",
+      "basic_info": {
+        "title": "list-view",
+        "description": "A Farris Component",
+        "$id": "https://farris-design.gitee.io/list-view.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for list-view"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of list-view",
+          "default": "list-view"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "type": "object"
+        },
+        "disable": {
+          "type": "string",
+          "default": false
+        },
+        "editable": {
+          "type": "boolean",
+          "default": true
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "require": {
+          "type": "boolean",
+          "default": false
+        },
+        "tabindex": {
+          "type": "number",
+          "default": -1
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 11,
+      "required_count": 2,
+      "has_events": false
+    },
+    "lookup.schema": {
+      "file_name": "lookup.schema.json",
+      "basic_info": {
+        "title": "lookup",
+        "description": "A Farris Input Component",
+        "$id": "https://farris-design.gitee.io/lookup.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a combo list"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of number combo list component",
+          "default": "lookup"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "type": "object"
+        },
+        "editable": {
+          "type": "boolean",
+          "default": false
+        },
+        "enableLinkLabel": {
+          "type": "boolean",
+          "default": false
+        },
+        "label": {
+          "type": "string",
+          "default": "帮助"
+        },
+        "lableWidth": {
+          "type": "number"
+        },
+        "placeholder": {
+          "type": "string",
+          "default": "请选择"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        },
+        "tabindex": {
+          "type": "number",
+          "default": -1
+        },
+        "textAlign": {
+          "type": "string",
+          "default": "left",
+          "enum": [
+            "left",
+            "middle",
+            "right"
+          ]
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "textField": {
+          "type": "string",
+          "description": "帮助显示文本字段"
+        },
+        "mappingFields": {
+          "type": "object",
+          "description": "帮助字段映射"
+        },
+        "uri": {
+          "type": "string"
+        },
+        "dataSource": {
+          "type": "object",
+          "default": null
+        },
+        "displayType": {
+          "type": "string",
+          "default": "list"
+        },
+        "onUpdate:dataMapping": {
+          "type": "object",
+          "default": null
+        },
+        "onClear": {
+          "type": "object",
+          "default": null
+        },
+        "context": {
+          "type": "object",
+          "default": null
+        },
+        "enableToSelect": {
+          "type": "boolean",
+          "default": true
+        },
+        "idValue": {
+          "type": "string"
+        },
+        "multiSelect": {
+          "type": "boolean",
+          "default": false
+        },
+        "separator": {
+          "type": "string",
+          "default": ","
+        },
+        "fitColumns": {
+          "type": "boolean",
+          "default": true
+        },
+        "enableFavorite": {
+          "type": "boolean",
+          "default": false
+        },
+        "enableUserData": {
+          "type": "boolean",
+          "default": false
+        },
+        "showSelections": {
+          "type": "boolean",
+          "default": true
+        },
+        "treeToList": {
+          "type": "boolean",
+          "default": false
+        },
+        "navTreeToList": {
+          "type": "boolean",
+          "default": false
+        },
+        "showNavigation": {
+          "type": "boolean",
+          "default": true
+        },
+        "dictPicking": {
+          "type": "object",
+          "default": null
+        },
+        "dictPicked": {
+          "type": "object",
+          "default": null
+        },
+        "enableSearchBar": {
+          "type": "boolean",
+          "default": true
+        },
+        "searchAnyField": {
+          "type": "boolean",
+          "default": true
+        },
+        "dialog": {
+          "type": "object",
+          "default": null
+        },
+        "idField": {
+          "type": "string",
+          "default": "id"
+        },
+        "pagination": {
+          "type": "object",
+          "default": null
+        },
+        "allowFreeInput": {
+          "type": "boolean",
+          "default": false
+        },
+        "loadTreeDataType": {
+          "type": "string",
+          "default": "default"
+        },
+        "onlySelectLeaf": {
+          "type": "boolean",
+          "default": "default"
+        },
+        "enableFullTree": {
+          "type": "boolean",
+          "default": true
+        },
+        "beforeLoadData": {
+          "type": "object",
+          "default": null
+        },
+        "beforeSelectData": {
+          "type": "object",
+          "default": null
+        },
+        "enableCascade": {
+          "type": "boolean",
+          "default": false
+        },
+        "showCascadeControl": {
+          "type": "boolean",
+          "default": false
+        },
+        "cascadeItems": {
+          "type": "object",
+          "default": {
+            "both": true,
+            "up": true,
+            "down": true,
+            "disable": true
+          }
+        },
+        "cascadeStatus": {
+          "type": "string",
+          "default": "both"
+        },
+        "expandLevel": {
+          "type": "number",
+          "default": 0
+        },
+        "enableClear": {
+          "type": "boolean",
+          "default": true
+        },
+        "enableTitle": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "constraints": {
+        "required": [
+          "type"
+        ],
+        "ignore": [
+          "id",
+          "appearance",
+          "binding",
+          "visible"
+        ]
+      },
+      "events": {
+        "dictPicking": "帮助前事件",
+        "dictPicked": "帮助后事件",
+        "beforeSelectData": "数据选择确认前事件",
+        "beforeLoadData": "数据加载前事件"
+      },
+      "data_types": [
+        "boolean",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 53,
+      "required_count": 1,
+      "has_events": true
+    },
+    "menu-lookup.schema": {
+      "file_name": "menu-lookup.schema.json",
+      "basic_info": {
+        "title": "menu-lookup",
+        "description": "A Farris Component",
+        "$id": "https://farris-design.gitee.io/menu-lookup.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The type string of menu-lookup",
+          "default": "menu-lookup"
+        },
+        "targetType": {
+          "type": "string",
+          "default": "menu",
+          "enum": [
+            "menu",
+            "app"
+          ]
+        },
+        "fetchNodeApi": {
+          "type": "function"
+        }
+      },
+      "constraints": {
+        "required": [
+          "type",
+          "fetchNodeApi"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "function",
+        "object",
+        "string"
+      ],
+      "property_count": 3,
+      "required_count": 2,
+      "has_events": false
+    },
+    "number-range.schema": {
+      "file_name": "number-range.schema.json",
+      "basic_info": {
+        "title": "number-range",
+        "description": "A Farris Component",
+        "$id": "https://farris-design.gitee.io/number-range.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a number-range"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of number-range component",
+          "default": "number-range"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "type": "object"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "editable": {
+          "type": "boolean",
+          "default": true
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        },
+        "precision": {
+          "type": "number",
+          "default": 0
+        },
+        "tabindex": {
+          "type": "number",
+          "default": -1
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "beginValue": {
+          "type": "number"
+        },
+        "endValue": {
+          "type": "number"
+        },
+        "nullable": {
+          "type": "boolean",
+          "default": false
+        },
+        "min": {
+          "type": "string"
+        },
+        "max": {
+          "type": "string"
+        }
+      },
+      "constraints": {
+        "required": [
+          "type"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 17,
+      "required_count": 1,
+      "has_events": false
+    },
+    "number-spinner.schema": {
+      "file_name": "number-spinner.schema.json",
+      "basic_info": {
+        "title": "number-spinner",
+        "description": "A Farris Input Component",
+        "$id": "https://farris-design.gitee.io/number-spinner.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a number spinner"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of number spinner component",
+          "default": "number-spinner"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "type": "object"
+        },
+        "editable": {
+          "type": "boolean",
+          "default": true
+        },
+        "placeholder": {
+          "type": "string",
+          "default": "请输入数字"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        },
+        "precision": {
+          "type": "number",
+          "default": 0
+        },
+        "min": {
+          "type": "number"
+        },
+        "step": {
+          "type": "number",
+          "default": 1
+        },
+        "tabindex": {
+          "type": "number",
+          "default": -1
+        },
+        "textAlign": {
+          "type": "string",
+          "default": "left",
+          "enum": [
+            "left",
+            "middle",
+            "right"
+          ]
+        },
+        "nullable": {
+          "type": "boolean",
+          "default": false
+        },
+        "max": {
+          "type": "number"
+        },
+        "onBlur": {
+          "type": "string"
+        },
+        "onClickLinkLabel": {
+          "type": "sting"
+        },
+        "showZero": {
+          "type": "boolean",
+          "default": true
+        },
+        "useThousands": {
+          "type": "boolean",
+          "default": true
+        },
+        "keyboard": {
+          "type": "boolean",
+          "default": true
+        },
+        "bigNumber": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "constraints": {
+        "required": [
+          "type"
+        ],
+        "ignore": [
+          "id",
+          "appearance",
+          "binding",
+          "visible"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "number",
+        "object",
+        "sting",
+        "string"
+      ],
+      "property_count": 22,
+      "required_count": 1,
+      "has_events": false
+    },
+    "page-header.schema": {
+      "file_name": "page-header.schema.json",
+      "basic_info": {
+        "title": "page-header",
+        "description": "A Farris Container Component",
+        "$id": "https://farris-design.gitee.io/page-header.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a Page Header"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of Page Header component",
+          "default": "page-header"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "showIcon": {
+          "type": "boolean",
+          "default": true
+        },
+        "icon": {
+          "type": "string",
+          "default": "f-icon-page-title-record"
+        },
+        "iconClass": {
+          "type": "string",
+          "default": "f-text-orna-bill"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subTitle": {
+          "type": "string"
+        },
+        "toolbar": {
+          "type": "object",
+          "properties": {
+            "appearance": {
+              "type": "object",
+              "properties": {
+                "class": {
+                  "type": "string",
+                  "default": "col-6"
+                }
+              }
+            },
+            "id": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "default": "response-toolbar"
+            },
+            "alignment": {
+              "type": "string",
+              "description": "The alignment of Response Toolbar Button.",
+              "default": "right"
+            },
+            "buttons": {
+              "type": "array",
+              "description": "The items of Response Toolbar."
+            }
+          }
+        },
+        "buttonClass": {
+          "type": "string",
+          "default": "col-6"
+        },
+        "titleContentClass": {
+          "type": "string"
+        },
+        "contentClass": {
+          "type": "string"
+        },
+        "downContentClass": {
+          "type": "string"
+        },
+        "showPagination": {
+          "type": "boolean",
+          "default": false
+        },
+        "prePaginationDisabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "nextPaginationDisabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "buttonsVisible": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "object",
+        "string"
+      ],
+      "property_count": 18,
+      "required_count": 2,
+      "has_events": false
+    },
+    "property-editor.schema": {
+      "file_name": "property-editor.schema.json",
+      "basic_info": {
+        "title": "property-editor",
+        "description": "A Farris Component",
+        "$id": "https://farris-design.gitee.io/property-editor.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for property-editor"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of property-editor",
+          "default": "property-editor"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "type": "object"
+        },
+        "disable": {
+          "type": "string",
+          "default": false
+        },
+        "editable": {
+          "type": "boolean",
+          "default": true
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "require": {
+          "type": "boolean",
+          "default": false
+        },
+        "tabindex": {
+          "type": "number",
+          "default": -1
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "propertyTypes": {
+          "type": "Array"
+        },
+        "constEnums": {
+          "type": "Array"
+        },
+        "constType": {
+          "type": "String"
+        },
+        "variables": {
+          "type": "Array"
+        },
+        "controlName": {
+          "type": "string"
+        },
+        "newVariablePrefix": {
+          "type": "string"
+        },
+        "newVariableType": {
+          "type": "string"
+        },
+        "stateMachines": {
+          "type": "Array"
+        },
+        "expressionConfig": {
+          "type": "Object"
+        }
+      },
+      "constraints": {
+        "required": [
+          "type"
+        ],
+        "ignore": [
+          "id"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "Array",
+        "Object",
+        "String",
+        "boolean",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 20,
+      "required_count": 1,
+      "has_events": false
+    },
+    "query-solution-config.schema": {
+      "file_name": "query-solution-config.schema.json",
+      "basic_info": {
+        "title": "query-solution-config",
+        "description": "A Farris Container Component",
+        "$id": "https://farris-design.gitee.io/query-solution-config.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "properties": {
+        "fieldsConfig": {
+          "type": "array",
+          "description": "所有字段（树结构）"
+        },
+        "flatAllFields": {
+          "type": "array",
+          "description": "所有字段（扁平化）"
+        },
+        "designViewModel": {
+          "type": "object"
+        },
+        "pageSchema": {
+          "type": "object"
+        },
+        "metadataService": {
+          "type": "object"
+        },
+        "viewModelId": {
+          "type": "array"
+        },
+        "eventEditor": {
+          "type": "object"
+        }
+      },
+      "constraints": {},
+      "events": {},
+      "data_types": [
+        "array",
+        "object"
+      ],
+      "property_count": 7,
+      "required_count": 0,
+      "has_events": false
+    },
+    "query-solution.schema": {
+      "file_name": "query-solution.schema.json",
+      "basic_info": {
+        "title": "query-solution",
+        "description": "A Farris Container Component",
+        "$id": "https://farris-design.gitee.io/query-solution.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a query solution"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of query solution component",
+          "default": "query-solution"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "formId": {
+          "type": "string",
+          "default": true
+        },
+        "isControlInline": {
+          "type": "boolean",
+          "default": true
+        },
+        "expanded": {
+          "type": "boolean",
+          "default": true
+        },
+        "fields": {
+          "type": "array"
+        },
+        "presetFields": {
+          "type": "array"
+        },
+        "defaultValues": {
+          "type": "array"
+        },
+        "solutions": {
+          "type": "array"
+        },
+        "presetQuerySolutionName": {
+          "type": "string",
+          "default": "默认筛选方案"
+        },
+        "filterText": {
+          "type": "string",
+          "default": "筛选"
+        },
+        "initQuery": {
+          "type": "boolean",
+          "default": false
+        },
+        "changeQuery": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "constraints": {},
+      "events": {},
+      "data_types": [
+        "array",
+        "boolean",
+        "object",
+        "string"
+      ],
+      "property_count": 14,
+      "required_count": 0,
+      "has_events": false
+    },
+    "radio-group.schema": {
+      "file_name": "radio-group.schema.json",
+      "basic_info": {
+        "title": "radio-group",
+        "description": "A Farris Input Component",
+        "$id": "https://farris-design.gitee.io/radio-group.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a radio-group"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of radio-group component",
+          "default": "radio-group"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "type": "object"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        },
+        "tabindex": {
+          "type": "number",
+          "default": -1
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "textField": {
+          "type": "string",
+          "default": "name"
+        },
+        "valueField": {
+          "type": "string",
+          "default": "value"
+        },
+        "dataSourceType": {
+          "type": "string",
+          "default": "static"
+        },
+        "data": {
+          "type": "array"
+        },
+        "bindDataSource": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string",
+          "default": "horizontal"
+        }
+      },
+      "constraints": {
+        "required": [
+          "type"
+        ],
+        "ignore": [
+          "id",
+          "appearance",
+          "binding",
+          "visible"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "array",
+        "boolean",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 15,
+      "required_count": 1,
+      "has_events": false
+    },
+    "response-form-layout-setting.schema": {
+      "file_name": "response-form-layout-setting.schema.json",
+      "basic_info": {
+        "title": "response-form-layout-setting",
+        "description": "A Farris Data Grid Component",
+        "$id": "https://farris-design.gitee.io/grid-field-editor.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a Input Group"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of Input Group component",
+          "default": "response-form-layout-setting"
+        },
+        "initialState": {
+          "type": "object"
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "object",
+        "string"
+      ],
+      "property_count": 3,
+      "required_count": 2,
+      "has_events": false
+    },
+    "response-form.schema": {
+      "file_name": "response-form.schema.json",
+      "basic_info": {
+        "title": "response-form",
+        "description": "A Farris Data Collection Component",
+        "$id": "https://farris-design.gitee.io/response-form.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a form group"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of form group component",
+          "default": "response-form"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "contents": {
+          "type": "array"
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "labelAutoOverflow": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type",
+          "contents"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "array",
+        "boolean",
+        "object",
+        "string"
+      ],
+      "property_count": 6,
+      "required_count": 3,
+      "has_events": false
+    },
+    "response-layout-editor-setting.schema": {
+      "file_name": "response-layout-editor-setting.schema.json",
+      "basic_info": {
+        "title": "response-layout-editor-setting",
+        "description": "A Farris Data Collection Component",
+        "$id": "https://farris-design.gitee.io/response-layout-editor-setting.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for response layout editor"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of response layout editor component",
+          "default": "response-layout-editor-setting"
+        },
+        "initialState": {
+          "type": "object"
+        },
+        "height": {
+          "type": "number",
+          "default": 0
+        },
+        "width": {
+          "type": "number",
+          "default": 0
+        },
+        "beforeOpen": {
+          "type": "function"
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "function",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 6,
+      "required_count": 2,
+      "has_events": false
+    },
+    "response-layout-splitter.schema": {
+      "file_name": "response-layout-splitter.schema.json",
+      "basic_info": {
+        "title": "response-layout-splitter",
+        "description": "A Splitter Editor for Response Layout",
+        "$id": "https://farris-design.gitee.io/response-layout-splitter.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for response layout splitter editor"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of response layout splitter editor component",
+          "default": "response-layout-splitter"
+        },
+        "layout": {
+          "type": "object"
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "object",
+        "string"
+      ],
+      "property_count": 3,
+      "required_count": 2,
+      "has_events": false
+    },
+    "response-toolbar-item.schema": {
+      "file_name": "response-toolbar-item.schema.json",
+      "basic_info": {
+        "title": "response-toolbar-item",
+        "description": "A Farris Toolbar Item Component",
+        "$id": "https://farris-design.gitee.io/response-toolbar-item.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a Response Toolbar"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of Response Toolbar",
+          "default": "response-toolbar-item"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string",
+              "default": "btn-secondary"
+            }
+          }
+        },
+        "alignment": {
+          "type": "string",
+          "description": "对齐",
+          "default": "right"
+        },
+        "text": {
+          "type": "string",
+          "description": "文本",
+          "default": "按钮"
+        },
+        "icon": {
+          "type": "string",
+          "description": "图标"
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "禁用",
+          "default": false
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "是否可见",
+          "default": true
+        },
+        "onClick": {
+          "type": "string",
+          "description": "点击事件"
+        },
+        "tipsEnable": {
+          "type": "boolean",
+          "default": false
+        },
+        "tipsText": {
+          "type": "string"
+        },
+        "dropdownClass": {
+          "type": "string",
+          "description": "处于下拉菜单时的样式"
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type",
+          "text"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "object",
+        "string"
+      ],
+      "property_count": 12,
+      "required_count": 3,
+      "has_events": false
+    },
+    "response-toolbar.schema": {
+      "file_name": "response-toolbar.schema.json",
+      "basic_info": {
+        "title": "response-toolbar",
+        "description": "A Farris Toolbar Component",
+        "$id": "https://farris-design.gitee.io/response-toolbar.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a Response Toolbar"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of Response Toolbar",
+          "default": "response-toolbar"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            }
+          }
+        },
+        "alignment": {
+          "type": "string",
+          "description": "The alignment of Response Toolbar Button.",
+          "default": "right"
+        },
+        "buttons": {
+          "type": "array",
+          "description": "The items of Response Toolbar."
+        },
+        "buttonSize": {
+          "type": "string"
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type",
+          "buttons"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "array",
+        "boolean",
+        "object",
+        "string"
+      ],
+      "property_count": 7,
+      "required_count": 3,
+      "has_events": false
+    },
+    "schema-editor.schema": {
+      "file_name": "schema-editor.schema.json",
+      "basic_info": {
+        "title": "schema-editor",
+        "description": "A Farris Input Component",
+        "$id": "https://farris-design.gitee.io/schema-editor.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "title": {
+          "type": "string",
+          "default": "选择数据源"
+        },
+        "textField": {
+          "type": "string",
+          "default": "name"
+        },
+        "viewOptions": {
+          "type": "array"
+        },
+        "beforeOpenDialog": {
+          "type": "object",
+          "default": null
+        },
+        "repositoryToken": {
+          "type": "object",
+          "default": null
+        },
+        "onSchemaSelected": {
+          "type": "object",
+          "default": null
+        },
+        "editorParams": {
+          "type": "object",
+          "default": null
+        },
+        "onSubmitModal": {
+          "type": "object",
+          "default": null
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "modelValue": {
+          "type": "object",
+          "default": null
+        },
+        "displayFormatter": {
+          "type": "object",
+          "default": null
+        },
+        "modalHeight": {
+          "type": "number",
+          "default": 600
+        },
+        "modalWidth": {
+          "type": "number",
+          "default": 800
+        },
+        "requiredTip": {
+          "type": "string",
+          "default": "请选择数据源"
+        },
+        "validateFunction": {
+          "type": "object",
+          "default": null
+        }
+      },
+      "constraints": {},
+      "events": {},
+      "data_types": [
+        "array",
+        "boolean",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 16,
+      "required_count": 0,
+      "has_events": false
+    },
+    "section-toolbar-item.schema": {
+      "file_name": "section-toolbar-item.schema.json",
+      "basic_info": {
+        "title": "section-toolbar-item",
+        "description": "A Farris Toolbar Item Component",
+        "$id": "https://farris-design.gitee.io/section-toolbar-item.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a Response Toolbar"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of Response Toolbar",
+          "default": "section-toolbar-item"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "text": {
+          "type": "string",
+          "description": "按钮",
+          "default": "按钮"
+        },
+        "icon": {
+          "type": "string",
+          "description": "图标"
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "禁用",
+          "default": false
+        },
+        "onClick": {
+          "type": "string",
+          "description": "点击事件"
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type",
+          "text"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "object",
+        "string"
+      ],
+      "property_count": 7,
+      "required_count": 3,
+      "has_events": false
+    },
+    "section.schema": {
+      "file_name": "section.schema.json",
+      "basic_info": {
+        "title": "section",
+        "description": "A Farris Container Component",
+        "$id": "https://farris-design.gitee.io/section.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a Section"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of Section component",
+          "default": "section"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "contentClass": {
+          "type": "string"
+        },
+        "contents": {
+          "type": "array"
+        },
+        "enableAccordion": {
+          "type": "string"
+        },
+        "accordionMode": {
+          "type": "string",
+          "default": "default"
+        },
+        "enableMaximize": {
+          "type": "boolean",
+          "default": false
+        },
+        "expanded": {
+          "type": "boolean",
+          "default": true
+        },
+        "fill": {
+          "type": "boolean",
+          "default": false
+        },
+        "headerClass": {
+          "type": "string"
+        },
+        "size": {
+          "type": "object",
+          "default": null,
+          "properties": {
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            }
+          }
+        },
+        "showHeader": {
+          "type": "string",
+          "default": true
+        },
+        "mainTitle": {
+          "type": "string"
+        },
+        "subTitle": {
+          "type": "string"
+        },
+        "headerContentClass": {
+          "type": "string"
+        },
+        "extendClass": {
+          "type": "string"
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "expandStatus": {
+          "type": "boolean",
+          "default": true
+        },
+        "toolbar": {
+          "type": "object",
+          "default": null,
+          "properties": {
+            "type": {
+              "type": "string",
+              "default": "section-toolbar"
+            },
+            "position": {
+              "type": "string",
+              "default": "inHead"
+            },
+            "buttons": {
+              "type": "array"
+            }
+          }
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type",
+          "contents"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "array",
+        "boolean",
+        "object",
+        "string"
+      ],
+      "property_count": 20,
+      "required_count": 3,
+      "has_events": false
+    },
+    "splitter-pane.schema": {
+      "file_name": "splitter-pane.schema.json",
+      "basic_info": {
+        "title": "splitter-pane",
+        "description": "A Farris Container Component",
+        "$id": "https://farris-design.gitee.io/splitter-pane.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a splitter"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of splitter component",
+          "default": "splitter-pane"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "size": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "strnumbering"
+            }
+          }
+        },
+        "collapsable": {
+          "type": "boolean",
+          "default": false
+        },
+        "contents": {
+          "type": "array"
+        },
+        "minHeight": {
+          "type": "number"
+        },
+        "minWidth": {
+          "type": "number"
+        },
+        "position": {
+          "type": "string",
+          "default": "left",
+          "enum": [
+            "left",
+            "center",
+            "right",
+            "top",
+            "bottom"
+          ]
+        },
+        "resizable": {
+          "type": "boolean",
+          "default": false
+        },
+        "visible": {
+          "type": "number",
+          "default": true
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type",
+          "contents"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "array",
+        "boolean",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 11,
+      "required_count": 3,
+      "has_events": false
+    },
+    "switch.schema": {
+      "file_name": "switch.schema.json",
+      "basic_info": {
+        "title": "switch",
+        "description": "A Farris Component",
+        "$id": "https://farris-design.gitee.io/switch.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a switch"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of switch component",
+          "default": "switch"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "type": "object"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "onBackground": {
+          "type": "string"
+        },
+        "offBackground": {
+          "type": "string"
+        },
+        "onColor": {
+          "type": "string"
+        },
+        "offColor": {
+          "type": "string"
+        },
+        "onLabel": {
+          "type": "string"
+        },
+        "offLabel": {
+          "type": "string"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "size": {
+          "type": "enum",
+          "default": "medium"
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "constraints": {
+        "required": [
+          "type"
+        ],
+        "ignore": [
+          "id",
+          "appearance",
+          "binding"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "enum",
+        "object",
+        "string"
+      ],
+      "property_count": 14,
+      "required_count": 1,
+      "has_events": false
+    },
+    "tab-page.schema": {
+      "file_name": "tab-page.schema.json",
+      "basic_info": {
+        "title": "tab-page",
+        "description": "A Farris Container Component",
+        "$id": "https://farris-design.gitee.io/tab-page.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a tab-page Item"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of tab-page Item component",
+          "default": "tab-page"
+        },
+        "contents": {
+          "type": "array"
+        },
+        "title": {
+          "type": "string",
+          "default": "标题"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "removeable": {
+          "type": "boolean",
+          "default": false
+        },
+        "show": {
+          "type": "boolean",
+          "default": true
+        },
+        "toolbar": {
+          "type": "object"
+        },
+        "tabWidth": {
+          "type": "number"
+        },
+        "toolbarPosition": {
+          "type": "string",
+          "default": "inHead"
+        },
+        "customTitleClass": {
+          "type": "string"
+        },
+        "onTabChange": {
+          "type": "切换标签页事件"
+        },
+        "onTabRemove": {
+          "type": "string",
+          "default": "移除标签页事件"
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type",
+          "contents"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "array",
+        "boolean",
+        "number",
+        "object",
+        "string",
+        "切换标签页事件"
+      ],
+      "property_count": 13,
+      "required_count": 3,
+      "has_events": false
+    },
+    "tab-toolbar-item.schema": {
+      "file_name": "tab-toolbar-item.schema.json",
+      "basic_info": {
+        "title": "tab-toolbar-item",
+        "description": "A Farris Toolbar Item Component",
+        "$id": "https://farris-design.gitee.io/tab-toolbar-item.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a Response Toolbar"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of Response Toolbar",
+          "default": "tab-toolbar-item"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            }
+          }
+        },
+        "text": {
+          "type": "string",
+          "description": "按钮",
+          "default": "按钮"
+        },
+        "icon": {
+          "type": "string",
+          "description": "图标"
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "禁用",
+          "default": false
+        },
+        "onClick": {
+          "type": "string",
+          "description": "点击事件"
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type",
+          "text"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "object",
+        "string"
+      ],
+      "property_count": 7,
+      "required_count": 3,
+      "has_events": false
+    },
+    "tabs.schema": {
+      "file_name": "tabs.schema.json",
+      "basic_info": {
+        "title": "tabs",
+        "description": "A Farris Container Component",
+        "$id": "https://farris-design.gitee.io/tabs.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a Tabs"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of Tabs component",
+          "default": "tabs"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "contents": {
+          "type": "array"
+        },
+        "autoTitleWidth": {
+          "type": "boolean",
+          "default": false
+        },
+        "titleWidth": {
+          "type": "number"
+        },
+        "titleLength": {
+          "type": "number",
+          "default": 7
+        },
+        "fill": {
+          "type": "boolean",
+          "default": false
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type",
+          "contents"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "array",
+        "boolean",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 9,
+      "required_count": 3,
+      "has_events": false
+    },
+    "textarea.schema": {
+      "file_name": "textarea.schema.json",
+      "basic_info": {
+        "title": "textarea",
+        "description": "A Farris Component",
+        "$id": "https://farris-design.gitee.io/switch.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a textarea"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of textarea component",
+          "default": "textarea"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "type": "object"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "editable": {
+          "type": "boolean",
+          "default": true
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        },
+        "tabindex": {
+          "type": "number",
+          "default": -1
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "rows": {
+          "type": "number"
+        },
+        "showCount": {
+          "type": "boolean",
+          "default": false
+        },
+        "maxLength": {
+          "type": "number",
+          "default": 0
+        },
+        "updateOn": {
+          "type": "string",
+          "default": "blur"
+        },
+        "allowUnlimtedWhenEmpty": {
+          "type": "boolean",
+          "default": true
+        },
+        "autoHeight": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "constraints": {
+        "required": [
+          "type"
+        ],
+        "ignore": [
+          "id",
+          "appearance",
+          "binding",
+          "visible"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 17,
+      "required_count": 1,
+      "has_events": false
+    },
+    "time-picker.schema": {
+      "file_name": "time-picker.schema.json",
+      "basic_info": {
+        "title": "time-picker",
+        "description": "A Farris Input Component",
+        "$id": "https://farris-design.gitee.io/time-picker.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a time picker"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of time picker component",
+          "default": "time-picker"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "type": "object"
+        },
+        "disabled": {
+          "type": "string",
+          "default": false
+        },
+        "editable": {
+          "type": "boolean",
+          "default": true
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "require": {
+          "type": "boolean",
+          "default": false
+        },
+        "tabindex": {
+          "type": "number",
+          "default": -1
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "format": {
+          "type": "enum",
+          "default": "HH:mm:ss"
+        },
+        "showHeader": {
+          "type": "boolean",
+          "default": false
+        },
+        "use12Hours": {
+          "type": "boolean",
+          "default": false
+        },
+        "hourStep": {
+          "type": "number",
+          "default": 1
+        },
+        "minuteStep": {
+          "type": "number",
+          "default": 1
+        },
+        "secondStep": {
+          "type": "number",
+          "default": 1
+        }
+      },
+      "constraints": {
+        "required": [
+          "type"
+        ],
+        "ignore": [
+          "id",
+          "appearance",
+          "binding",
+          "visible"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "enum",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 17,
+      "required_count": 1,
+      "has_events": false
+    },
+    "tree-grid-column.schema": {
+      "file_name": "tree-grid-column.schema.json",
+      "basic_info": {
+        "title": "tree-grid-column",
+        "description": "A Farris data-grid-column Component",
+        "$id": "https://farris-design.gitee.io/data-grid-column.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a data-grid-column"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of data-grid-column component",
+          "default": "tree-grid-column"
+        },
+        "allowGrouping": {
+          "type": "boolean",
+          "default": true
+        },
+        "colspan": {
+          "type": "number"
+        },
+        "dataType": {
+          "type": "string"
+        },
+        "editor": {
+          "type": "obejct"
+        },
+        "field": {
+          "type": "string"
+        },
+        "filterable": {
+          "type": "boolean",
+          "default": true
+        },
+        "fixed": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "align": {
+          "type": "enum",
+          "default": "left",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "halign": {
+          "type": "enum",
+          "default": "left",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": true
+        },
+        "resizable": {
+          "type": "boolean",
+          "default": true
+        },
+        "rowspan": {
+          "type": "number"
+        },
+        "showTips": {
+          "type": "boolean",
+          "default": true
+        },
+        "sort": {
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc",
+            "none"
+          ]
+        },
+        "sortable": {
+          "type": "boolean",
+          "default": true
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "tipMode": {
+          "type": "string",
+          "enum": [
+            "allways",
+            "auto"
+          ]
+        },
+        "valign": {
+          "type": "enum",
+          "default": "middle",
+          "enum": [
+            "top",
+            "middle",
+            "bottom"
+          ]
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "width": {
+          "type": "number"
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "enum",
+        "number",
+        "obejct",
+        "object",
+        "string"
+      ],
+      "property_count": 23,
+      "required_count": 2,
+      "has_events": false
+    },
+    "tree-grid.schema": {
+      "file_name": "tree-grid.schema.json",
+      "basic_info": {
+        "title": "tree-grid",
+        "description": "A Farris Data Grid Component",
+        "$id": "https://farris-design.gitee.io/tree-grid.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for a Input Group"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of Input Group component",
+          "default": "tree-grid"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "fit": {
+          "type": "boolean",
+          "default": false
+        },
+        "showStripe": {
+          "type": "boolean",
+          "default": true
+        },
+        "showBorder": {
+          "type": "boolean",
+          "default": false
+        },
+        "showTreeNodeIcons": {
+          "type": "boolean",
+          "default": false
+        },
+        "showSetting": {
+          "type": "boolean",
+          "default": false
+        },
+        "size": {
+          "type": "object",
+          "default": null,
+          "properties": {
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            }
+          }
+        },
+        "dataSource": {
+          "type": "string"
+        },
+        "columns": {
+          "type": "array"
+        },
+        "identifyField": {
+          "type": "string"
+        },
+        "editable": {
+          "type": "boolean",
+          "default": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
+        "cell": {
+          "type": "object",
+          "properties": {
+            "highlightFocusingCell": {
+              "type": "boolean",
+              "default": false
+            },
+            "mergeCell": {
+              "type": "boolean",
+              "default": false
+            },
+            "showEditableIcon": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "column": {
+          "type": "object",
+          "properties": {
+            "fitColumns": {
+              "type": "boolean",
+              "default": false
+            },
+            "fitMode": {
+              "type": "string",
+              "default": "average"
+            },
+            "groups": {
+              "type": "array"
+            },
+            "reorderColumn": {
+              "type": "boolean",
+              "description": "Enable to drag column to reorder",
+              "default": false
+            },
+            "resizeColumn": {
+              "type": "boolean",
+              "default": true
+            },
+            "resizeColumnOnDoubleClick": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        "command": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            },
+            "commands": {
+              "type": "array"
+            },
+            "commandColumnWidth": {
+              "type": "number",
+              "default": 120
+            },
+            "onClickDeleteCommand": {
+              "type": "string"
+            },
+            "onClickEditCommand": {
+              "type": "string"
+            }
+          }
+        },
+        "contextMenu": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "customizaiton": {
+          "type": "object",
+          "properties": {
+            "enableScheme": {
+              "type": "boolean",
+              "default": false
+            },
+            "enableSetting": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "edit": {
+          "type": "obejct"
+        },
+        "filter": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            },
+            "filterStyle": {
+              "type": "string",
+              "default": "filter-column",
+              "enum": [
+                "filter-column",
+                "filter-row"
+              ]
+            },
+            "mode": {
+              "type": "string",
+              "default": "server",
+              "enum": [
+                "client",
+                "server"
+              ]
+            },
+            "showSummary": {
+              "type": "boolean",
+              "default": true
+            },
+            "onFilterChange": {
+              "type": "string"
+            }
+          }
+        },
+        "footer": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            },
+            "customFooterStyle": {
+              "type": "object"
+            },
+            "footerDataCommand": {
+              "type": "string"
+            },
+            "footerDataFrom": {
+              "type": "string",
+              "default": "client"
+            },
+            "footerHeight": {
+              "type": "number",
+              "default": 29
+            },
+            "footerPosition": {
+              "type": "string",
+              "default": "bottom"
+            },
+            "footerTemplate": {
+              "type": "string"
+            }
+          }
+        },
+        "group": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            },
+            "customGroupRow": {
+              "type": "object"
+            },
+            "customGroupRowStyle": {
+              "type": "obejct"
+            },
+            "customSummaryStyle": {
+              "type": "obejct"
+            },
+            "groupColSpan": {
+              "type": "number",
+              "default": 1
+            },
+            "groupFields": {
+              "type": "array"
+            },
+            "showGroupedColumn": {
+              "type": "boolean",
+              "default": true
+            },
+            "showGroupPanel": {
+              "type": "boolean",
+              "default": false
+            },
+            "showSummary": {
+              "type": "boolean",
+              "default": false
+            },
+            "summaryPosition": {
+              "type": "string",
+              "default": "separate",
+              "enum": [
+                "separate",
+                "merge-to-group"
+              ]
+            },
+            "disableGroupOnEditing": {
+              "type": "boolean",
+              "default": true
+            },
+            "expandGroupRows": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        "header": {
+          "type": "object",
+          "properties": {
+            "wrapHeadings": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "pagination": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            },
+            "disablePagination": {
+              "type": "string"
+            },
+            "contentTemplate": {
+              "type": "string"
+            },
+            "index": {
+              "type": "number",
+              "default": 1
+            },
+            "mode": {
+              "type": "string",
+              "default": "server",
+              "enum": [
+                "server",
+                "client"
+              ]
+            },
+            "showGoto": {
+              "type": "boolean",
+              "default": false
+            },
+            "showIndex": {
+              "type": "boolean",
+              "default": true
+            },
+            "showLimits": {
+              "type": "boolean",
+              "default": false
+            },
+            "showPageInfo": {
+              "type": "boolean",
+              "default": true
+            },
+            "size": {
+              "type": "number",
+              "default": 20
+            },
+            "sizeLimits": {
+              "type": "array",
+              "default": [
+                10,
+                20,
+                30,
+                50,
+                100
+              ]
+            },
+            "onPageChange": {
+              "type": "string"
+            },
+            "onPageSizeChange": {
+              "type": "string"
+            }
+          }
+        },
+        "row": {
+          "type": "object",
+          "properties": {
+            "customRowStyle": {
+              "type": "object"
+            },
+            "disable": {
+              "type": "obejct"
+            },
+            "height": {
+              "type": "number",
+              "default": 30
+            },
+            "showHovering": {
+              "type": "boolean",
+              "default": true
+            },
+            "wrapContent": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "rowNumber": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            },
+            "heading": {
+              "type": "string",
+              "default": "序号"
+            },
+            "width": {
+              "type": "number",
+              "default": 36
+            },
+            "onClickRow": {
+              "type": "string"
+            },
+            "onDoubleClickRow": {
+              "type": "string"
+            }
+          }
+        },
+        "selection": {
+          "type": "object",
+          "properties": {
+            "enableSelectRow": {
+              "type": "boolean",
+              "description": "允许选中行",
+              "default": true
+            },
+            "enable": {
+              "type": "boolean",
+              "default": true
+            },
+            "checkOnSelect": {
+              "type": "boolean",
+              "default": false
+            },
+            "clearSelectionOnEmpty": {
+              "type": "boolean",
+              "default": true
+            },
+            "customSelectionItem": {
+              "type": "object"
+            },
+            "focusSelection": {
+              "type": "string",
+              "default": "current",
+              "enum": [
+                "current",
+                "all"
+              ]
+            },
+            "keepSelectingOnClick": {
+              "type": "boolean",
+              "default": true
+            },
+            "keepSelectingOnPaging": {
+              "type": "boolean",
+              "default": true
+            },
+            "multiSelect": {
+              "type": "boolean",
+              "default": false
+            },
+            "selectionMode": {
+              "type": "string",
+              "default": "default"
+            },
+            "selectOnCheck": {
+              "type": "boolean",
+              "default": false
+            },
+            "selectOnEditing": {
+              "type": "boolean",
+              "default": false
+            },
+            "showCheckbox": {
+              "type": "boolean",
+              "default": false
+            },
+            "showCheckAll": {
+              "type": "boolean",
+              "default": false
+            },
+            "showSelection": {
+              "type": "boolean",
+              "default": false
+            },
+            "onBeforeSelect": {
+              "type": "string"
+            },
+            "onBeforeUnCheck": {},
+            "onBeforeUnSelect": {
+              "type": "string"
+            },
+            "onCheckAll": {
+              "type": "string"
+            },
+            "onChecked": {
+              "type": "string"
+            },
+            "onSelectionChange": {
+              "type": "string"
+            },
+            "onUnCheckAll": {
+              "type": "string"
+            },
+            "onUnChecked": {
+              "type": "string"
+            },
+            "onCheckedChange": {
+              "type": "string"
+            }
+          }
+        },
+        "sort": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            },
+            "fields": {
+              "type": "array"
+            },
+            "mode": {
+              "type": "string",
+              "default": "client",
+              "enum": [
+                "client",
+                "server"
+              ]
+            },
+            "multiSort": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            },
+            "customSummaryStyle": {
+              "type": "object"
+            },
+            "groupFields": {
+              "type": "array"
+            },
+            "mode": {
+              "type": "string",
+              "default": "client",
+              "enum": [
+                "client",
+                "server"
+              ]
+            },
+            "position": {
+              "type": "boolean",
+              "default": "bottom",
+              "enum": [
+                "bottom",
+                "top",
+                "both"
+              ]
+            }
+          }
+        },
+        "toolbar": {
+          "type": "object",
+          "properties": {
+            "enable": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "visualization": {},
+        "onSelectionChange": {
+          "type": "string",
+          "description": "行切换事件"
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type",
+          "columns"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "array",
+        "boolean",
+        "obejct",
+        "object",
+        "string"
+      ],
+      "property_count": 34,
+      "required_count": 3,
+      "has_events": false
+    },
+    "tree-view.schema": {
+      "file_name": "tree-view.schema.json",
+      "basic_info": {
+        "title": "tree-view",
+        "description": "A Farris Component",
+        "$id": "https://farris-design.gitee.io/tree-view.schema.json",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object"
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for tree-view"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type string of tree-view",
+          "default": "tree-view"
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "type": "object"
+        },
+        "disable": {
+          "type": "string",
+          "default": false
+        },
+        "editable": {
+          "type": "boolean",
+          "default": true
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": false
+        },
+        "require": {
+          "type": "boolean",
+          "default": false
+        },
+        "tabindex": {
+          "type": "number",
+          "default": -1
+        },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "constraints": {
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "events": {},
+      "data_types": [
+        "boolean",
+        "number",
+        "object",
+        "string"
+      ],
+      "property_count": 11,
+      "required_count": 2,
+      "has_events": false
+    }
+  },
+  "statistics": {
+    "most_common_properties": {
+      "type": 50,
+      "id": 48,
+      "appearance": 38,
+      "visible": 32,
+      "readonly": 24,
+      "binding": 19,
+      "disabled": 19,
+      "editable": 17,
+      "tabindex": 16,
+      "placeholder": 15,
+      "required": 12,
+      "title": 9,
+      "contents": 8,
+      "textAlign": 7,
+      "textField": 7,
+      "disable": 6,
+      "enableLinkLabel": 6,
+      "label": 6,
+      "require": 6,
+      "size": 6
+    },
+    "property_types_distribution": {
+      "string": 289,
+      "boolean": 205,
+      "object": 145,
+      "number": 65,
+      "array": 33,
+      "enum": 11,
+      "function": 8,
+      "sting": 7,
+      "obejct": 5,
+      "Array": 4,
+      "unknown": 2,
+      "events": 1,
+      "ojbect": 1,
+      "String": 1,
+      "Object": 1,
+      "切换标签页事件": 1
+    },
+    "components_with_events": [
+      "data-grid.schema",
+      "lookup.schema"
+    ],
+    "components_by_complexity": {
+      "simple": [
+        "configuration-parameter-editor.schema",
+        "drag-drop-rules.schema",
+        "events-editor.schema",
+        "fieldset.schema",
+        "filter-bar-config.schema",
+        "html-template.schema",
+        "menu-lookup.schema",
+        "response-form-layout-setting.schema",
+        "response-layout-splitter.schema"
+      ],
+      "medium": [
+        "button.schema",
+        "checkbox.schema",
+        "code-editor.schema",
+        "component.schema",
+        "drawer.schema",
+        "external-container.schema",
+        "filter-bar.schema",
+        "form-group.schema",
+        "list-nav.schema",
+        "list-view.schema",
+        "query-solution-config.schema",
+        "query-solution.schema",
+        "radio-group.schema",
+        "response-form.schema",
+        "response-layout-editor-setting.schema",
+        "response-toolbar-item.schema",
+        "response-toolbar.schema",
+        "section-toolbar-item.schema",
+        "splitter-pane.schema",
+        "switch.schema",
+        "tab-page.schema",
+        "tab-toolbar-item.schema",
+        "tabs.schema",
+        "tree-view.schema"
+      ],
+      "complex": [
+        "button-edit.schema",
+        "check-group.schema",
+        "combo-list.schema",
+        "combo-tree.schema",
+        "data-grid-column.schema",
+        "data-grid.schema",
+        "date-picker.schema",
+        "expression-editor.schema",
+        "field-selector.schema",
+        "input-group.schema",
+        "item-collection-editor.schema",
+        "lookup.schema",
+        "number-range.schema",
+        "number-spinner.schema",
+        "page-header.schema",
+        "property-editor.schema",
+        "schema-editor.schema",
+        "section.schema",
+        "textarea.schema",
+        "time-picker.schema",
+        "tree-grid-column.schema",
+        "tree-grid.schema"
+      ]
+    }
+  }
+}
