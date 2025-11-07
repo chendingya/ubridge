@@ -43,5 +43,3 @@ $ crewai run
 ## 了解 Crew
 
 NL2DSL-MAS 团队由多个 AI 智能体组成，每个智能体都有独特的角色、目标和工作。这些智能体在定义在 `config/tasks.yaml` 中的一系列任务上进行协作，利用它们的集体技能来实现复杂目标。`config/agents.yaml` 文件概述了团队中每个智能体的能力和配置。
-
-111
