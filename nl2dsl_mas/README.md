@@ -245,12 +245,6 @@ nl2dsl_mas/
 
 本项目遵循 **Apache License 2.0** 协议，详见外层项目 LICENSE 文件。
 
-## 联系方式
-
-- 作者：SummCoder
-- 邮箱：2404174187@qq.com
-- 项目主页：[UBridge - 语桥](../README.md)
-
 ---
 
 > 💡 **提示**：本 MCP Server 是 UBridge 多智能体系统的知识中枢，为实现"自然语言 → UBML DSL"的自动转换提供核心支持。
