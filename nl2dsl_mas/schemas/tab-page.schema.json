@@ -59,8 +59,8 @@
         },
         "onTabChange":{
             "description": "",
-            "type": "切换标签页事件",
-            "default": ""
+            "type": "string",
+            "default": "切换标签页事件"
         },
         "onTabRemove":{
             "description": "",
