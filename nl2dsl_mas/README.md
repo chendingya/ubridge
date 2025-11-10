@@ -215,7 +215,7 @@ nl2dsl_mas/
 ## 开发计划
 
 - [x] 基础 MCP Server 框架搭建
-- [ ] 实现 Resources：Schema 文件访问
+- [x] 实现 Resources：Schema 文件访问
 - [ ] 实现 Tools：语义搜索和验证
 - [ ] 集成 ChromaDB 向量数据库
 - [ ] 添加 Prompts：交互模板
