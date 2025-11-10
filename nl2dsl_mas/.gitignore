@@ -35,7 +35,7 @@ uv.lock
 # 注意：如果这些文件已经被Git跟踪，需要先执行 git rm --cached <file> 命令取消跟踪
 ubml_graphrag/output/
 ubml_graphrag/cache/
-ubml_graphrag/input/
+# ubml_graphrag/input/
 ubml_graphrag/logs/
 ubml_graphrag/.env
 
