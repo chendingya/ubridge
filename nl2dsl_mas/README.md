@@ -225,11 +225,11 @@ nl2dsl_mas/
 
 ## 技术栈
 
-- **MCP SDK**：`mcp[cli]>=1.20.0` - Model Context Protocol Python 实现
-- **FastMCP**：简化的 MCP Server 框架
-- **ChromaDB**：向量数据库（用于 RAG 检索）
-- **Pydantic**：数据验证和 Schema 处理
-- **jsonschema**：JSON Schema 验证库
+- **GraphRAG** - 知识图谱构建和查询框架
+- **阿里云百炼** - 向量模型 (text-embedding-v3) + 大模型 (qwen-max)
+- **MCP SDK** - Model Context Protocol Python 实现
+- **FastMCP** - 简化的 MCP Server 框架
+- **LanceDB** - 向量数据库（GraphRAG 默认）
 
 ## 贡献指南
 

@@ -1,3 +1,52 @@
-.env
+# ===== Python =====
 __pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ===== Virtual Environment =====
+.venv/
+venv/
+ENV/
+env/
+
+# ===== Environment Variables (contains API keys) =====
+.env
+*.env.local
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 .DS_Store
+
+# ===== UV Lock =====
+uv.lock
+
+# ===== GraphRAG Generated Files (Large, can be rebuilt) =====
+# 这些文件会在运行 build_knowledge_graph.py 时自动生成
+# 注意：如果这些文件已经被Git跟踪，需要先执行 git rm --cached <file> 命令取消跟踪
+ubml_graphrag/output/
+ubml_graphrag/cache/
+ubml_graphrag/input/
+ubml_graphrag/logs/
+ubml_graphrag/.env
+
+# ===== Keep These (Configuration & Source) =====
+# 以下文件应该保留在版本控制中：
+# ubml_graphrag/settings.yaml     - GraphRAG 配置
+# ubml_graphrag/prompts/          - Prompt 模板
+# ubml_graphrag/metadata.json     - 可选，文档元数据
+# schemas/                        - 源 Schema 文件（必须）
+# references/                     - 参考文档（必须）
+# build_knowledge_graph.py        - 构建脚本（必须）
+
+# ===== Optional: Test & Temp Files =====
+test-*.py
