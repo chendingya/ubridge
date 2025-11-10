@@ -7,12 +7,15 @@ requires-python = ">=3.10,<3.14"
 dependencies = [
     "httpx>=0.28.1",
     "mcp[cli]>=1.20.0",
+    "jsonschema>=4.21.0",
 ]
 
 ## No console scripts defined currently because the previous crewAI entrypoints were removed.
 ## Add a script here later, e.g.:
 ## [project.scripts]
 ## ubml = "nl2dsl_mas.ubml:run"  # after you implement a run() in ubml.py
+[project.scripts]
+ubml-mcp = "nl2dsl_mas.ubml:run"
 
 [build-system]
 requires = ["hatchling"]

@@ -31,7 +31,7 @@
         },
         "disable": {
             "description": "按钮组件的禁用状态",
-            "type": "string",
+            "type": "boolean",
             "default": false
         },
         "text": {
@@ -56,7 +56,7 @@
         },
         "onClick": {
             "description": "按钮组件的点击事件",
-            "type": "sting",
+            "type": "string",
             "default": ""
         }        
     },
