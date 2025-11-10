@@ -34,7 +34,7 @@
         },
         "editor": {
             "description": "",
-            "type": "obejct",
+            "type": "object",
             "default": null
         },
         "label": {

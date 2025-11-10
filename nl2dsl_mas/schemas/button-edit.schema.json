@@ -102,7 +102,7 @@
         },
         "onClickLinkLabel": {
             "description": "",
-            "type": "sting",
+            "type": "string",
             "default": ""
         },
         "autoComplete": {
@@ -177,7 +177,7 @@
         },
         "popupClass":{
             "description": "",
-            "type": "sting",
+            "type": "string",
             "default": ""
         },
         "separator": {

@@ -29,7 +29,7 @@
         },
         "editor": {
             "description": "",
-            "type": "obejct",
+            "type": "object",
             "default": {}
         },
         "field": {

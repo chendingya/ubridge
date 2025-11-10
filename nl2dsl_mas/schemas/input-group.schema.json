@@ -108,7 +108,7 @@
         },
         "onClickLinkLabel": {
             "description": "",
-            "type": "sting",
+            "type": "string",
             "default": ""
         },
         "addonDisabled": {

@@ -200,7 +200,7 @@
             }
         },
         "edit": {
-            "type": "obejct",
+            "type": "object",
             "properties": {
                 "mode": {
                     "description": "",
@@ -321,11 +321,11 @@
                 },
                 "customGroupRowStyle": {
                     "description": "",
-                    "type": "obejct"
+                    "type": "object"
                 },
                 "customSummaryStyle": {
                     "description": "",
-                    "type": "obejct"
+                    "type": "object"
                 },
                 "groupColSpan": {
                     "description": "",
@@ -472,7 +472,7 @@
                 },
                 "disable": {
                     "description": "",
-                    "type": "obejct"
+                    "type": "object"
                 },
                 "height": {
                     "description": "",

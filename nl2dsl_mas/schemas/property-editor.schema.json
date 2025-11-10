@@ -68,22 +68,22 @@
         },
         "propertyTypes": {
             "description": "",
-            "type": "Array",
+            "type": "array",
             "default": []
         },
         "constEnums": {
             "description": "",
-            "type": "Array",
+            "type": "array",
             "default": []
         },
         "constType": {
             "description": "",
-            "type": "String",
+            "type": "string",
             "default": ""
         },
         "variables": {
             "description": "",
-            "type": "Array",
+            "type": "array",
             "default": []
         },
         "controlName": {
@@ -103,12 +103,12 @@
         },
         "stateMachines": {
             "description": "",
-            "type": "Array",
+            "type": "array",
             "default": []
         },
         "expressionConfig": {
             "description": "",
-            "type": "Object",
+            "type": "object",
             "default": {}
         }   
     },

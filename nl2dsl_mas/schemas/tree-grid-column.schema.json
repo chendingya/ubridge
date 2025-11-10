@@ -28,7 +28,7 @@
         },
         "editor": {
             "description": "",
-            "type": "obejct"
+            "type": "object"
         },
         "field": {
             "description": "",
