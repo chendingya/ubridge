@@ -38,11 +38,11 @@
         │                         │
         │                         │
 ┌───────▼─────────────────────────▼──────────────────────────┐
-│            UBML Knowledge Base (ubml_graphrag/)             │
+│            UBML Knowledge Base (src/nl2dsl_mas/ubml_graphrag/)             │
 │  ┌────────────────────────────────────────────────────┐   │
 │  │  Vector Index (LanceDB)                            │   │
 │  │  • 向量数据库                                       │   │
-│  │  • text-embedding-v3 (百炼 1536 维)                │   │
+│  │  • text-embedding-v4                               │   │
 │  │  • 文档嵌入索引                                     │   │
 │  └────────────────────────────────────────────────────┘   │
 │  ┌────────────────────────────────────────────────────┐   │
@@ -54,8 +54,8 @@
 │  ┌────────────────────────────────────────────────────┐   │
 │  │  Source Documents (input/)                         │   │
 │  │  • Markdown 格式化文档                              │   │
-│  │  • 来自 schemas/ (60+ 组件)                        │   │
-│  │  • 来自 references/ (参考文档)                     │   │
+│  │  • 来自 schemas/ (60+ 组件)                         │   │
+│  │  • 来自 references/ (参考文档)                      │   │
 │  └────────────────────────────────────────────────────┘   │
 └──────────────────────────────────────────────────────────┘
                      ▲
@@ -100,7 +100,7 @@ schemas/*.schema.json ─┐
 references/*.md ───────┘                           │
                                                    │
                                                    ▼
-                                        ubml_graphrag/input/
+                                        src/nl2dsl_mas/ubml_graphrag/input/
                                                    │
                                                    │
                     ┌──────────────────────────────┘
@@ -129,7 +129,7 @@ references/*.md ───────┘                           │
         └───────────┼───────────┘
                     │
                     ▼
-            ubml_graphrag/output/
+            src/nl2dsl_mas/ubml_graphrag/output/
 ```
 
 ### 2. 查询处理流程
@@ -223,7 +223,7 @@ def generate_ubml_component(...) -> List[Any]:
 
 **存储结构**:
 ```
-ubml_graphrag/output/
+src/nl2dsl_mas/ubml_graphrag/output/
 ├── create_final_nodes.parquet         # 节点（实体）
 ├── create_final_relationships.parquet # 边（关系）
 ├── create_final_communities.parquet   # 社区
@@ -285,7 +285,7 @@ requests_per_minute: 60   # 每分钟请求限额
 ### 2. 缓存机制
 
 ```
-ubml_graphrag/cache/
+src/nl2dsl_mas/ubml_graphrag/cache/
 ├── embeddings/        # 向量缓存
 ├── entities/          # 实体提取缓存
 └── relationships/     # 关系提取缓存
@@ -316,7 +316,7 @@ python build_knowledge_graph.py
 
 ### 2. 切换向量模型
 
-编辑 `ubml_graphrag/settings.yaml`:
+编辑 `src/nl2dsl_mas/ubml_graphrag/settings.yaml`:
 ```yaml
 default_embedding_model:
   model: text-embedding-v2  # 或其他模型
@@ -324,7 +324,7 @@ default_embedding_model:
 
 ### 3. 自定义 Prompt
 
-编辑 `ubml_graphrag/prompts/*.txt`:
+编辑 `src/nl2dsl_mas/ubml_graphrag/prompts/*.txt`:
 - `extract_graph.txt` - 实体提取提示
 - `local_search_system_prompt.txt` - Local Search 系统提示
 - `global_search_map_system_prompt.txt` - Global Search Map 提示
@@ -336,7 +336,7 @@ default_embedding_model:
 ### 1. 日志文件
 
 ```
-ubml_graphrag/logs/
+src/nl2dsl_mas/ubml_graphrag/logs/
 └── indexing-engine.log  # 索引构建日志
 ```
 
@@ -347,7 +347,7 @@ ubml_graphrag/logs/
 ubml://status
 
 # CLI 命令
-graphrag query --root ubml_graphrag --method local --query "test"
+graphrag query --root src/nl2dsl_mas/ubml_graphrag --method local --query "test"
 ```
 
 ### 3. 索引统计
@@ -356,11 +356,11 @@ graphrag query --root ubml_graphrag --method local --query "test"
 import pandas as pd
 
 # 读取节点数据
-nodes = pd.read_parquet("ubml_graphrag/output/create_final_nodes.parquet")
+nodes = pd.read_parquet("src/nl2dsl_mas/ubml_graphrag/output/create_final_nodes.parquet")
 print(f"节点数量: {len(nodes)}")
 
 # 读取关系数据
-edges = pd.read_parquet("ubml_graphrag/output/create_final_relationships.parquet")
+edges = pd.read_parquet("src/nl2dsl_mas/ubml_graphrag/output/create_final_relationships.parquet")
 print(f"关系数量: {len(edges)}")
 ```
 

@@ -4,7 +4,7 @@
 
 ```powershell
 # 1. 配置 API Key
-# 编辑 ubml_graphrag/.env，填入百炼 API Key
+# 编辑 src/nl2dsl_mas/ubml_graphrag/.env，填入百炼 API Key
 
 # 2. 一键启动
 .\quick_start.ps1
@@ -30,10 +30,10 @@ python test_graphrag_rag.py
 ### 查询（CLI）
 ```powershell
 # 向量检索
-graphrag query --root ubml_graphrag --method local --query "你的问题"
+graphrag query --root src/nl2dsl_mas/ubml_graphrag --method local --query "你的问题"
 
 # 知识图谱
-graphrag query --root ubml_graphrag --method global --query "你的问题"
+graphrag query --root src/nl2dsl_mas/ubml_graphrag --method global --query "你的问题"
 ```
 
 ---
@@ -124,12 +124,12 @@ graphrag query --root ubml_graphrag --method global --query "你的问题"
 
 ## 🔧 配置文件
 
-### ubml_graphrag/.env
+### src/nl2dsl_mas/ubml_graphrag/.env
 ```bash
 DASHSCOPE_API_KEY=sk-xxx  # 百炼 API Key
 ```
 
-### ubml_graphrag/settings.yaml
+### src/nl2dsl_mas/ubml_graphrag/settings.yaml
 ```yaml
 models:
   default_chat_model:
@@ -146,12 +146,12 @@ models:
 nl2dsl_mas/
 ├── schemas/          # 60+ UBML Schema
 ├── references/       # 参考文档
-├── ubml_graphrag/    # 知识库
-│   ├── .env         # 配置
-│   ├── input/       # 源文档
-│   └── output/      # 索引
 ├── src/nl2dsl_mas/
-│   └── ubml.py      # MCP Server
+│   ├── ubml_graphrag/  # 知识库
+│   │   ├── .env         # 配置
+│   │   ├── input/       # 源文档
+│   │   └── output/      # 索引
+│   └── ubml.py          # MCP Server
 └── build_knowledge_graph.py  # 构建脚本
 ```
 
@@ -162,7 +162,7 @@ nl2dsl_mas/
 ### API Key 无效
 ```bash
 # 检查配置
-cat ubml_graphrag/.env
+cat src/nl2dsl_mas/ubml_graphrag/.env
 
 # 验证 Key
 # 访问: https://bailian.console.aliyun.com/
@@ -171,7 +171,7 @@ cat ubml_graphrag/.env
 ### 索引未构建
 ```bash
 # 检查输出目录
-ls ubml_graphrag/output/
+ls src/nl2dsl_mas/ubml_graphrag/output/
 
 # 重新构建
 python build_knowledge_graph.py

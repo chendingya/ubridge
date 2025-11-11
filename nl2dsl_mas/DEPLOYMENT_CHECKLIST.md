@@ -34,15 +34,15 @@
 
 ### 2.2 配置环境变量
 ```powershell
-□ 复制示例文件：cp .env.example ubml_graphrag/.env
-□ 编辑 ubml_graphrag/.env
+□ 复制示例文件：cp .env.example src/nl2dsl_mas/ubml_graphrag/.env
+□ 编辑 src/nl2dsl_mas/ubml_graphrag/.env
 □ 填入真实 API Key（替换 sk-xxxxxxxx）
 □ 保存文件
 ```
 
 ### 2.3 验证配置
 ```powershell
-□ 检查文件存在：Test-Path ubml_graphrag/.env
+□ 检查文件存在：Test-Path src/nl2dsl_mas/ubml_graphrag/.env
 □ 确认 Key 长度正确（约 40-50 字符）
 □ 确认没有多余空格或引号
 ```
@@ -57,7 +57,7 @@
   - schemas/ 包含 JSON Schema 文件
   - references/ 包含 Markdown 文档
 □ 清理旧数据（如果需要）：
-  Remove-Item ubml_graphrag/output/ -Recurse -Force
+  Remove-Item src/nl2dsl_mas/ubml_graphrag/output/ -Recurse -Force
 ```
 
 ### 3.2 执行构建
@@ -73,11 +73,11 @@
 ### 3.3 构建后验证
 ```powershell
 □ 检查 input/ 目录：
-  ls ubml_graphrag/input/*.md | Measure-Object
+  ls src/nl2dsl_mas/ubml_graphrag/input/*.md | Measure-Object
   预期: 122 个文件
 
 □ 检查 output/ 目录：
-  ls ubml_graphrag/output/
+  ls src/nl2dsl_mas/ubml_graphrag/output/
   预期包含:
   ✓ documents.parquet
   ✓ text_units.parquet
@@ -87,7 +87,7 @@
   ✓ lancedb/ (目录)
 
 □ 检查 output 大小：
-  (Get-ChildItem ubml_graphrag/output/ -Recurse | Measure-Object -Property Length -Sum).Sum / 1MB
+  (Get-ChildItem src/nl2dsl_mas/ubml_graphrag/output/ -Recurse | Measure-Object -Property Length -Sum).Sum / 1MB
   预期: 150-450 MB
 ```
 
@@ -98,10 +98,10 @@
 ### 4.1 基础查询测试
 ```powershell
 □ 本地查询：
-  graphrag query --root ubml_graphrag --method local --query "button 组件的属性"
+  graphrag query --root src/nl2dsl_mas/ubml_graphrag --method local --query "button 组件的属性"
 
 □ 全局查询：
-  graphrag query --root ubml_graphrag --method global --query "UBML 的核心组件有哪些类别"
+  graphrag query --root src/nl2dsl_mas/ubml_graphrag --method global --query "UBML 的核心组件有哪些类别"
 ```
 
 ### 4.2 运行测试脚本
@@ -169,7 +169,7 @@
 
 ### 6.2 配置文件审查
 ```
-□ ubml_graphrag/.env - 包含真实 API Key，不提交
+□ src/nl2dsl_mas/ubml_graphrag/.env - 包含真实 API Key，不提交
 □ .env.example - 示例 Key，已提交
 □ settings.yaml - 无敏感信息，已提交
 ```
@@ -194,7 +194,7 @@
 
 ### 必须通过的测试
 - [ ] `python build_knowledge_graph.py` 成功完成
-- [ ] `ubml_graphrag/output/` 包含所有 .parquet 文件
+- [ ] `src/nl2dsl_mas/ubml_graphrag/output/` 包含所有 .parquet 文件
 - [ ] `graphrag query --method local` 返回有效结果
 - [ ] `graphrag query --method global` 返回有效结果
 - [ ] `python test_graphrag_rag.py` 所有测试通过
@@ -229,7 +229,7 @@ file_pattern: ".*\\.md$"   # ❌ 错误（$ 会被解析）
 **解决**：
 ```powershell
 # 清理并重建
-Remove-Item ubml_graphrag/output/ -Recurse -Force
+Remove-Item src/nl2dsl_mas/ubml_graphrag/output/ -Recurse -Force
 python build_knowledge_graph.py
 ```
 
@@ -240,7 +240,7 @@ python build_knowledge_graph.py
 **解决**：
 ```powershell
 # 检查配置
-cat ubml_graphrag/.env
+cat src/nl2dsl_mas/ubml_graphrag/.env
 
 # 确保格式正确：
 DASHSCOPE_API_KEY=sk-xxxx...

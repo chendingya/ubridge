@@ -296,7 +296,16 @@ def main() -> None:
 
     project_root = Path(__file__).parent
     schemas_dir = project_root / "schemas"
-    graphrag_root = project_root / "ubml_graphrag"
+
+    default_graphrag_root = project_root / "src" / "nl2dsl_mas" / "ubml_graphrag"
+    legacy_graphrag_root = project_root / "ubml_graphrag"
+
+    graphrag_root = default_graphrag_root
+    if not default_graphrag_root.exists() and legacy_graphrag_root.exists():
+        print("⚠️  检测到旧版 GraphRAG 目录 ubml_graphrag/，暂时继续使用该路径。")
+        print("   建议将内容迁移至 src/nl2dsl_mas/ubml_graphrag/ 并删除旧目录以保持一致性。\n")
+        graphrag_root = legacy_graphrag_root
+
     docs_dir = graphrag_root / "input"
 
     if not schemas_dir.exists():
@@ -307,7 +316,7 @@ def main() -> None:
         shutil.rmtree(docs_dir)
     print("✓ Cleaned\n")
 
-    # 加载环境变量 - 优先从 ubml_graphrag/.env 加载百炼配置
+    # 加载环境变量 - 优先从 GraphRAG 项目目录中的 .env 加载百炼配置
     print("🔑 Loading configuration...")
     graphrag_env = graphrag_root / ".env"
     if graphrag_env.exists():
@@ -320,7 +329,8 @@ def main() -> None:
     # 验证百炼 API Key
     if "DASHSCOPE_API_KEY" not in os.environ or os.environ["DASHSCOPE_API_KEY"] == "<YOUR_DASHSCOPE_API_KEY>":
         raise EnvironmentError(
-            "\n❌ 错误: 请在 ubml_graphrag/.env 中配置 DASHSCOPE_API_KEY（阿里云百炼 API Key）"
+            "\n❌ 错误: 请在 src/nl2dsl_mas/ubml_graphrag/.env 中配置 DASHSCOPE_API_KEY（阿里云百炼 API Key）。"
+            "\n   如果仍在使用旧路径，请在 ubml_graphrag/.env 中进行配置。"
         )
     print(f"✓ API Key configured: {os.environ['DASHSCOPE_API_KEY'][:10]}...\n")
 

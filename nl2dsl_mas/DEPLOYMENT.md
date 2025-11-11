@@ -23,17 +23,17 @@ cd nl2dsl_mas
 
 ## 🔑 2. 配置 API Key
 
-创建 `ubml_graphrag/.env` 文件：
+创建 `src/nl2dsl_mas/ubml_graphrag/.env` 文件：
 
 ```bash
 # 方式 1: 复制示例文件
-cp .env.example ubml_graphrag/.env
+cp .env.example src/nl2dsl_mas/ubml_graphrag/.env
 
 # 方式 2: 直接创建
-echo "DASHSCOPE_API_KEY=sk-your-actual-key-here" > ubml_graphrag/.env
+echo "DASHSCOPE_API_KEY=sk-your-actual-key-here" > src/nl2dsl_mas/ubml_graphrag/.env
 ```
 
-编辑 `ubml_graphrag/.env`，填入你的真实 API Key：
+编辑 `src/nl2dsl_mas/ubml_graphrag/.env`，填入你的真实 API Key：
 
 ```bash
 DASHSCOPE_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxx
@@ -70,12 +70,12 @@ python build_knowledge_graph.py
 1. 将 `schemas/` 下的 JSON Schema 转换为 Markdown
 2. 导入 `references/` 下的参考文档
 3. 使用百炼 API 构建知识图谱和向量索引
-4. 生成 `ubml_graphrag/output/` 目录（150-450 MB）
+4. 生成 `src/nl2dsl_mas/ubml_graphrag/output/` 目录（150-450 MB）
 
 **构建完成后的目录结构**：
 
 ```
-ubml_graphrag/
+src/nl2dsl_mas/ubml_graphrag/
 ├── input/         ✅ 自动生成（Markdown 文档）
 ├── output/        ✅ 自动生成（索引数据，150-450MB）
 ├── cache/         ✅ 自动生成（缓存）
@@ -94,7 +94,7 @@ ubml_graphrag/
 python test_graphrag_rag.py
 
 # 或手动测试查询
-graphrag query --root ubml_graphrag --method local --query "button 组件的属性"
+graphrag query --root src/nl2dsl_mas/ubml_graphrag --method local --query "button 组件的属性"
 ```
 
 ---
@@ -137,12 +137,12 @@ uv run src/nl2dsl_mas/ubml.py
 | `schemas/` | ✅ 是 | 源 Schema 数据 |
 | `references/` | ✅ 是 | 参考文档 |
 | `build_knowledge_graph.py` | ✅ 是 | 构建脚本 |
-| `ubml_graphrag/settings.yaml` | ✅ 是 | 配置文件 |
-| `ubml_graphrag/prompts/` | ✅ 是 | Prompt 模板 |
-| `ubml_graphrag/output/` | ❌ 否 | 可重建（大文件） |
-| `ubml_graphrag/cache/` | ❌ 否 | 可重建 |
-| `ubml_graphrag/input/` | ❌ 否 | 自动生成 |
-| `ubml_graphrag/.env` | ❌ 否 | 包含密钥 |
+| `src/nl2dsl_mas/ubml_graphrag/settings.yaml` | ✅ 是 | 配置文件 |
+| `src/nl2dsl_mas/ubml_graphrag/prompts/` | ✅ 是 | Prompt 模板 |
+| `src/nl2dsl_mas/ubml_graphrag/output/` | ❌ 否 | 可重建（大文件） |
+| `src/nl2dsl_mas/ubml_graphrag/cache/` | ❌ 否 | 可重建 |
+| `src/nl2dsl_mas/ubml_graphrag/input/` | ❌ 否 | 自动生成 |
+| `src/nl2dsl_mas/ubml_graphrag/.env` | ❌ 否 | 包含密钥 |
 
 ---
 
@@ -162,7 +162,7 @@ python build_knowledge_graph.py
 ### Q: 构建失败，提示 API Key 无效
 ```bash
 # 检查配置
-cat ubml_graphrag/.env
+cat src/nl2dsl_mas/ubml_graphrag/.env
 
 # 验证 Key
 # 访问 https://bailian.console.aliyun.com/
@@ -170,14 +170,14 @@ cat ubml_graphrag/.env
 
 ### Q: 构建很慢
 ```bash
-# 降低并发数，编辑 ubml_graphrag/settings.yaml：
+# 降低并发数，编辑 src/nl2dsl_mas/ubml_graphrag/settings.yaml：
 concurrent_requests: 5  # 默认是 10
 ```
 
 ### Q: 查询无结果
 ```bash
 # 确认索引已构建
-ls ubml_graphrag/output/
+ls src/nl2dsl_mas/ubml_graphrag/output/
 
 # 重新构建
 python build_knowledge_graph.py
