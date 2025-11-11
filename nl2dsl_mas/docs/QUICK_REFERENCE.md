@@ -189,7 +189,7 @@ concurrent_requests: 5  # 降低并发
 
 | 文档 | 说明 |
 |------|------|
-| [README.md](README.md) | 项目概览 |
+| [README.md](../README.md) | 项目概览 |
 | [README_使用指南.md](README_使用指南.md) | 详细教程 |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | 架构说明 |
 | [IMPLEMENTATION_SUMMARY.md](IMPLEMENTATION_SUMMARY.md) | 实施总结 |

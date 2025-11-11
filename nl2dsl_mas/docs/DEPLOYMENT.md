@@ -187,7 +187,7 @@ python build_knowledge_graph.py
 
 ## 📚 更多文档
 
-- [README.md](README.md) - 项目概览
+- [README.md](../README.md) - 项目概览
 - [README_使用指南.md](README_使用指南.md) - 详细教程
 - [ARCHITECTURE.md](ARCHITECTURE.md) - 架构说明
 - [QUICK_REFERENCE.md](QUICK_REFERENCE.md) - 命令速查

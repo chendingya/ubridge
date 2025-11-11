@@ -2,7 +2,7 @@
 """测试schema_to_markdown函数是否能正确处理忽略字段和事件信息."""
 
 import json
-from build_knowledge_graph import schema_to_markdown
+from src.nl2dsl_mas.build_knowledge_graph import schema_to_markdown
 
 # 测试数据，模拟lookup.schema.json的内容
 test_schema = {
