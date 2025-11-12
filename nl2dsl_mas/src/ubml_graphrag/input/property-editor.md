@@ -77,25 +77,25 @@ A Farris Component
 - 默认值: `true`
 
 ### propertyTypes
-- 类型: `Array`
+- 类型: `array`
 - 是否必填: 否
 - 描述: 无描述
 - 默认值: `[]`
 
 ### constEnums
-- 类型: `Array`
+- 类型: `array`
 - 是否必填: 否
 - 描述: 无描述
 - 默认值: `[]`
 
 ### constType
-- 类型: `String`
+- 类型: `string`
 - 是否必填: 否
 - 描述: 无描述
 - 默认值: `""`
 
 ### variables
-- 类型: `Array`
+- 类型: `array`
 - 是否必填: 否
 - 描述: 无描述
 - 默认值: `[]`
@@ -119,13 +119,13 @@ A Farris Component
 - 默认值: `""`
 
 ### stateMachines
-- 类型: `Array`
+- 类型: `array`
 - 是否必填: 否
 - 描述: 无描述
 - 默认值: `[]`
 
 ### expressionConfig
-- 类型: `Object`
+- 类型: `object`
 - 是否必填: 否
 - 描述: 无描述
 - 默认值: `{}`

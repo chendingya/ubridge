@@ -40,7 +40,7 @@ A Farris data-grid-column Component
 - 描述: 无描述
 
 ### editor
-- 类型: `obejct`
+- 类型: `object`
 - 是否必填: 否
 - 描述: 无描述
 

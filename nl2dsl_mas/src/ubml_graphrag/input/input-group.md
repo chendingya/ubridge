@@ -1,223 +1,248 @@
-# 组件：input-group (input-group)
+# InputGroup 智能输入框（`input-group`）
 
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/input-group.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
+增强型文本输入框组件，支持自定义右侧按钮、文本对齐方式、清空功能、密码查看等功能，并可配置扩展区域与交互行为。
 
-## 概述
-A Farris Input Component
-
-## 必需字段
-- `type`
+---
 
 ## 属性说明
-### id
-- 类型: `string`
-- 是否必填: 否
-- 描述: The unique identifier for a Input Group
 
-### type
-- 类型: `string`
-- 是否必填: 是
-- 描述: The type string of Input Group component
-- 默认值: `"input-group"`
+**id** (`string`)  
+- 说明：组件的唯一标识符
 
-### appearance
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `{}`
+**type** (`string`)  
+- 默认值：`"input-group"`  
+- 必填  
+- 说明：组件类型字符串，用于标识为 InputGroup 组件
 
-### binding
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `{}`
+### 外观配置 (appearance)
 
-### formatValidation
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `{}`
+**class** (`string`)  
+- 说明：自定义 CSS 类名（对应参考文档中的 `customClass`）
 
-### editable
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `true`
+**style** (`string`)  
+- 说明：内联样式字符串
 
-### enableLinkLabel
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+### 绑定与验证
 
-### label
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+**binding** (`object`)  
+- 默认值：`{}`  
+- 说明：数据绑定相关配置（Schema 中无详细描述）
 
-### labelWidth
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
+**formatValidation** (`object`)  
+- 默认值：`{}`  
+- 说明：格式校验规则（Schema 中无详细描述）
 
-### placeholder
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+### 基础状态控制
 
-### readonly
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**editable** (`boolean`)  
+- 默认值：`true`  
+- 说明：是否允许编辑内容。设为 `false` 时禁止用户修改输入值
 
-### disabled
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**readonly** (`boolean`)  
+- 默认值：`false`  
+- 说明：设置为只读状态，用户无法修改内容但可聚焦和复制
 
-### required
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**disabled** (`boolean`)  
+- 默认值：`false`  
+- 说明：禁用整个输入框，包括交互和焦点获取（对应参考文档中的 `disable`）
 
-### tabIndex
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `-1`
+**visible** (`boolean`)  
+- 默认值：`true`  
+- 说明：控制组件是否可见（在 Schema 的 `ignore` 列表中，通常由框架自动处理）
 
-### maxLength
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+### 标签与布局
 
-### textAlign
-- 类型: `enum`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"left"`
-- 枚举取值: "left", "middle", "right"
+**label** (`string`)  
+- 默认值：`""`  
+- 说明：关联的标签文本（常用于表单场景）
 
-### visible
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `true`
+**labelWidth** (`number`)  
+- 说明：标签宽度（单位：px 或其他 CSS 单位，具体取决于实现）
 
-### onBlur
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+**placeholder** (`string`)  
+- 默认值：`""`  
+- 说明：占位提示文本
 
-### onClickLinkLabel
-- 类型: `sting`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+**maxLength** (`number`)  
+- 默认值：`""`（注意：Schema 默认值为空字符串，实际应为数字）  
+- 说明：限制输入的最大字符长度
 
-### addonDisabled
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**tabIndex** (`number`)  
+- 默认值：`-1`  
+- 说明：Tab 键导航顺序索引。`-1` 表示不可通过 Tab 聚焦（参考文档默认为 `0`，存在差异）
 
-### addonContent
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+### 文本与显示
 
-### autoHeight
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**textAlign** (`enum: "left" | "middle" | "right"`)  
+- 默认值：`"left"`  
+- 说明：输入框内文本的对齐方式  
+  - 注意：参考文档使用 `"center"`，而 Schema 使用 `"middle"`，可能存在命名不一致
 
-### enableAddon
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**autoHeight** (`boolean`)  
+- 默认值：`false`  
+- 说明：是否启用自动高度调整（适用于多行输入场景）
 
-### addonType
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"button"`
-- 枚举取值: "button", "static"
+**maxHeight** (`number`)  
+- 默认值：`500`  
+- 说明：当启用 `autoHeight` 时，内容区域的最大高度（单位：px）
 
-### enableClear
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `true`
+### 功能开关
 
-### enableViewPassword
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**enableClear** (`boolean`)  
+- 默认值：`true`  
+- 说明：是否在有输入内容时显示“清空”按钮
 
-### inputType
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"input"`
-- 枚举取值: "input", "password", "text"
+**enableViewPassword** (`boolean`)  
+- 默认值：`false`  
+- 说明：是否启用“查看密码明文”功能（仅当 `inputType` 为 `password` 时有效）
 
-### maxHeight
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `500`
+**required** (`boolean`)  
+- 默认值：`false`  
+- 说明：是否为必填项（影响表单验证）
 
-### popUp
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
+**showButtonWhenDisabled** (`boolean`)  
+- 默认值：`false`  
+- 说明：当组件处于 `disabled` 或 `readonly` 状态时，是否仍显示右侧操作按钮
 
-### groupText
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+### 扩展区域（Addon）
 
-### onClickHandle
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+**enableAddon** (`boolean`)  
+- 默认值：`false`  
+- 说明：是否启用右侧扩展区域（按钮或静态文本）
 
-### showButtonWhenDisabled
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**addonType** (`enum: "button" | "static"`)  
+- 默认值：`"button"`  
+- 说明：扩展区域的类型  
+  - `"button"`：可点击的按钮  
+  - `"static"`：不可交互的静态文本
 
-### onClear
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+**addonContent** (`string`)  
+- 默认值：`""`  
+- 说明：扩展区域显示的文本内容（对应参考文档中的 `groupText`）
 
-### updateOn
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"blur"`
+**addonDisabled** (`boolean`)  
+- 默认值：`false`  
+- 说明：是否禁用扩展按钮（仅当 `addonType="button"` 时有效）
 
-## 忽略字段
-以下字段在某些场景下应该被忽略：
-- `id`
-- `appearance`
-- `binding`
-- `visible`
+**onClickHandle** (`string`)  
+- 默认值：`""`  
+- 说明：点击扩展区域（图标/按钮）时触发的事件处理器名称（对应参考文档中的 `clickHandle` 事件）
+
+### 链接标签（Link Label）
+
+**enableLinkLabel** (`boolean`)  
+- 默认值：`false`  
+- 说明：是否启用链接样式的标签（如“忘记密码？”）
+
+**onClickLinkLabel** (`string`)  
+- 默认值：`""`  
+- 说明：点击链接标签时触发的事件处理器名称
+
+### 输入类型
+
+**inputType** (`enum: "input" | "password" | "text"`)  
+- 默认值：`"input"`  
+- 说明：输入框的类型  
+  - `"input"`：普通输入框（可能映射为 `text`）  
+  - `"password"`：密码输入框  
+  - `"text"`：文本输入框  
+  - ⚠️ 注意：参考文档中 `type` 支持 `text`、`number`、`password`、`textarea`，而 Schema 使用 `inputType` 且枚举不同，存在设计差异
+
+### 弹窗配置（PopUp）
+
+**popUp** (`object`)  
+- 说明：配置点击扩展区域时弹出的对话框（如选择器弹窗）
+  - **title** (`string`, 默认 `""`)：弹窗标题
+  - **width** (`number`, 默认 `800`)：宽度（px）
+  - **height** (`number`, 默认 `600`)：高度（px）
+  - **maxHeight** (`number`, 默认 `500`)：内容区最大高度
+  - **showMaxButton** (`boolean`, 默认 `true`)：是否显示最大化按钮
+  - **showCloseButton** (`boolean`, 默认 `true`)：是否显示关闭按钮
+  - **showFooter** (`boolean`, 默认 `true`)：是否显示底部区域
+  - **footerButtons** (`array`, 默认 `[]`)：底部按钮配置
+  - **contents** (`array`, 默认 `[]`)：弹窗内容组件列表
+  - **dataMapping** (`object`)：数据映射规则
+
+### 其他
+
+**groupText** (`string`)  
+- 默认值：`""`  
+- 说明：扩展按钮的文本（与 `addonContent` 功能重复？需确认是否为同一字段的不同命名）
+
+**onBlur** (`string`)  
+- 默认值：`""`  
+- 说明：失去焦点时触发的事件处理器名称
+
+**onClear** (`string`)  
+- 默认值：`""`  
+- 说明：点击清空按钮时触发的事件处理器名称
+
+**updateOn** (`string`)  
+- 默认值：`"blur"`  
+- 说明：值更新的触发时机，如 `"blur"`（失焦时）、`"input"`（输入时）等
+
+---
+
+## 事件
+
+> 注：Schema 中以 `onXxx` 字符串形式定义事件处理器名称，实际运行时绑定对应方法。
+
+| 事件名（Schema 字段）     | 对应参考文档事件      | 触发时机说明 |
+|--------------------------|----------------------|-------------|
+| `onBlur`                 | `blur`               | 输入框失去焦点时触发 |
+| `onClickHandle`          | `clickHandle`        | 点击右侧扩展区域（图标/按钮）时触发 |
+| `onClickLinkLabel`       | —                    | 点击链接标签时触发（参考文档未明确列出） |
+| `onClear`                | `clear`              | 点击清空按钮时触发 |
+
+> ⚠️ 注意：参考文档列出了更多原生事件（如 `focus`, `input`, `change`, `keydown` 等），但 Schema 未显式定义这些事件字段，可能通过通用事件机制处理。
+
+---
+
+## 插槽
+
+**groupTextTemplate**  
+- 说明：用于自定义扩展区域的内容模板（参考文档提及，Schema 未体现，需通过框架插槽机制实现）
+
+---
+
+## 使用场景
+
+### 基本用法  
+演示文件：`demos/input-group/basic.vue`
+
+### 占位符  
+演示文件：`demos/input-group/placeholder.vue`
+
+### 状态（禁用、只读等）  
+演示文件：`demos/input-group/state.vue`
+
+### 扩展区域（Addon）  
+演示文件：`demos/input-group/extend.vue`
+
+### 样式定制  
+演示文件：`demos/input-group/style.vue`
+
+### 事件监听  
+演示文件：`demos/input-group/events.vue`
+
+---
+
+## 重要提示
+
+- **命名差异**：  
+  - Schema 使用 `inputType`，参考文档使用 `type` 描述输入框类型  
+  - Schema 使用 `addonContent` / `groupText`，参考文档使用 `groupText`  
+  - Schema 的 `textAlign` 枚举含 `"middle"`，而常规应为 `"center"`
+
+- **默认值冲突**：  
+  - `tabIndex`：Schema 默认 `-1`（不可聚焦），参考文档默认 `0`（可聚焦）
+
+- **功能覆盖**：  
+  - 参考文档提到的 `autocomplete`、`modelValue`、`value`、`showBorder`、`useExtendInfo` 等属性在 Schema 中未定义，可能由底层 Input 组件继承或通过 `binding`/`appearance` 间接支持
+
+- **事件模型**：  
+  Schema 采用字符串引用事件处理器（如 `"handleBlur"`），而非直接传递函数，符合声明式 UI 框架的设计范式
+
+---
+
+> 💡 建议：在实际使用中，优先遵循 Schema 定义的属性结构，同时结合参考文档的语义理解各字段用途。对于不一致处，以运行时表现和官方 Demo 为准。

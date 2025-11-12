@@ -1,0 +1,1107 @@
+2025-11-12 09:28:18.0655 - INFO - graphrag.index.validate_config - LLM Config Params Validated
+2025-11-12 09:28:19.0081 - INFO - graphrag.index.validate_config - Embedding LLM Config Params Validated
+2025-11-12 09:28:19.0082 - INFO - graphrag.cli.index - Starting pipeline run. False
+2025-11-12 09:28:19.0083 - INFO - graphrag.cli.index - Using default configuration: {
+    "root_dir": "G:\\codes\\code9\\UBML\\ubml\\nl2dsl_mas\\src\\ubml_graphrag",
+    "models": {
+        "default_chat_model": {
+            "api_key": "==== REDACTED ====",
+            "auth_type": "api_key",
+            "type": "chat",
+            "model_provider": "openai",
+            "model": "qwen-max",
+            "encoding_model": "cl100k_base",
+            "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+            "api_version": null,
+            "deployment_name": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": false,
+            "request_timeout": 180.0,
+            "tokens_per_minute": 60000,
+            "requests_per_minute": 60,
+            "rate_limit_strategy": "static",
+            "retry_strategy": "exponential_backoff",
+            "max_retries": 5,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 10,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+        },
+        "default_embedding_model": {
+            "api_key": "==== REDACTED ====",
+            "auth_type": "api_key",
+            "type": "embedding",
+            "model_provider": "openai",
+            "model": "text-embedding-v4",
+            "encoding_model": "",
+            "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+            "api_version": null,
+            "deployment_name": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": null,
+            "request_timeout": 180.0,
+            "tokens_per_minute": 60000,
+            "requests_per_minute": 60,
+            "rate_limit_strategy": "static",
+            "retry_strategy": "exponential_backoff",
+            "max_retries": 5,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 10,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+        }
+    },
+    "input": {
+        "storage": {
+            "type": "file",
+            "base_dir": "G:\\codes\\code9\\UBML\\ubml\\nl2dsl_mas\\src\\ubml_graphrag\\input",
+            "storage_account_blob_url": null,
+            "cosmosdb_account_url": null
+        },
+        "file_type": "text",
+        "encoding": "utf-8",
+        "file_pattern": ".*\\.md",
+        "file_filter": null,
+        "text_column": "text",
+        "title_column": null,
+        "metadata": null
+    },
+    "chunks": {
+        "size": 1200,
+        "overlap": 100,
+        "group_by_columns": [
+            "id"
+        ],
+        "strategy": "tokens",
+        "encoding_model": "cl100k_base",
+        "prepend_metadata": false,
+        "chunk_size_includes_metadata": false
+    },
+    "output": {
+        "type": "file",
+        "base_dir": "G:\\codes\\code9\\UBML\\ubml\\nl2dsl_mas\\src\\ubml_graphrag\\output",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "outputs": null,
+    "update_index_output": {
+        "type": "file",
+        "base_dir": "G:\\codes\\code9\\UBML\\ubml\\nl2dsl_mas\\src\\ubml_graphrag\\update_output",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "cache": {
+        "type": "file",
+        "base_dir": "cache",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "reporting": {
+        "type": "file",
+        "base_dir": "G:\\codes\\code9\\UBML\\ubml\\nl2dsl_mas\\src\\ubml_graphrag\\logs",
+        "storage_account_blob_url": null
+    },
+    "vector_store": {
+        "default_vector_store": {
+            "type": "lancedb",
+            "db_uri": "G:\\codes\\code9\\UBML\\ubml\\nl2dsl_mas\\src\\ubml_graphrag\\output\\lancedb",
+            "url": null,
+            "audience": null,
+            "container_name": "==== REDACTED ====",
+            "database_name": null,
+            "overwrite": true,
+            "embeddings_schema": {}
+        }
+    },
+    "workflows": null,
+    "embed_text": {
+        "model_id": "default_embedding_model",
+        "vector_store_id": "default_vector_store",
+        "batch_size": 10,
+        "batch_max_tokens": 8191,
+        "names": [
+            "entity.description",
+            "community.full_content",
+            "text_unit.text"
+        ],
+        "strategy": null
+    },
+    "extract_graph": {
+        "model_id": "default_chat_model",
+        "prompt": "prompts/extract_graph.txt",
+        "entity_types": [
+            "organization",
+            "person",
+            "geo",
+            "event"
+        ],
+        "max_gleanings": 1,
+        "strategy": null
+    },
+    "summarize_descriptions": {
+        "model_id": "default_chat_model",
+        "prompt": "prompts/summarize_descriptions.txt",
+        "max_length": 500,
+        "max_input_tokens": 4000,
+        "strategy": null
+    },
+    "extract_graph_nlp": {
+        "normalize_edge_weights": true,
+        "text_analyzer": {
+            "extractor_type": "regex_english",
+            "model_name": "en_core_web_md",
+            "max_word_length": 15,
+            "word_delimiter": " ",
+            "include_named_entities": true,
+            "exclude_nouns": [
+                "stuff",
+                "thing",
+                "things",
+                "bunch",
+                "bit",
+                "bits",
+                "people",
+                "person",
+                "okay",
+                "hey",
+                "hi",
+                "hello",
+                "laughter",
+                "oh"
+            ],
+            "exclude_entity_tags": [
+                "DATE"
+            ],
+            "exclude_pos_tags": [
+                "DET",
+                "PRON",
+                "INTJ",
+                "X"
+            ],
+            "noun_phrase_tags": [
+                "PROPN",
+                "NOUNS"
+            ],
+            "noun_phrase_grammars": {
+                "PROPN,PROPN": "PROPN",
+                "NOUN,NOUN": "NOUNS",
+                "NOUNS,NOUN": "NOUNS",
+                "ADJ,ADJ": "ADJ",
+                "ADJ,NOUN": "NOUNS"
+            }
+        },
+        "concurrent_requests": 25,
+        "async_mode": "threaded"
+    },
+    "prune_graph": {
+        "min_node_freq": 2,
+        "max_node_freq_std": null,
+        "min_node_degree": 1,
+        "max_node_degree_std": null,
+        "min_edge_weight_pct": 40.0,
+        "remove_ego_nodes": true,
+        "lcc_only": false
+    },
+    "cluster_graph": {
+        "max_cluster_size": 10,
+        "use_lcc": true,
+        "seed": 3735928559
+    },
+    "extract_claims": {
+        "enabled": false,
+        "model_id": "default_chat_model",
+        "prompt": "prompts/extract_claims.txt",
+        "description": "Any claims or facts that could be relevant to information discovery.",
+        "max_gleanings": 1,
+        "strategy": null
+    },
+    "community_reports": {
+        "model_id": "default_chat_model",
+        "graph_prompt": "prompts/community_report_graph.txt",
+        "text_prompt": "prompts/community_report_text.txt",
+        "max_length": 2000,
+        "max_input_length": 8000,
+        "strategy": null
+    },
+    "embed_graph": {
+        "enabled": false,
+        "dimensions": 1536,
+        "num_walks": 10,
+        "walk_length": 40,
+        "window_size": 2,
+        "iterations": 3,
+        "random_seed": 597832,
+        "use_lcc": true
+    },
+    "umap": {
+        "enabled": false
+    },
+    "snapshots": {
+        "embeddings": false,
+        "graphml": false,
+        "raw_graph": false
+    },
+    "local_search": {
+        "prompt": "prompts/local_search_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "text_unit_prop": 0.5,
+        "community_prop": 0.15,
+        "conversation_history_max_turns": 5,
+        "top_k_entities": 10,
+        "top_k_relationships": 10,
+        "max_context_tokens": 12000
+    },
+    "global_search": {
+        "map_prompt": "prompts/global_search_map_system_prompt.txt",
+        "reduce_prompt": "prompts/global_search_reduce_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "knowledge_prompt": "prompts/global_search_knowledge_system_prompt.txt",
+        "max_context_tokens": 12000,
+        "data_max_tokens": 12000,
+        "map_max_length": 1000,
+        "reduce_max_length": 2000,
+        "dynamic_search_threshold": 1,
+        "dynamic_search_keep_parent": false,
+        "dynamic_search_num_repeats": 1,
+        "dynamic_search_use_summary": false,
+        "dynamic_search_max_level": 2
+    },
+    "drift_search": {
+        "prompt": "prompts/drift_search_system_prompt.txt",
+        "reduce_prompt": "prompts/drift_search_reduce_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "data_max_tokens": 12000,
+        "reduce_max_tokens": null,
+        "reduce_temperature": 0,
+        "reduce_max_completion_tokens": null,
+        "concurrency": 32,
+        "drift_k_followups": 20,
+        "primer_folds": 5,
+        "primer_llm_max_tokens": 12000,
+        "n_depth": 3,
+        "local_search_text_unit_prop": 0.9,
+        "local_search_community_prop": 0.1,
+        "local_search_top_k_mapped_entities": 10,
+        "local_search_top_k_relationships": 10,
+        "local_search_max_data_tokens": 12000,
+        "local_search_temperature": 0,
+        "local_search_top_p": 1,
+        "local_search_n": 1,
+        "local_search_llm_max_gen_tokens": null,
+        "local_search_llm_max_gen_completion_tokens": null
+    },
+    "basic_search": {
+        "prompt": "prompts/basic_search_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "k": 10,
+        "max_context_tokens": 12000
+    }
+}
+2025-11-12 09:28:19.0098 - INFO - graphrag.api.index - Initializing indexing pipeline...
+2025-11-12 09:28:19.0099 - INFO - graphrag.index.workflows.factory - Creating pipeline with workflows: ['load_input_documents', 'create_base_text_units', 'create_final_documents', 'extract_graph', 'finalize_graph', 'extract_covariates', 'create_communities', 'create_final_text_units', 'create_community_reports', 'generate_text_embeddings']
+2025-11-12 09:28:19.0099 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at G:\codes\code9\UBML\ubml\nl2dsl_mas\src\ubml_graphrag\input
+2025-11-12 09:28:19.0099 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at G:\codes\code9\UBML\ubml\nl2dsl_mas\src\ubml_graphrag\output
+2025-11-12 09:28:19.0099 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at G:\codes\code9\UBML\ubml\nl2dsl_mas\src\ubml_graphrag
+2025-11-12 09:28:19.0100 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at G:\codes\code9\UBML\ubml\nl2dsl_mas\src\ubml_graphrag\cache
+2025-11-12 09:28:19.0101 - INFO - graphrag.index.run.run_pipeline - Running standard indexing.
+2025-11-12 09:28:19.0101 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at 
+2025-11-12 09:28:19.0103 - INFO - graphrag.index.run.run_pipeline - Executing pipeline...
+2025-11-12 09:28:19.0104 - INFO - graphrag.index.input.factory - loading input from root_dir=G:\codes\code9\UBML\ubml\nl2dsl_mas\src\ubml_graphrag\input
+2025-11-12 09:28:19.0104 - INFO - graphrag.index.input.factory - Loading Input InputFileType.text
+2025-11-12 09:28:19.0104 - INFO - graphrag.storage.file_pipeline_storage - search G:\codes\code9\UBML\ubml\nl2dsl_mas\src\ubml_graphrag\input for files matching .*\.md
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 1, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 2, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 3, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 4, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 5, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 6, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 7, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 8, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 9, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 10, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 11, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 12, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 13, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 14, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 15, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 16, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 17, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 18, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 19, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 20, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 21, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 22, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 23, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 24, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 25, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 26, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 27, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 28, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 29, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 30, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 31, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 32, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 33, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 34, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 35, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 36, filtered: 0, total: 55
+2025-11-12 09:28:19.0105 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 37, filtered: 0, total: 55
+2025-11-12 09:28:19.0106 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 38, filtered: 0, total: 55
+2025-11-12 09:28:19.0106 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 39, filtered: 0, total: 55
+2025-11-12 09:28:19.0106 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 40, filtered: 0, total: 55
+2025-11-12 09:28:19.0106 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 41, filtered: 0, total: 55
+2025-11-12 09:28:19.0106 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 42, filtered: 0, total: 55
+2025-11-12 09:28:19.0106 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 43, filtered: 0, total: 55
+2025-11-12 09:28:19.0106 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 44, filtered: 0, total: 55
+2025-11-12 09:28:19.0106 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 45, filtered: 0, total: 55
+2025-11-12 09:28:19.0106 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 46, filtered: 0, total: 55
+2025-11-12 09:28:19.0106 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 47, filtered: 0, total: 55
+2025-11-12 09:28:19.0106 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 48, filtered: 0, total: 55
+2025-11-12 09:28:19.0106 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 49, filtered: 0, total: 55
+2025-11-12 09:28:19.0106 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 50, filtered: 0, total: 55
+2025-11-12 09:28:19.0106 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 51, filtered: 0, total: 55
+2025-11-12 09:28:19.0106 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 52, filtered: 0, total: 55
+2025-11-12 09:28:19.0106 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 53, filtered: 0, total: 55
+2025-11-12 09:28:19.0106 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 54, filtered: 0, total: 55
+2025-11-12 09:28:19.0106 - DEBUG - graphrag.storage.file_pipeline_storage - Files loaded: 55, filtered: 0, total: 55
+2025-11-12 09:28:19.0174 - INFO - graphrag.index.input.util - Found 55 InputFileType.text files, loading 55
+2025-11-12 09:28:19.0176 - INFO - graphrag.index.input.util - Total number of unfiltered text rows: 55
+2025-11-12 09:28:19.0176 - INFO - graphrag.index.workflows.load_input_documents - Final # of rows loaded: 55
+2025-11-12 09:28:19.0204 - INFO - graphrag.api.index - Workflow load_input_documents completed successfully
+2025-11-12 09:28:19.0211 - DEBUG - graphrag.api.index -                                                 text  ...              creation_date
+0  # Button Edit 按钮输入框（`button-edit`）\n\nButton E...  ...  2025-11-12 09:24:06 +0800
+0  # Button 按钮\n\nButton 组件为不同使用场景提供了多种展示样式，支持自定义...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：check-group (check-group)\n\n## 元信息\n- **...  ...  2025-11-12 09:24:06 +0800
+0  # CheckBox 多选组（check-box）\n\nCheckBox 组件用于实现多选...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：code-editor (code-editor)\n\n## 元信息\n- **...  ...  2025-11-12 09:24:06 +0800
+0  # Combo List 选择输入框（combo-list）\n\nCombo List 组...  ...  2025-11-12 09:24:06 +0800
+0  # Combo Tree 下拉树输入框（combo-tree）\n\nCombo Tree ...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：component (component)\n\n## 元信息\n- **Sche...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：configuration-parameter-editor (configura...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：data-grid-column (data-grid-column)\n\n##...  ...  2025-11-12 09:24:06 +0800
+0  # Data Grid 表格组件\n\nData Grid 是 Farris Design ...  ...  2025-11-12 09:24:06 +0800
+0  # Date Picker 日期选择组件\n\nDate Picker 组件用于在用户界面中...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：Dragging Rules (drag-drop-rules)\n\n## 元信...  ...  2025-11-12 09:24:06 +0800
+0  # Drawer 抽屉\n\nDrawer（抽屉）组件用于在页面边缘滑出一个面板，常用于展示...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：events-editor (events-editor)\n\n## 元信息\n...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：expression-editor (expression-editor)\n\n...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：external-container (external-container)\n...  ...  2025-11-12 09:24:06 +0800
+0  # Field Selector（字段选择器）组件文档\n\nField Selector ...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：fieldset (fieldset)\n\n## 元信息\n- **Schema...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：filter-bar-config (filter-bar-config)\n\n...  ...  2025-11-12 09:24:06 +0800
+0  # Filter Bar 筛选条 (`filter-bar`)\n\nFilter Bar ...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：form-group (form-group)\n\n## 元信息\n- **Sc...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：html-template (html-template)\n\n## 元信息\n...  ...  2025-11-12 09:24:06 +0800
+0  # InputGroup 智能输入框（`input-group`）\n\n增强型文本输入框组...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：item-collection-editor (item-collection-e...  ...  2025-11-12 09:24:06 +0800
+0  # List Nav 列表导航组件\n\nList Nav 组件常用作界面布局中的导航结构，...  ...  2025-11-12 09:24:06 +0800
+0  # List View 列表组件\n\nList View 列表组件用于以摘要信息的形式展示...  ...  2025-11-12 09:24:06 +0800
+0  # Lookup 参照数据选择组件\n\nLookup 组件用于帮助用户从已有数据中进行选择...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：menu-lookup (menu-lookup)\n\n## 元信息\n- **...  ...  2025-11-12 09:24:06 +0800
+0  # Number Range 数字区间输入框\n\nNumber Range 数字区间输入框...  ...  2025-11-12 09:24:06 +0800
+0  # Number Spinner 数字输入框\n\nNumber Spinner 数字输入框...  ...  2025-11-12 09:24:06 +0800
+0  # Page Header 页头\n\n页头组件用于展示标题、图标、操作按钮及翻页控件等内容...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：property-editor (property-editor)\n\n## 元...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：query-solution-config (query-solution-con...  ...  2025-11-12 09:24:06 +0800
+0  # QuerySolution 筛选方案组件\n\n`query-solution` 是一个...  ...  2025-11-12 09:24:06 +0800
+0  # Radio Group 单选组（`radio-group`）\n\nRadio Grou...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：response-form-layout-setting (response-fo...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：response-form (response-form)\n\n## 元信息\n...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：response-layout-editor-setting (response-...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：response-layout-splitter (response-layout...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：response-toolbar-item (response-toolbar-i...  ...  2025-11-12 09:24:06 +0800
+0  # Response Toolbar 响应式工具条（`response-toolbar`）\...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：schema-editor (schema-editor)\n\n## 元信息\n...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：section-toolbar-item (section-toolbar-ite...  ...  2025-11-12 09:24:06 +0800
+0  # Section 面板（`section`）\n\nSection 组件为开发者提供了一个...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：splitter-pane (splitter-pane)\n\n## 元信息\n...  ...  2025-11-12 09:24:06 +0800
+0  # Switch 开关\n\nSwitch 组件用于在两种状态之间进行切换，常用于开启/关闭...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：tab-page (tab-page)\n\n## 元信息\n- **Schema...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：tab-toolbar-item (tab-toolbar-item)\n\n##...  ...  2025-11-12 09:24:06 +0800
+0  # Tabs 标签页\n\nTabs 是标签页容器组件，通过切换标签显示不同内容。内容区域可...  ...  2025-11-12 09:24:06 +0800
+0  # Textarea 多行文本框（`textarea`）\n\nTextarea 组件用于输...  ...  2025-11-12 09:24:06 +0800
+0  # Time Picker（时间选择器）组件\n\nTime Picker 组件用于让用户从...  ...  2025-11-12 09:24:06 +0800
+0  # 组件：tree-grid-column (tree-grid-column)\n\n##...  ...  2025-11-12 09:24:06 +0800
+0  # Tree Grid 树列表组件\n\nTree Grid 组件以树形结构展现层级数据，支...  ...  2025-11-12 09:24:06 +0800
+0  # Tree View 树列表组件\n\nTree View 组件以树形式展现层级结构数据。...  ...  2025-11-12 09:24:06 +0800
+
+[55 rows x 4 columns]
+2025-11-12 09:28:19.0212 - INFO - graphrag.index.workflows.create_base_text_units - Workflow started: create_base_text_units
+2025-11-12 09:28:19.0213 - INFO - graphrag.utils.storage - reading table from storage: documents.parquet
+2025-11-12 09:28:19.0224 - INFO - graphrag.index.workflows.create_base_text_units - Starting chunking process for 55 documents
+2025-11-12 09:28:19.0230 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  1/55
+2025-11-12 09:28:19.0232 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  2/55
+2025-11-12 09:28:19.0234 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  3/55
+2025-11-12 09:28:19.0236 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  4/55
+2025-11-12 09:28:19.0238 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  5/55
+2025-11-12 09:28:19.0240 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  6/55
+2025-11-12 09:28:19.0242 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  7/55
+2025-11-12 09:28:19.0245 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  8/55
+2025-11-12 09:28:19.0246 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  9/55
+2025-11-12 09:28:19.0247 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  10/55
+2025-11-12 09:28:19.0249 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  11/55
+2025-11-12 09:28:19.0252 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  12/55
+2025-11-12 09:28:19.0254 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  13/55
+2025-11-12 09:28:19.0255 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  14/55
+2025-11-12 09:28:19.0258 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  15/55
+2025-11-12 09:28:19.0260 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  16/55
+2025-11-12 09:28:19.0261 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  17/55
+2025-11-12 09:28:19.0263 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  18/55
+2025-11-12 09:28:19.0265 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  19/55
+2025-11-12 09:28:19.0267 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  20/55
+2025-11-12 09:28:19.0269 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  21/55
+2025-11-12 09:28:19.0270 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  22/55
+2025-11-12 09:28:19.0272 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  23/55
+2025-11-12 09:28:19.0274 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  24/55
+2025-11-12 09:28:19.0276 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  25/55
+2025-11-12 09:28:19.0278 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  26/55
+2025-11-12 09:28:19.0279 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  27/55
+2025-11-12 09:28:19.0281 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  28/55
+2025-11-12 09:28:19.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  29/55
+2025-11-12 09:28:19.0288 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  30/55
+2025-11-12 09:28:19.0291 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  31/55
+2025-11-12 09:28:19.0292 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  32/55
+2025-11-12 09:28:19.0293 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  33/55
+2025-11-12 09:28:19.0296 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  34/55
+2025-11-12 09:28:19.0297 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  35/55
+2025-11-12 09:28:19.0299 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  36/55
+2025-11-12 09:28:19.0300 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  37/55
+2025-11-12 09:28:19.0301 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  38/55
+2025-11-12 09:28:19.0302 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  39/55
+2025-11-12 09:28:19.0305 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  40/55
+2025-11-12 09:28:19.0307 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  41/55
+2025-11-12 09:28:19.0310 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  42/55
+2025-11-12 09:28:19.0311 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  43/55
+2025-11-12 09:28:19.0313 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  44/55
+2025-11-12 09:28:19.0314 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  45/55
+2025-11-12 09:28:19.0318 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  46/55
+2025-11-12 09:28:19.0320 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  47/55
+2025-11-12 09:28:19.0322 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  48/55
+2025-11-12 09:28:19.0324 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  49/55
+2025-11-12 09:28:19.0326 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  50/55
+2025-11-12 09:28:19.0328 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  51/55
+2025-11-12 09:28:19.0330 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  52/55
+2025-11-12 09:28:19.0332 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  53/55
+2025-11-12 09:28:19.0334 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  54/55
+2025-11-12 09:28:19.0336 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  55/55
+2025-11-12 09:28:19.0348 - INFO - graphrag.index.workflows.create_base_text_units - Workflow completed: create_base_text_units
+2025-11-12 09:28:19.0355 - INFO - graphrag.api.index - Workflow create_base_text_units completed successfully
+2025-11-12 09:28:19.0360 - DEBUG - graphrag.api.index -                                                    id  ... n_tokens
+0   df1853203a423b02938c49ce0b9614740d0c6022e66aa4...  ...     1200
+1   4769001ed7e9397faf7c9f6181edd811a41131159f8801...  ...     1037
+2   74c2f4bba0fcae336790f8550a8a7b9cd84719c361aace...  ...     1200
+3   0369c682ec34cdd1197465995eb1f05dde3795146b9949...  ...      686
+4   c2228fb27ad55a39d3e8d85b9b6820755d527a1ad57004...  ...      494
+..                                                ...  ...      ...
+81  c42d29c649bf29e5f96c78081a4d7356b373610e90957b...  ...     1133
+82  15012648d9c7ca4314704214a0d8551bda49bb2983e571...  ...     1200
+83  f29aa39542278c8ba379af256c842e754f9bc0f63dad4b...  ...      563
+84  2f0dca70e47b5344559d876da7623b13654e5d3b183f5c...  ...      201
+85  c5636943de1ed65c67b71119faf7080bac02ec20c9ea7c...  ...     1012
+
+[86 rows x 4 columns]
+2025-11-12 09:28:19.0360 - INFO - graphrag.index.workflows.create_final_documents - Workflow started: create_final_documents
+2025-11-12 09:28:19.0361 - INFO - graphrag.utils.storage - reading table from storage: documents.parquet
+2025-11-12 09:28:19.0365 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-11-12 09:28:19.0379 - INFO - graphrag.index.workflows.create_final_documents - Workflow completed: create_final_documents
+2025-11-12 09:28:19.0391 - INFO - graphrag.api.index - Workflow create_final_documents completed successfully
+2025-11-12 09:28:19.0403 - DEBUG - graphrag.api.index -                                                    id  ...  metadata
+0   4d3750e66e62c3c6b0605efe3b02973b2a47c0326e5f52...  ...       NaN
+1   3adc87bfe665294146a6c9e3235519b430a9cf49e96a0e...  ...       NaN
+2   5f386d7648045a9e6b90bccdb74da6c764398a6bc37e63...  ...       NaN
+3   10d3a7a6d20131e2f73a178cf731a57c5ff3b66e4dde3e...  ...       NaN
+4   71813034cf4246b3fd28c4565f0486f6009d264a9903f3...  ...       NaN
+5   9f1558b2a5ca238c12cc99d8222ac1137c73c2d7f3196e...  ...       NaN
+6   04ffd53502b702d6d41e447f6806e398470cf95fc2f9df...  ...       NaN
+7   3a0efa07dd05ec97c28982fe9a3ae2ef9e7ea932cd3bf5...  ...       NaN
+8   35f0cbc5e4de992478da2f3a949f93c4dae2c810a94ba8...  ...       NaN
+9   52c53284fe6e2e266f5b13ccb4453f1bc8d8ef99ad30ad...  ...       NaN
+10  b0a61056f49e6e7ca2d3fafbff7e7ed06cd14357fc2340...  ...       NaN
+11  0ab7addc4277b60fc66fc4a0decd5eb5d94208235a7da6...  ...       NaN
+12  d7bed519a07aa53b1086f1150db938543fb7cb5d516e6e...  ...       NaN
+13  65e45125c4eaf784de7a67e276c4ad4a4e0d36d3a07c9c...  ...       NaN
+14  6282f6c91e0417645fede60f29c387232128349c720ee2...  ...       NaN
+15  aa0b279101d029abd8a38c681083aadec508ea88d330b4...  ...       NaN
+16  6a7a44836074ab22a5936207968bdb640552b68b545664...  ...       NaN
+17  e0df67bb76069b861b5ba7217c8a236585a9820a90646e...  ...       NaN
+18  11f3be2122b0f9b6c8cc69f7804bd5e24fff7a36f332af...  ...       NaN
+19  1af5b7cb26ad8c3e93a17aac7b81975fd4760f83a88e18...  ...       NaN
+20  824da2e134d5c1b492332f3f612c6963a87b48d705e3bc...  ...       NaN
+21  5bb36634f99c9d88f25e4bea22514f81b7d777a117a288...  ...       NaN
+22  8e1b20f8b99bf19df1213de3bf9482a0774a0d832d672a...  ...       NaN
+23  3251f3698e01a49c52fe58958aa6a831ab4fd8f6a44040...  ...       NaN
+24  7324e5f35a6c62da6d3cee9d3d2742106ff08be6604cb6...  ...       NaN
+25  1d5485c371087a54b57e43a82346b6908a9b4361d811a7...  ...       NaN
+26  9f281c35affbc4b20c8577ec96ce2e0e5c710726be09e2...  ...       NaN
+27  ca7de4dac7ed672ac9a6d4c15ee2862ffe18baaa00860b...  ...       NaN
+28  e9a99061f44495c4357ebbf1bdb522cc3bc4fa77fc6c68...  ...       NaN
+29  5ffbc54b35e76039c4cd8945c5f7aaa7dca1a81ab9196b...  ...       NaN
+30  10edbbf8c7c0c1388b0ba1c0cea9a4dc7fcf07454046e2...  ...       NaN
+31  a7e847aae3749841ff22e48a195b9ed79bfbd144fd8412...  ...       NaN
+32  7971c051635d06f4e8c45dea9397b18f722d66d6d3a9c7...  ...       NaN
+33  0e039aecfc6ccca79559cc009aba9553e657c17a7a189d...  ...       NaN
+34  1c2afacd718965787b764df1b37c577d3ee945ddd76cf1...  ...       NaN
+35  91b0e77b07faf95e00e7b808892972c92ba0a17639fada...  ...       NaN
+36  23ab8841826002551c7d38a9a6449fa6448544b370d5c9...  ...       NaN
+37  a431ad1e7ee1efd17f1658a5b4187ff0fde54998719f5b...  ...       NaN
+38  bb2dd6302ddbd1080bbd0ac22bf015c13a5a75ccd22a94...  ...       NaN
+39  c476ee4b9ebd749b3b5141e376053fef70ac20bf14e6bc...  ...       NaN
+40  06dd34edeacaee9c0dd904b81300440849d1aaff8ad9aa...  ...       NaN
+41  ffe43adc78a1eaff9f9b056673910f88a9b923273f855f...  ...       NaN
+42  72978f0118fc37eac3a26914548b96cbb6bba1facb63f4...  ...       NaN
+43  829cf92930fe7d562734d5a3e90404033fb8238237845c...  ...       NaN
+44  0239be998adfd987f8ecbcce14320517b1d4c64ecff6ea...  ...       NaN
+45  8447ecd94d58af08c15cdcb30e5ee3a7d09107709099f8...  ...       NaN
+46  46127b2d4104c898da42e7fd154c13b1af098092a60f79...  ...       NaN
+47  7fca3c326d12100a076ec9ae89ebd48aa50d7b37bf9f7a...  ...       NaN
+48  7bd1c091b49fb34cec3adfcf5b6c697f3edf48359a1219...  ...       NaN
+49  dc6193811250481e4b630c49d4a6a053a9b93be63d682a...  ...       NaN
+50  1056d325f55f6c0753bfa08aa4ea787a71c156d9b46897...  ...       NaN
+51  e8469b51817b669ca2679d1081622ad0ac89af5aca5121...  ...       NaN
+52  6f5c6ea1787e42b7a89dced1eb07384a2f88322112d3c5...  ...       NaN
+53  713b04eaaa8cce66988f919811655c2a4377f2a4e3fed1...  ...       NaN
+54  1b4eb19c5569b26e058d1f2a923ec4558fbdf8349240e2...  ...       NaN
+
+[55 rows x 7 columns]
+2025-11-12 09:28:19.0403 - INFO - graphrag.index.workflows.extract_graph - Workflow started: extract_graph
+2025-11-12 09:28:19.0403 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-11-12 09:28:19.0407 - DEBUG - graphrag.index.operations.extract_graph.extract_graph - entity_extract strategy={'type': "graph_intelligence", 'llm': {'api_key': 'sk-1a27a4d184614deca640b143331525f9', 'auth_type': <AuthType.APIKey: 'api_key'>, 'type': 'chat', 'model_provider': 'openai', 'model': 'qwen-max', 'encoding_model': 'cl100k_base', 'api_base': 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'api_version': None, 'deployment_name': None, 'organization': None, 'proxy': None, 'audience': None, 'model_supports_json': False, 'request_timeout': 180.0, 'tokens_per_minute': 60000, 'requests_per_minute': 60, 'rate_limit_strategy': 'static', 'retry_strategy': 'exponential_backoff', 'max_retries': 5, 'max_retry_wait': 10.0, 'concurrent_requests': 10, 'async_mode': <AsyncType.Threaded: 'threaded'>, 'responses': None, 'max_tokens': None, 'temperature': 0, 'max_completion_tokens': None, 'reasoning_effort': None, 'top_p': 1, 'n': 1, 'frequency_penalty': 0.0, 'presence_penalty': 0.0}, 'extraction_prompt': '\n-Goal-\nGiven a text document that is potentially relevant to this activity and a list of entity types, identify all entities of those types from the text and all relationships among the identified entities.\n \n-Steps-\n1. Identify all entities. For each identified entity, extract the following information:\n- entity_name: Name of the entity, capitalized\n- entity_type: One of the following types: [{entity_types}]\n- entity_description: Comprehensive description of the entity\'s attributes and activities\nFormat each entity as ("entity"{tuple_delimiter}<entity_name>{tuple_delimiter}<entity_type>{tuple_delimiter}<entity_description>)\n \n2. From the entities identified in step 1, identify all pairs of (source_entity, target_entity) that are *clearly related* to each other.\nFor each pair of related entities, extract the following information:\n- source_entity: name of the source entity, as identified in step 1\n- target_entity: name of the target entity, as identified in step 1\n- relationship_description: explanation as to why you think the source entity and the target entity are related to each other\n- relationship_strength: a numeric score indicating strength of the relationship between the source entity and target entity\n Format each relationship as ("relationship"{tuple_delimiter}<source_entity>{tuple_delimiter}<target_entity>{tuple_delimiter}<relationship_description>{tuple_delimiter}<relationship_strength>)\n \n3. Return output in English as a single list of all the entities and relationships identified in steps 1 and 2. Use **{record_delimiter}** as the list delimiter.\n \n4. When finished, output {completion_delimiter}\n \n######################\n-Examples-\n######################\nExample 1:\nEntity_types: ORGANIZATION,PERSON\nText:\nThe Verdantis\'s Central Institution is scheduled to meet on Monday and Thursday, with the institution planning to release its latest policy decision on Thursday at 1:30 p.m. PDT, followed by a press conference where Central Institution Chair Martin Smith will take questions. Investors expect the Market Strategy Committee to hold its benchmark interest rate steady in a range of 3.5%-3.75%.\n######################\nOutput:\n("entity"{tuple_delimiter}CENTRAL INSTITUTION{tuple_delimiter}ORGANIZATION{tuple_delimiter}The Central Institution is the Federal Reserve of Verdantis, which is setting interest rates on Monday and Thursday)\n{record_delimiter}\n("entity"{tuple_delimiter}MARTIN SMITH{tuple_delimiter}PERSON{tuple_delimiter}Martin Smith is the chair of the Central Institution)\n{record_delimiter}\n("entity"{tuple_delimiter}MARKET STRATEGY COMMITTEE{tuple_delimiter}ORGANIZATION{tuple_delimiter}The Central Institution committee makes key decisions about interest rates and the growth of Verdantis\'s money supply)\n{record_delimiter}\n("relationship"{tuple_delimiter}MARTIN SMITH{tuple_delimiter}CENTRAL INSTITUTION{tuple_delimiter}Martin Smith is the Chair of the Central Institution and will answer questions at a press conference{tuple_delimiter}9)\n{completion_delimiter}\n\n######################\nExample 2:\nEntity_types: ORGANIZATION\nText:\nTechGlobal\'s (TG) stock skyrocketed in its opening day on the Global Exchange Thursday. But IPO experts warn that the semiconductor corporation\'s debut on the public markets isn\'t indicative of how other newly listed companies may perform.\n\nTechGlobal, a formerly public company, was taken private by Vision Holdings in 2014. The well-established chip designer says it powers 85% of premium smartphones.\n######################\nOutput:\n("entity"{tuple_delimiter}TECHGLOBAL{tuple_delimiter}ORGANIZATION{tuple_delimiter}TechGlobal is a stock now listed on the Global Exchange which powers 85% of premium smartphones)\n{record_delimiter}\n("entity"{tuple_delimiter}VISION HOLDINGS{tuple_delimiter}ORGANIZATION{tuple_delimiter}Vision Holdings is a firm that previously owned TechGlobal)\n{record_delimiter}\n("relationship"{tuple_delimiter}TECHGLOBAL{tuple_delimiter}VISION HOLDINGS{tuple_delimiter}Vision Holdings formerly owned TechGlobal from 2014 until present{tuple_delimiter}5)\n{completion_delimiter}\n\n######################\nExample 3:\nEntity_types: ORGANIZATION,GEO,PERSON\nText:\nFive Aurelians jailed for 8 years in Firuzabad and widely regarded as hostages are on their way home to Aurelia.\n\nThe swap orchestrated by Quintara was finalized when $8bn of Firuzi funds were transferred to financial institutions in Krohaara, the capital of Quintara.\n\nThe exchange initiated in Firuzabad\'s capital, Tiruzia, led to the four men and one woman, who are also Firuzi nationals, boarding a chartered flight to Krohaara.\n\nThey were welcomed by senior Aurelian officials and are now on their way to Aurelia\'s capital, Cashion.\n\nThe Aurelians include 39-year-old businessman Samuel Namara, who has been held in Tiruzia\'s Alhamia Prison, as well as journalist Durke Bataglani, 59, and environmentalist Meggie Tazbah, 53, who also holds Bratinas nationality.\n######################\nOutput:\n("entity"{tuple_delimiter}FIRUZABAD{tuple_delimiter}GEO{tuple_delimiter}Firuzabad held Aurelians as hostages)\n{record_delimiter}\n("entity"{tuple_delimiter}AURELIA{tuple_delimiter}GEO{tuple_delimiter}Country seeking to release hostages)\n{record_delimiter}\n("entity"{tuple_delimiter}QUINTARA{tuple_delimiter}GEO{tuple_delimiter}Country that negotiated a swap of money in exchange for hostages)\n{record_delimiter}\n{record_delimiter}\n("entity"{tuple_delimiter}TIRUZIA{tuple_delimiter}GEO{tuple_delimiter}Capital of Firuzabad where the Aurelians were being held)\n{record_delimiter}\n("entity"{tuple_delimiter}KROHAARA{tuple_delimiter}GEO{tuple_delimiter}Capital city in Quintara)\n{record_delimiter}\n("entity"{tuple_delimiter}CASHION{tuple_delimiter}GEO{tuple_delimiter}Capital city in Aurelia)\n{record_delimiter}\n("entity"{tuple_delimiter}SAMUEL NAMARA{tuple_delimiter}PERSON{tuple_delimiter}Aurelian who spent time in Tiruzia\'s Alhamia Prison)\n{record_delimiter}\n("entity"{tuple_delimiter}ALHAMIA PRISON{tuple_delimiter}GEO{tuple_delimiter}Prison in Tiruzia)\n{record_delimiter}\n("entity"{tuple_delimiter}DURKE BATAGLANI{tuple_delimiter}PERSON{tuple_delimiter}Aurelian journalist who was held hostage)\n{record_delimiter}\n("entity"{tuple_delimiter}MEGGIE TAZBAH{tuple_delimiter}PERSON{tuple_delimiter}Bratinas national and environmentalist who was held hostage)\n{record_delimiter}\n("relationship"{tuple_delimiter}FIRUZABAD{tuple_delimiter}AURELIA{tuple_delimiter}Firuzabad negotiated a hostage exchange with Aurelia{tuple_delimiter}2)\n{record_delimiter}\n("relationship"{tuple_delimiter}QUINTARA{tuple_delimiter}AURELIA{tuple_delimiter}Quintara brokered the hostage exchange between Firuzabad and Aurelia{tuple_delimiter}2)\n{record_delimiter}\n("relationship"{tuple_delimiter}QUINTARA{tuple_delimiter}FIRUZABAD{tuple_delimiter}Quintara brokered the hostage exchange between Firuzabad and Aurelia{tuple_delimiter}2)\n{record_delimiter}\n("relationship"{tuple_delimiter}SAMUEL NAMARA{tuple_delimiter}ALHAMIA PRISON{tuple_delimiter}Samuel Namara was a prisoner at Alhamia prison{tuple_delimiter}8)\n{record_delimiter}\n("relationship"{tuple_delimiter}SAMUEL NAMARA{tuple_delimiter}MEGGIE TAZBAH{tuple_delimiter}Samuel Namara and Meggie Tazbah were exchanged in the same hostage release{tuple_delimiter}2)\n{record_delimiter}\n("relationship"{tuple_delimiter}SAMUEL NAMARA{tuple_delimiter}DURKE BATAGLANI{tuple_delimiter}Samuel Namara and Durke Bataglani were exchanged in the same hostage release{tuple_delimiter}2)\n{record_delimiter}\n("relationship"{tuple_delimiter}MEGGIE TAZBAH{tuple_delimiter}DURKE BATAGLANI{tuple_delimiter}Meggie Tazbah and Durke Bataglani were exchanged in the same hostage release{tuple_delimiter}2)\n{record_delimiter}\n("relationship"{tuple_delimiter}SAMUEL NAMARA{tuple_delimiter}FIRUZABAD{tuple_delimiter}Samuel Namara was a hostage in Firuzabad{tuple_delimiter}2)\n{record_delimiter}\n("relationship"{tuple_delimiter}MEGGIE TAZBAH{tuple_delimiter}FIRUZABAD{tuple_delimiter}Meggie Tazbah was a hostage in Firuzabad{tuple_delimiter}2)\n{record_delimiter}\n("relationship"{tuple_delimiter}DURKE BATAGLANI{tuple_delimiter}FIRUZABAD{tuple_delimiter}Durke Bataglani was a hostage in Firuzabad{tuple_delimiter}2)\n{completion_delimiter}\n\n######################\n-Real Data-\n######################\nEntity_types: {entity_types}\nText: {input_text}\n######################\nOutput:', 'max_gleanings': 1}
+2025-11-12 09:28:19.0423 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at G:\codes\code9\UBML\ubml\nl2dsl_mas\src\ubml_graphrag\cache\extract_graph
+2025-11-12 09:28:36.0610 - INFO - graphrag.logger.progress - extract graph progress: 1/86
+2025-11-12 09:28:38.0653 - INFO - graphrag.logger.progress - extract graph progress: 2/86
+2025-11-12 09:28:38.0653 - INFO - graphrag.logger.progress - extract graph progress: 3/86
+2025-11-12 09:29:19.0451 - INFO - graphrag.logger.progress - extract graph progress: 4/86
+2025-11-12 09:29:20.0439 - INFO - graphrag.logger.progress - extract graph progress: 5/86
+2025-11-12 09:29:20.0441 - INFO - graphrag.logger.progress - extract graph progress: 6/86
+2025-11-12 09:29:20.0441 - INFO - graphrag.logger.progress - extract graph progress: 7/86
+2025-11-12 09:29:20.0442 - INFO - graphrag.logger.progress - extract graph progress: 8/86
+2025-11-12 09:29:20.0442 - INFO - graphrag.logger.progress - extract graph progress: 9/86
+2025-11-12 09:29:20.0443 - INFO - graphrag.logger.progress - extract graph progress: 10/86
+2025-11-12 09:29:32.0595 - INFO - graphrag.logger.progress - extract graph progress: 11/86
+2025-11-12 09:29:38.0643 - INFO - graphrag.logger.progress - extract graph progress: 12/86
+2025-11-12 09:29:38.0647 - INFO - graphrag.logger.progress - extract graph progress: 13/86
+2025-11-12 09:29:38.0648 - INFO - graphrag.logger.progress - extract graph progress: 14/86
+2025-11-12 09:29:38.0655 - INFO - graphrag.logger.progress - extract graph progress: 15/86
+2025-11-12 09:29:42.0721 - INFO - graphrag.logger.progress - extract graph progress: 16/86
+2025-11-12 09:30:22.0460 - INFO - graphrag.logger.progress - extract graph progress: 17/86
+2025-11-12 09:30:25.0501 - INFO - graphrag.logger.progress - extract graph progress: 18/86
+2025-11-12 09:30:25.0502 - INFO - graphrag.logger.progress - extract graph progress: 19/86
+2025-11-12 09:30:29.0537 - INFO - graphrag.logger.progress - extract graph progress: 20/86
+2025-11-12 09:30:33.0289 - INFO - graphrag.logger.progress - extract graph progress: 21/86
+2025-11-12 09:30:34.0292 - INFO - graphrag.logger.progress - extract graph progress: 22/86
+2025-11-12 09:30:35.0614 - INFO - graphrag.logger.progress - extract graph progress: 23/86
+2025-11-12 09:30:35.0614 - INFO - graphrag.logger.progress - extract graph progress: 24/86
+2025-11-12 09:30:35.0615 - INFO - graphrag.logger.progress - extract graph progress: 25/86
+2025-11-12 09:30:38.0661 - INFO - graphrag.logger.progress - extract graph progress: 26/86
+2025-11-12 09:30:41.0861 - INFO - graphrag.logger.progress - extract graph progress: 27/86
+2025-11-12 09:31:20.0440 - INFO - graphrag.logger.progress - extract graph progress: 28/86
+2025-11-12 09:31:25.0505 - INFO - graphrag.logger.progress - extract graph progress: 29/86
+2025-11-12 09:31:26.0511 - INFO - graphrag.logger.progress - extract graph progress: 30/86
+2025-11-12 09:31:29.0196 - INFO - graphrag.logger.progress - extract graph progress: 31/86
+2025-11-12 09:31:29.0197 - INFO - graphrag.logger.progress - extract graph progress: 32/86
+2025-11-12 09:31:32.0236 - INFO - graphrag.logger.progress - extract graph progress: 33/86
+2025-11-12 09:31:35.0315 - INFO - graphrag.logger.progress - extract graph progress: 34/86
+2025-11-12 09:31:36.0940 - INFO - graphrag.logger.progress - extract graph progress: 35/86
+2025-11-12 09:31:37.0638 - INFO - graphrag.logger.progress - extract graph progress: 36/86
+2025-11-12 09:31:39.0652 - INFO - graphrag.logger.progress - extract graph progress: 37/86
+2025-11-12 09:31:39.0653 - INFO - graphrag.logger.progress - extract graph progress: 38/86
+2025-11-12 09:31:39.0654 - INFO - graphrag.logger.progress - extract graph progress: 39/86
+2025-11-12 09:32:24.0494 - INFO - graphrag.logger.progress - extract graph progress: 40/86
+2025-11-12 09:32:24.0496 - INFO - graphrag.logger.progress - extract graph progress: 41/86
+2025-11-12 09:32:27.0527 - INFO - graphrag.logger.progress - extract graph progress: 42/86
+2025-11-12 09:32:29.0208 - INFO - graphrag.logger.progress - extract graph progress: 43/86
+2025-11-12 09:32:29.0208 - INFO - graphrag.logger.progress - extract graph progress: 44/86
+2025-11-12 09:32:31.0235 - INFO - graphrag.logger.progress - extract graph progress: 45/86
+2025-11-12 09:32:32.0234 - INFO - graphrag.logger.progress - extract graph progress: 46/86
+2025-11-12 09:32:34.0307 - INFO - graphrag.logger.progress - extract graph progress: 47/86
+2025-11-12 09:32:38.0647 - INFO - graphrag.logger.progress - extract graph progress: 48/86
+2025-11-12 09:32:41.0675 - INFO - graphrag.logger.progress - extract graph progress: 49/86
+2025-11-12 09:32:43.0681 - INFO - graphrag.logger.progress - extract graph progress: 50/86
+2025-11-12 09:33:20.0443 - INFO - graphrag.logger.progress - extract graph progress: 51/86
+2025-11-12 09:33:20.0444 - INFO - graphrag.logger.progress - extract graph progress: 52/86
+2025-11-12 09:33:20.0445 - INFO - graphrag.logger.progress - extract graph progress: 53/86
+2025-11-12 09:33:20.0446 - INFO - graphrag.logger.progress - extract graph progress: 54/86
+2025-11-12 09:33:20.0450 - INFO - graphrag.logger.progress - extract graph progress: 55/86
+2025-11-12 09:33:27.0987 - INFO - graphrag.logger.progress - extract graph progress: 56/86
+2025-11-12 09:33:30.0354 - INFO - graphrag.logger.progress - extract graph progress: 57/86
+2025-11-12 09:33:38.0655 - INFO - graphrag.logger.progress - extract graph progress: 58/86
+2025-11-12 09:33:38.0655 - INFO - graphrag.logger.progress - extract graph progress: 59/86
+2025-11-12 09:33:41.0814 - INFO - graphrag.logger.progress - extract graph progress: 60/86
+2025-11-12 09:33:42.0926 - INFO - graphrag.logger.progress - extract graph progress: 61/86
+2025-11-12 09:33:44.0226 - INFO - graphrag.logger.progress - extract graph progress: 62/86
+2025-11-12 09:33:44.0227 - INFO - graphrag.logger.progress - extract graph progress: 63/86
+2025-11-12 09:34:21.0500 - INFO - graphrag.logger.progress - extract graph progress: 64/86
+2025-11-12 09:34:22.0463 - INFO - graphrag.logger.progress - extract graph progress: 65/86
+2025-11-12 09:34:30.0259 - INFO - graphrag.logger.progress - extract graph progress: 66/86
+2025-11-12 09:34:33.0668 - INFO - graphrag.logger.progress - extract graph progress: 67/86
+2025-11-12 09:34:34.0807 - INFO - graphrag.logger.progress - extract graph progress: 68/86
+2025-11-12 09:34:35.0822 - INFO - graphrag.logger.progress - extract graph progress: 69/86
+2025-11-12 09:34:40.0687 - INFO - graphrag.logger.progress - extract graph progress: 70/86
+2025-11-12 09:34:41.0823 - INFO - graphrag.logger.progress - extract graph progress: 71/86
+2025-11-12 09:34:41.0825 - INFO - graphrag.logger.progress - extract graph progress: 72/86
+2025-11-12 09:34:44.0961 - INFO - graphrag.logger.progress - extract graph progress: 73/86
+2025-11-12 09:35:20.0478 - INFO - graphrag.logger.progress - extract graph progress: 74/86
+2025-11-12 09:35:20.0480 - INFO - graphrag.logger.progress - extract graph progress: 75/86
+2025-11-12 09:35:20.0483 - INFO - graphrag.logger.progress - extract graph progress: 76/86
+2025-11-12 09:35:20.0485 - INFO - graphrag.logger.progress - extract graph progress: 77/86
+2025-11-12 09:35:20.0489 - INFO - graphrag.logger.progress - extract graph progress: 78/86
+2025-11-12 09:35:20.0491 - INFO - graphrag.logger.progress - extract graph progress: 79/86
+2025-11-12 09:35:31.0978 - INFO - graphrag.logger.progress - extract graph progress: 80/86
+2025-11-12 09:35:32.0304 - INFO - graphrag.logger.progress - extract graph progress: 81/86
+2025-11-12 09:35:37.0802 - INFO - graphrag.logger.progress - extract graph progress: 82/86
+2025-11-12 09:35:56.0202 - INFO - graphrag.logger.progress - extract graph progress: 83/86
+2025-11-12 09:36:01.0792 - INFO - graphrag.logger.progress - extract graph progress: 84/86
+2025-11-12 09:36:21.0239 - INFO - graphrag.logger.progress - extract graph progress: 85/86
+2025-11-12 09:36:22.0089 - INFO - graphrag.logger.progress - extract graph progress: 86/86
+2025-11-12 09:36:22.0119 - DEBUG - graphrag.index.operations.summarize_descriptions.summarize_descriptions - summarize_descriptions strategy={'type': "graph_intelligence", 'llm': {'api_key': 'sk-1a27a4d184614deca640b143331525f9', 'auth_type': <AuthType.APIKey: 'api_key'>, 'type': 'chat', 'model_provider': 'openai', 'model': 'qwen-max', 'encoding_model': 'cl100k_base', 'api_base': 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'api_version': None, 'deployment_name': None, 'organization': None, 'proxy': None, 'audience': None, 'model_supports_json': False, 'request_timeout': 180.0, 'tokens_per_minute': 60000, 'requests_per_minute': 60, 'rate_limit_strategy': 'static', 'retry_strategy': 'exponential_backoff', 'max_retries': 5, 'max_retry_wait': 10.0, 'concurrent_requests': 10, 'async_mode': <AsyncType.Threaded: 'threaded'>, 'responses': None, 'max_tokens': None, 'temperature': 0, 'max_completion_tokens': None, 'reasoning_effort': None, 'top_p': 1, 'n': 1, 'frequency_penalty': 0.0, 'presence_penalty': 0.0}, 'summarize_prompt': '\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to {max_length} words.\n\n#######\n-Data-\nEntities: {entity_name}\nDescription List: {description_list}\n#######\nOutput:\n', 'max_summary_length': 500, 'max_input_tokens': 4000}
+2025-11-12 09:36:22.0127 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at G:\codes\code9\UBML\ubml\nl2dsl_mas\src\ubml_graphrag\cache\summarize_descriptions
+2025-11-12 09:36:22.0128 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 1/90
+2025-11-12 09:36:22.0128 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 2/90
+2025-11-12 09:36:22.0128 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 3/90
+2025-11-12 09:36:22.0128 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 4/90
+2025-11-12 09:36:22.0129 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 5/90
+2025-11-12 09:36:22.0129 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 6/90
+2025-11-12 09:36:22.0129 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 7/90
+2025-11-12 09:36:22.0129 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 8/90
+2025-11-12 09:36:22.0129 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 9/90
+2025-11-12 09:36:22.0129 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 10/90
+2025-11-12 09:36:22.0129 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 11/90
+2025-11-12 09:36:22.0129 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 12/90
+2025-11-12 09:36:22.0130 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 13/90
+2025-11-12 09:36:22.0130 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 14/90
+2025-11-12 09:36:22.0130 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 15/90
+2025-11-12 09:36:22.0130 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 16/90
+2025-11-12 09:36:22.0130 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 17/90
+2025-11-12 09:36:22.0130 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 18/90
+2025-11-12 09:36:22.0130 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 19/90
+2025-11-12 09:36:22.0130 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 20/90
+2025-11-12 09:36:22.0130 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 21/90
+2025-11-12 09:36:22.0131 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 22/90
+2025-11-12 09:36:22.0131 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 23/90
+2025-11-12 09:36:22.0131 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 24/90
+2025-11-12 09:36:22.0131 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 25/90
+2025-11-12 09:36:22.0131 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 26/90
+2025-11-12 09:36:22.0132 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 27/90
+2025-11-12 09:36:22.0132 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 28/90
+2025-11-12 09:36:22.0132 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 29/90
+2025-11-12 09:36:22.0132 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 30/90
+2025-11-12 09:36:22.0132 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 31/90
+2025-11-12 09:36:22.0132 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 32/90
+2025-11-12 09:36:22.0132 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 33/90
+2025-11-12 09:36:22.0133 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 34/90
+2025-11-12 09:36:22.0133 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 35/90
+2025-11-12 09:36:22.0133 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 36/90
+2025-11-12 09:36:22.0133 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 37/90
+2025-11-12 09:36:22.0133 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 38/90
+2025-11-12 09:36:22.0133 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 39/90
+2025-11-12 09:36:22.0133 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 40/90
+2025-11-12 09:36:22.0133 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 41/90
+2025-11-12 09:36:22.0134 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 42/90
+2025-11-12 09:36:22.0134 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 43/90
+2025-11-12 09:36:22.0134 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 44/90
+2025-11-12 09:36:22.0134 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 45/90
+2025-11-12 09:36:22.0134 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 46/90
+2025-11-12 09:36:22.0135 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 47/90
+2025-11-12 09:36:22.0135 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 48/90
+2025-11-12 09:36:22.0135 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 49/90
+2025-11-12 09:36:22.0135 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 50/90
+2025-11-12 09:36:22.0135 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 51/90
+2025-11-12 09:36:22.0135 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 52/90
+2025-11-12 09:36:22.0135 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 53/90
+2025-11-12 09:36:22.0135 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 54/90
+2025-11-12 09:36:22.0135 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 55/90
+2025-11-12 09:36:22.0135 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 56/90
+2025-11-12 09:36:22.0136 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 57/90
+2025-11-12 09:36:22.0136 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 58/90
+2025-11-12 09:36:22.0136 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 59/90
+2025-11-12 09:36:22.0136 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 60/90
+2025-11-12 09:36:22.0136 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 61/90
+2025-11-12 09:36:22.0136 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 62/90
+2025-11-12 09:36:22.0136 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 63/90
+2025-11-12 09:36:22.0136 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 64/90
+2025-11-12 09:36:22.0136 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 65/90
+2025-11-12 09:36:22.0137 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 66/90
+2025-11-12 09:36:22.0137 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 67/90
+2025-11-12 09:36:22.0137 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 68/90
+2025-11-12 09:36:22.0137 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 69/90
+2025-11-12 09:36:22.0137 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 70/90
+2025-11-12 09:36:22.0138 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 71/90
+2025-11-12 09:36:22.0138 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 72/90
+2025-11-12 09:36:22.0138 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 73/90
+2025-11-12 09:36:22.0138 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 74/90
+2025-11-12 09:36:22.0138 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 75/90
+2025-11-12 09:36:22.0138 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 76/90
+2025-11-12 09:36:22.0139 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 77/90
+2025-11-12 09:36:22.0139 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 78/90
+2025-11-12 09:36:22.0139 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 79/90
+2025-11-12 09:36:22.0139 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 80/90
+2025-11-12 09:36:22.0139 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 81/90
+2025-11-12 09:36:22.0139 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 82/90
+2025-11-12 09:36:22.0140 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 83/90
+2025-11-12 09:36:22.0140 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 84/90
+2025-11-12 09:36:22.0140 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 85/90
+2025-11-12 09:36:22.0140 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 86/90
+2025-11-12 09:36:22.0140 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 87/90
+2025-11-12 09:36:22.0140 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 88/90
+2025-11-12 09:36:22.0140 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 89/90
+2025-11-12 09:36:22.0141 - INFO - graphrag.logger.progress - Summarize entity/relationship description progress: 90/90
+2025-11-12 09:36:22.0147 - INFO - graphrag.index.workflows.extract_graph - Workflow completed: extract_graph
+2025-11-12 09:36:22.0165 - INFO - graphrag.api.index - Workflow extract_graph completed successfully
+2025-11-12 09:36:22.0181 - DEBUG - graphrag.api.index - {'entities':                                          title  ...                                        description
+0                                        GITEE  ...  Gitee is the platform where the Farris-Design ...
+1                                FARRIS-DESIGN  ...                                                   
+2                                   SAVE EVENT  ...  The `save` event is triggered when a user clic...
+3                                SAVE AS EVENT  ...  The `saveAs` event is triggered when a user cl...
+4                                 DELETE EVENT  ...  The `delete` event is triggered when a user de...
+5                                 CHANGE EVENT  ...  The `change` event is triggered when a single ...
+6                                  QUERY EVENT  ...  The `query` event is triggered when the query ...
+7                                       SWITCH  ...                                                   
+8                             BEGINVALUECHANGE  ...  An event that is triggered when the beginValue...
+9                               ENDVALUECHANGE  ...  An event that is triggered when the endValue (...
+10                                       DEMOS  ...                                                   
+11                             VISION HOLDINGS  ...  Vision Holdings is a firm that previously owne...
+12                                   FIRUZABAD  ...               Firuzabad held Aurelians as hostages
+13                                     AURELIA  ...                Country seeking to release hostages
+14                                    QUINTARA  ...  Country that negotiated a swap of money in exc...
+15                               SAMUEL NAMARA  ...  Aurelian who spent time in Tiruzia's Alhamia P...
+16                             DURKE BATAGLANI  ...           Aurelian journalist who was held hostage
+17                               MEGGIE TAZBAH  ...  Bratinas national and environmentalist who was...
+18                             HOSTAGE RELEASE  ...  The event where hostages were released from Fi...
+19                                  TECHGLOBAL  ...                                                   
+20                                   TREE-GRID  ...  The tree-grid component is a software tool wit...
+21                                 BASIC USAGE  ...      A usage scenario for the combo-list component
+22                               BINDING FIELD  ...      A usage scenario for the combo-list component
+23                           PLACEHOLDER USAGE  ...      A usage scenario for the combo-list component
+24                             DISPLAY RELATED  ...      A usage scenario for the combo-list component
+25  COMPONENT STATE (DISABLED/READ-ONLY, ETC.)  ...      A usage scenario for the combo-list component
+26                               EDITABLE MODE  ...      A usage scenario for the combo-list component
+27                 SUPPORTS MULTIPLE SELECTION  ...      A usage scenario for the combo-list component
+28                       DROPDOWN PANEL SEARCH  ...      A usage scenario for the combo-list component
+29           SET DROPDOWN PANEL MAXIMUM HEIGHT  ...      A usage scenario for the combo-list component
+30                          BEFORE OPEN METHOD  ...      A usage scenario for the combo-list component
+31                            DATA FROM REMOTE  ...      A usage scenario for the combo-list component
+32                              EVENT HANDLING  ...      A usage scenario for the combo-list component
+33                                      FARRIS  ...                                                   
+34                                 PAGE HEADER  ...                                                   
+35                               FARRIS DESIGN  ...                                                   
+36                               UI COMPONENTS  ...                                                   
+37                                  ONCLICKROW  ...              Event triggered when a row is clicked
+38                           ONSELECTIONCHANGE  ...  Event triggered when the selection of rows cha...
+39                          ONPAGEINDEXCHANGED  ...        Event triggered when the page index changes
+40                           ONPAGESIZECHANGED  ...         Event triggered when the page size changes
+41                                DEMO PROJECT  ...                                                   
+42                                         VUE  ...  Vue is a JavaScript framework for building use...
+43                                   TABCHANGE  ...  An event triggered when a tab is changed in th...
+44                                   TABREMOVE  ...  An event triggered when a tab is removed in th...
+45                                        UBML  ...                                                   
+
+[46 rows x 5 columns], 'relationships':                                         source  ...                                        description
+0                                        GITEE  ...  Farris-Design hosts its tree-view schema on Gitee
+1                                   SAVE EVENT  ...  Farris-Design's `query-solution` component tri...
+2                                SAVE AS EVENT  ...  Farris-Design's `query-solution` component tri...
+3                                 DELETE EVENT  ...  Farris-Design's `query-solution` component tri...
+4                                 CHANGE EVENT  ...  Farris-Design's `query-solution` component tri...
+5                                  QUERY EVENT  ...  Farris-Design's `query-solution` component tri...
+6                                FARRIS-DESIGN  ...  Farris-Design provides the schema for the Swit...
+7                             BEGINVALUECHANGE  ...  The demos in the organization or project inclu...
+8                               ENDVALUECHANGE  ...  The demos in the organization or project inclu...
+9                              VISION HOLDINGS  ...  Vision Holdings formerly owned TechGlobal from...
+10                                   FIRUZABAD  ...  Firuzabad negotiated a hostage exchange with A...
+11                                   FIRUZABAD  ...  Quintara brokered the hostage exchange between...
+12                                   FIRUZABAD  ...           Samuel Namara was a hostage in Firuzabad
+13                                   FIRUZABAD  ...           Meggie Tazbah was a hostage in Firuzabad
+14                                   FIRUZABAD  ...         Durke Bataglani was a hostage in Firuzabad
+15                                   FIRUZABAD  ...       The hostage release event involved Firuzabad
+16                                     AURELIA  ...  Quintara brokered the hostage exchange between...
+17                                     AURELIA  ...         The hostage release event involved Aurelia
+18                                    QUINTARA  ...  The hostage release event was brokered by Quin...
+19                               SAMUEL NAMARA  ...  Samuel Namara and Meggie Tazbah were exchanged...
+20                               SAMUEL NAMARA  ...  Samuel Namara and Durke Bataglani were exchang...
+21                             DURKE BATAGLANI  ...  Meggie Tazbah and Durke Bataglani were exchang...
+22                                   TREE-GRID  ...  The demos folder provides examples and use cas...
+23                                 BASIC USAGE  ...  Farris-Design provides the combo-list componen...
+24                               BINDING FIELD  ...  Farris-Design provides the combo-list componen...
+25                           PLACEHOLDER USAGE  ...  Farris-Design provides the combo-list componen...
+26                             DISPLAY RELATED  ...  Farris-Design provides the combo-list componen...
+27  COMPONENT STATE (DISABLED/READ-ONLY, ETC.)  ...  Farris-Design provides the combo-list componen...
+28                               EDITABLE MODE  ...  Farris-Design provides the combo-list componen...
+29                 SUPPORTS MULTIPLE SELECTION  ...  Farris-Design provides the combo-list componen...
+30                       DROPDOWN PANEL SEARCH  ...  Farris-Design provides the combo-list componen...
+31           SET DROPDOWN PANEL MAXIMUM HEIGHT  ...  Farris-Design provides the combo-list componen...
+32                          BEFORE OPEN METHOD  ...  Farris-Design provides the combo-list componen...
+33                            DATA FROM REMOTE  ...  Farris-Design provides the combo-list componen...
+34                              EVENT HANDLING  ...  Farris-Design provides the combo-list componen...
+35                                      FARRIS  ...              Farris 图标库被用于提供 Page Header 组件的图标样式名称
+36                               FARRIS DESIGN  ...  The UI components are based on the Farris Desi...
+37                                  ONCLICKROW  ...  The DEMO PROJECT contains the configuration an...
+38                           ONSELECTIONCHANGE  ...  The DEMO PROJECT contains the configuration an...
+39                          ONPAGEINDEXCHANGED  ...  The DEMO PROJECT contains the configuration an...
+40                           ONPAGESIZECHANGED  ...  The DEMO PROJECT contains the configuration an...
+41                                         VUE  ...  UBML and Vue are related in the context of the...
+42                                         VUE  ...            The tabChange event can be bound in Vue
+43                                         VUE  ...            The tabRemove event can be bound in Vue
+
+[44 rows x 5 columns]}
+2025-11-12 09:36:22.0181 - INFO - graphrag.index.workflows.finalize_graph - Workflow started: finalize_graph
+2025-11-12 09:36:22.0182 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-11-12 09:36:22.0186 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-11-12 09:36:22.0205 - INFO - graphrag.index.workflows.finalize_graph - Workflow completed: finalize_graph
+2025-11-12 09:36:22.0223 - INFO - graphrag.api.index - Workflow finalize_graph completed successfully
+2025-11-12 09:36:22.0240 - DEBUG - graphrag.api.index - {'entities':                                          title  ...                                        description
+0                                        GITEE  ...  Gitee is the platform where the Farris-Design ...
+1                                FARRIS-DESIGN  ...                                                   
+2                                   SAVE EVENT  ...  The `save` event is triggered when a user clic...
+3                                SAVE AS EVENT  ...  The `saveAs` event is triggered when a user cl...
+4                                 DELETE EVENT  ...  The `delete` event is triggered when a user de...
+5                                 CHANGE EVENT  ...  The `change` event is triggered when a single ...
+6                                  QUERY EVENT  ...  The `query` event is triggered when the query ...
+7                                       SWITCH  ...                                                   
+8                             BEGINVALUECHANGE  ...  An event that is triggered when the beginValue...
+9                               ENDVALUECHANGE  ...  An event that is triggered when the endValue (...
+10                                       DEMOS  ...                                                   
+11                             VISION HOLDINGS  ...  Vision Holdings is a firm that previously owne...
+12                                   FIRUZABAD  ...               Firuzabad held Aurelians as hostages
+13                                     AURELIA  ...                Country seeking to release hostages
+14                                    QUINTARA  ...  Country that negotiated a swap of money in exc...
+15                               SAMUEL NAMARA  ...  Aurelian who spent time in Tiruzia's Alhamia P...
+16                             DURKE BATAGLANI  ...           Aurelian journalist who was held hostage
+17                               MEGGIE TAZBAH  ...  Bratinas national and environmentalist who was...
+18                             HOSTAGE RELEASE  ...  The event where hostages were released from Fi...
+19                                  TECHGLOBAL  ...                                                   
+20                                   TREE-GRID  ...  The tree-grid component is a software tool wit...
+21                                 BASIC USAGE  ...      A usage scenario for the combo-list component
+22                               BINDING FIELD  ...      A usage scenario for the combo-list component
+23                           PLACEHOLDER USAGE  ...      A usage scenario for the combo-list component
+24                             DISPLAY RELATED  ...      A usage scenario for the combo-list component
+25  COMPONENT STATE (DISABLED/READ-ONLY, ETC.)  ...      A usage scenario for the combo-list component
+26                               EDITABLE MODE  ...      A usage scenario for the combo-list component
+27                 SUPPORTS MULTIPLE SELECTION  ...      A usage scenario for the combo-list component
+28                       DROPDOWN PANEL SEARCH  ...      A usage scenario for the combo-list component
+29           SET DROPDOWN PANEL MAXIMUM HEIGHT  ...      A usage scenario for the combo-list component
+30                          BEFORE OPEN METHOD  ...      A usage scenario for the combo-list component
+31                            DATA FROM REMOTE  ...      A usage scenario for the combo-list component
+32                              EVENT HANDLING  ...      A usage scenario for the combo-list component
+33                                      FARRIS  ...                                                   
+34                                 PAGE HEADER  ...                                                   
+35                               FARRIS DESIGN  ...                                                   
+36                               UI COMPONENTS  ...                                                   
+37                                  ONCLICKROW  ...              Event triggered when a row is clicked
+38                           ONSELECTIONCHANGE  ...  Event triggered when the selection of rows cha...
+39                          ONPAGEINDEXCHANGED  ...        Event triggered when the page index changes
+40                           ONPAGESIZECHANGED  ...         Event triggered when the page size changes
+41                                DEMO PROJECT  ...                                                   
+42                                         VUE  ...  Vue is a JavaScript framework for building use...
+43                                   TABCHANGE  ...  An event triggered when a tab is changed in th...
+44                                   TABREMOVE  ...  An event triggered when a tab is removed in th...
+45                                        UBML  ...                                                   
+
+[46 rows x 5 columns], 'relationships':                                         source  ...                                        description
+0                                        GITEE  ...  Farris-Design hosts its tree-view schema on Gitee
+1                                   SAVE EVENT  ...  Farris-Design's `query-solution` component tri...
+2                                SAVE AS EVENT  ...  Farris-Design's `query-solution` component tri...
+3                                 DELETE EVENT  ...  Farris-Design's `query-solution` component tri...
+4                                 CHANGE EVENT  ...  Farris-Design's `query-solution` component tri...
+5                                  QUERY EVENT  ...  Farris-Design's `query-solution` component tri...
+6                                FARRIS-DESIGN  ...  Farris-Design provides the schema for the Swit...
+7                             BEGINVALUECHANGE  ...  The demos in the organization or project inclu...
+8                               ENDVALUECHANGE  ...  The demos in the organization or project inclu...
+9                              VISION HOLDINGS  ...  Vision Holdings formerly owned TechGlobal from...
+10                                   FIRUZABAD  ...  Firuzabad negotiated a hostage exchange with A...
+11                                   FIRUZABAD  ...  Quintara brokered the hostage exchange between...
+12                                   FIRUZABAD  ...           Samuel Namara was a hostage in Firuzabad
+13                                   FIRUZABAD  ...           Meggie Tazbah was a hostage in Firuzabad
+14                                   FIRUZABAD  ...         Durke Bataglani was a hostage in Firuzabad
+15                                   FIRUZABAD  ...       The hostage release event involved Firuzabad
+16                                     AURELIA  ...  Quintara brokered the hostage exchange between...
+17                                     AURELIA  ...         The hostage release event involved Aurelia
+18                                    QUINTARA  ...  The hostage release event was brokered by Quin...
+19                               SAMUEL NAMARA  ...  Samuel Namara and Meggie Tazbah were exchanged...
+20                               SAMUEL NAMARA  ...  Samuel Namara and Durke Bataglani were exchang...
+21                             DURKE BATAGLANI  ...  Meggie Tazbah and Durke Bataglani were exchang...
+22                                   TREE-GRID  ...  The demos folder provides examples and use cas...
+23                                 BASIC USAGE  ...  Farris-Design provides the combo-list componen...
+24                               BINDING FIELD  ...  Farris-Design provides the combo-list componen...
+25                           PLACEHOLDER USAGE  ...  Farris-Design provides the combo-list componen...
+26                             DISPLAY RELATED  ...  Farris-Design provides the combo-list componen...
+27  COMPONENT STATE (DISABLED/READ-ONLY, ETC.)  ...  Farris-Design provides the combo-list componen...
+28                               EDITABLE MODE  ...  Farris-Design provides the combo-list componen...
+29                 SUPPORTS MULTIPLE SELECTION  ...  Farris-Design provides the combo-list componen...
+30                       DROPDOWN PANEL SEARCH  ...  Farris-Design provides the combo-list componen...
+31           SET DROPDOWN PANEL MAXIMUM HEIGHT  ...  Farris-Design provides the combo-list componen...
+32                          BEFORE OPEN METHOD  ...  Farris-Design provides the combo-list componen...
+33                            DATA FROM REMOTE  ...  Farris-Design provides the combo-list componen...
+34                              EVENT HANDLING  ...  Farris-Design provides the combo-list componen...
+35                                      FARRIS  ...              Farris 图标库被用于提供 Page Header 组件的图标样式名称
+36                               FARRIS DESIGN  ...  The UI components are based on the Farris Desi...
+37                                  ONCLICKROW  ...  The DEMO PROJECT contains the configuration an...
+38                           ONSELECTIONCHANGE  ...  The DEMO PROJECT contains the configuration an...
+39                          ONPAGEINDEXCHANGED  ...  The DEMO PROJECT contains the configuration an...
+40                           ONPAGESIZECHANGED  ...  The DEMO PROJECT contains the configuration an...
+41                                         VUE  ...  UBML and Vue are related in the context of the...
+42                                         VUE  ...            The tabChange event can be bound in Vue
+43                                         VUE  ...            The tabRemove event can be bound in Vue
+
+[44 rows x 5 columns]}
+2025-11-12 09:36:22.0240 - INFO - graphrag.index.workflows.extract_covariates - Workflow started: extract_covariates
+2025-11-12 09:36:22.0240 - INFO - graphrag.index.workflows.extract_covariates - Workflow completed: extract_covariates
+2025-11-12 09:36:22.0240 - INFO - graphrag.api.index - Workflow extract_covariates completed successfully
+2025-11-12 09:36:22.0240 - DEBUG - graphrag.api.index - None
+2025-11-12 09:36:22.0240 - INFO - graphrag.index.workflows.create_communities - Workflow started: create_communities
+2025-11-12 09:36:22.0241 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-11-12 09:36:22.0245 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-11-12 09:36:22.0271 - INFO - graphrag.index.workflows.create_communities - Workflow completed: create_communities
+2025-11-12 09:36:22.0278 - INFO - graphrag.api.index - Workflow create_communities completed successfully
+2025-11-12 09:36:22.0285 - DEBUG - graphrag.api.index -                                      id human_readable_id  ...      period size
+0  7841ac42-b57a-4fe9-b1c1-ec1ebcb22a7e                 0  ...  2025-11-12   20
+
+[1 rows x 12 columns]
+2025-11-12 09:36:22.0285 - INFO - graphrag.index.workflows.create_final_text_units - Workflow started: create_final_text_units
+2025-11-12 09:36:22.0286 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-11-12 09:36:22.0290 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-11-12 09:36:22.0294 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-11-12 09:36:22.0311 - INFO - graphrag.index.workflows.create_final_text_units - Workflow completed: create_final_text_units
+2025-11-12 09:36:22.0319 - INFO - graphrag.api.index - Workflow create_final_text_units completed successfully
+2025-11-12 09:36:22.0327 - DEBUG - graphrag.api.index -                                                    id  ...  covariate_ids
+0   df1853203a423b02938c49ce0b9614740d0c6022e66aa4...  ...             []
+1   4769001ed7e9397faf7c9f6181edd811a41131159f8801...  ...             []
+2   74c2f4bba0fcae336790f8550a8a7b9cd84719c361aace...  ...             []
+3   0369c682ec34cdd1197465995eb1f05dde3795146b9949...  ...             []
+4   c2228fb27ad55a39d3e8d85b9b6820755d527a1ad57004...  ...             []
+..                                                ...  ...            ...
+81  c42d29c649bf29e5f96c78081a4d7356b373610e90957b...  ...             []
+82  15012648d9c7ca4314704214a0d8551bda49bb2983e571...  ...             []
+83  f29aa39542278c8ba379af256c842e754f9bc0f63dad4b...  ...             []
+84  2f0dca70e47b5344559d876da7623b13654e5d3b183f5c...  ...             []
+85  c5636943de1ed65c67b71119faf7080bac02ec20c9ea7c...  ...             []
+
+[86 rows x 8 columns]
+2025-11-12 09:36:22.0328 - INFO - graphrag.index.workflows.create_community_reports - Workflow started: create_community_reports
+2025-11-12 09:36:22.0328 - INFO - graphrag.utils.storage - reading table from storage: relationships.parquet
+2025-11-12 09:36:22.0331 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-11-12 09:36:22.0335 - INFO - graphrag.utils.storage - reading table from storage: communities.parquet
+2025-11-12 09:36:22.0346 - INFO - graphrag.index.operations.summarize_communities.graph_context.context_builder - Number of nodes at level=0 => 20
+2025-11-12 09:36:22.0395 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at G:\codes\code9\UBML\ubml\nl2dsl_mas\src\ubml_graphrag\cache\community_reporting
+2025-11-12 09:36:52.0804 - INFO - graphrag.logger.progress - level 0 summarize communities progress: 1/1
+2025-11-12 09:36:52.0819 - INFO - graphrag.index.workflows.create_community_reports - Workflow completed: create_community_reports
+2025-11-12 09:36:52.0845 - INFO - graphrag.api.index - Workflow create_community_reports completed successfully
+2025-11-12 09:36:52.0863 - DEBUG - graphrag.api.index -                                  id  human_readable_id  ...      period  size
+0  b3d07c3eddab44f291d3cb3e460be56b                  0  ...  2025-11-12    20
+
+[1 rows x 15 columns]
+2025-11-12 09:36:52.0864 - INFO - graphrag.index.workflows.generate_text_embeddings - Workflow started: generate_text_embeddings
+2025-11-12 09:36:52.0864 - INFO - graphrag.index.workflows.generate_text_embeddings - Embedding the following fields: ['entity.description', 'community.full_content', 'text_unit.text']
+2025-11-12 09:36:52.0865 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-11-12 09:36:52.0872 - INFO - graphrag.utils.storage - reading table from storage: entities.parquet
+2025-11-12 09:36:52.0885 - INFO - graphrag.utils.storage - reading table from storage: community_reports.parquet
+2025-11-12 09:36:52.0895 - INFO - graphrag.index.workflows.generate_text_embeddings - Creating embeddings
+2025-11-12 09:36:52.0895 - INFO - graphrag.index.operations.embed_text.embed_text - using vector store lancedb with container_name default for embedding entity.description: default-entity-description
+2025-11-12 09:36:52.0951 - INFO - graphrag.index.operations.embed_text.embed_text - uploading text embeddings batch 1/1 of size 500 to vector store
+2025-11-12 09:36:52.0952 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at G:\codes\code9\UBML\ubml\nl2dsl_mas\src\ubml_graphrag\cache\text_embedding
+2025-11-12 09:36:52.0955 - INFO - graphrag.index.operations.embed_text.strategies.openai - embedding 46 inputs via 46 snippets using 5 batches. max_batch_size=10, batch_max_tokens=8191
+2025-11-12 09:36:57.0324 - INFO - graphrag.logger.progress - generate embeddings progress: 1/5
+2025-11-12 09:36:57.0490 - INFO - graphrag.logger.progress - generate embeddings progress: 2/5
+2025-11-12 09:36:57.0494 - INFO - graphrag.logger.progress - generate embeddings progress: 3/5
+2025-11-12 09:36:57.0495 - INFO - graphrag.logger.progress - generate embeddings progress: 4/5
+2025-11-12 09:36:57.0496 - INFO - graphrag.logger.progress - generate embeddings progress: 5/5
+2025-11-12 09:36:57.0774 - INFO - graphrag.index.operations.embed_text.embed_text - using vector store lancedb with container_name default for embedding community.full_content: default-community-full_content
+2025-11-12 09:36:57.0778 - INFO - graphrag.index.operations.embed_text.embed_text - uploading text embeddings batch 1/1 of size 500 to vector store
+2025-11-12 09:36:57.0779 - INFO - graphrag.index.operations.embed_text.strategies.openai - embedding 1 inputs via 1 snippets using 1 batches. max_batch_size=10, batch_max_tokens=8191
+2025-11-12 09:36:58.0193 - INFO - graphrag.logger.progress - generate embeddings progress: 1/1
+2025-11-12 09:36:58.0228 - INFO - graphrag.index.operations.embed_text.embed_text - using vector store lancedb with container_name default for embedding text_unit.text: default-text_unit-text
+2025-11-12 09:36:58.0231 - INFO - graphrag.index.operations.embed_text.embed_text - uploading text embeddings batch 1/1 of size 500 to vector store
+2025-11-12 09:36:58.0324 - INFO - graphrag.index.operations.embed_text.strategies.openai - embedding 86 inputs via 86 snippets using 9 batches. max_batch_size=10, batch_max_tokens=8191
+2025-11-12 09:37:59.0972 - INFO - graphrag.logger.progress - generate embeddings progress: 1/9
+2025-11-12 09:38:00.0021 - INFO - graphrag.logger.progress - generate embeddings progress: 2/9
+2025-11-12 09:38:00.0023 - INFO - graphrag.logger.progress - generate embeddings progress: 3/9
+2025-11-12 09:38:00.0163 - INFO - graphrag.logger.progress - generate embeddings progress: 4/9
+2025-11-12 09:38:00.0164 - INFO - graphrag.logger.progress - generate embeddings progress: 5/9
+2025-11-12 09:38:00.0164 - INFO - graphrag.logger.progress - generate embeddings progress: 6/9
+2025-11-12 09:38:00.0254 - INFO - graphrag.logger.progress - generate embeddings progress: 7/9
+2025-11-12 09:38:00.0258 - INFO - graphrag.logger.progress - generate embeddings progress: 8/9
+2025-11-12 09:38:00.0259 - INFO - graphrag.logger.progress - generate embeddings progress: 9/9
+2025-11-12 09:38:00.0373 - INFO - graphrag.index.workflows.generate_text_embeddings - Workflow completed: generate_text_embeddings
+2025-11-12 09:38:00.0484 - INFO - graphrag.api.index - Workflow generate_text_embeddings completed successfully
+2025-11-12 09:38:00.0612 - DEBUG - graphrag.api.index - {'entity.description':                                       id                                          embedding
+0   cef78f75-99a8-4b89-b6b0-8706c37def9e  [-0.014740219339728355, 0.014777143485844135, ...
+1   7755feea-cb23-4473-a65c-f8e49359992b  [-0.02278437651693821, 0.061568938195705414, 0...
+2   184aa368-d2fa-4b9b-bf78-455b30260151  [-0.01776307262480259, -0.012875032611191273, ...
+3   238d4356-26ab-4860-b8a5-560ce42fbdd9  [-0.008031048811972141, -0.007259470876306295,...
+4   54ddcab8-00ae-4e18-8a26-650bc756b9e8  [-0.039621345698833466, 0.013790855184197426, ...
+5   da493fd8-22be-4e54-a0d7-db38b400fd0d  [-0.07223888486623764, -0.011121845804154873, ...
+6   a0ae2a87-6e22-4ec9-bcfe-64b6703c9ded  [-0.031215490773320198, -0.012884411960840225,...
+7   f7d4e292-9496-4adf-b621-979248cd6547  [0.016429472714662552, 0.05589797720313072, 0....
+8   0dedda07-023d-4ae9-a66a-769123c2f182  [-0.03833794593811035, -0.0037900095339864492,...
+9   05cbfcda-971d-4429-8159-8a44a90c1f74  [-0.019559253007173538, -0.004201818723231554,...
+10  c550c15f-2b9b-44c2-a59e-c93336b17db6  [-0.022214073687791824, 0.05365734547376633, -...
+11  be026e8d-3164-49b5-b7b3-8d604ada1646  [-0.0311936903744936, 0.008780096657574177, 0....
+12  46283aad-dad3-43e3-a4ed-a33859b7bad8  [0.024685969576239586, 0.00015863853332120925,...
+13  6fdb9139-75e8-406c-8fca-26c56ed574b8  [0.002119432669132948, 0.02335493452847004, 0....
+14  7081f6d8-3db7-4d74-a530-6cad50f91c1b  [0.025160612538456917, -0.000958783901296556, ...
+15  8de104af-526b-4917-b5cd-334809b0a11e  [0.06033536419272423, 0.02215992659330368, 0.0...
+16  faa2d585-6aa4-4ab5-aac1-c652746eae3e  [0.01766914688050747, -0.004721800796687603, 0...
+17  8f123c75-5c63-4102-bea7-45ee650c61d4  [-0.001626154058612883, 0.0027540011797100306,...
+18  34ebb955-e53e-4564-bfc3-e7ff87d37ecd  [-0.006013922393321991, -0.012482622638344765,...
+19  151ef5d0-9a4c-4461-b0a6-33a65d39fb67  [-0.04142951965332031, 0.07236981391906738, 0....
+20  947ab069-1f5f-4b75-9a75-aedddf0ebf7d  [-0.05415819585323334, 0.04508879780769348, -0...
+21  51f755a6-3fb5-49a0-aa61-804d6b0f1b2e  [-0.05834433436393738, -0.018898699432611465, ...
+22  0d687015-d2da-44ba-b78c-fc6bcc93cea8  [-0.055304620414972305, -0.04016431048512459, ...
+23  9b5634bc-df72-4d93-be31-627f73ada365  [-0.0451030507683754, -0.002300738589838147, -...
+24  9411017e-e620-4fe0-9d1b-739d9c79c97b  [-0.053385261446237564, -0.022877028211951256,...
+25  6e92762a-2286-480f-b06c-7f72aa48648a  [-0.054993484169244766, 0.0005667329533025622,...
+26  e601d152-47c2-43fb-a561-e125a0fc5654  [-0.05297696217894554, -0.01292832288891077, -...
+27  df1166e5-01e5-445c-beee-42aad5d1a3ed  [-0.06226373463869095, -0.024539418518543243, ...
+28  5e0842ed-488b-474b-942c-62e9ec6a6109  [-0.031827397644519806, -0.021212920546531677,...
+29  fcd5d135-a2cb-4d6a-9957-b5aa32228c96  [-0.03734937310218811, -0.03033595345914364, -...
+30  8022e918-83ac-4e3d-8698-b638927ae12c  [-0.06134873628616333, -0.01982753910124302, -...
+31  941d006e-6f32-4d91-9cc6-e2be171a88be  [-0.06469085067510605, 0.003573785303160548, -...
+32  24b039f0-6be4-45e3-a8e8-8c18746bd3af  [-0.04776657372713089, -0.034445084631443024, ...
+33  8582e7de-7739-42c2-b3e0-9e08e964cc6a  [0.018070179969072342, 0.03838803991675377, 0....
+34  cdf59d2d-cf56-41ec-9916-1aad1d2f2ee5  [-0.07082243263721466, 0.034620244055986404, 0...
+35  aec4f39c-9655-4c8e-8ecd-5b4a43990bdd  [-0.02275063656270504, 0.0355236791074276, 0.0...
+36  c9d85323-fc56-40ef-877e-a0ae02170dbf  [0.0023960245307534933, 0.03919719532132149, 0...
+37  9a6537f0-6674-45e5-9be0-b06f9f70a2ba  [-0.025595609098672867, -0.01349453255534172, ...
+38  67e99797-ab2f-45d8-afae-a79c13130a01  [-0.06544256955385208, -0.017419535666704178, ...
+39  c6e52be3-a19c-432d-bce6-bfda31bee5e9  [-0.05235576257109642, 0.03882738575339317, -0...
+40  1e29b7ce-3d3a-4f54-9684-fcacae070266  [-0.089849092066288, 0.038154665380716324, -0....
+41  338be088-1c89-4447-bf70-6f33051a6fee  [-0.009547969326376915, 0.052231565117836, -0....
+42  5563cacf-733c-45c8-892c-3559e3f79b17  [-0.022623801603913307, -0.01057725865393877, ...
+43  56fbb6ad-0523-4cb4-8922-f5ea664ea1d6  [-0.055984094738960266, 0.02129930630326271, 0...
+44  9937e7cf-f050-44b7-a260-8f56eaae6900  [-0.042446333914995193, 0.008258418180048466, ...
+45  7c3fcd87-aba7-442f-977d-fe87f3d1f8ea  [-0.03450275585055351, 0.00358563382178545, 0...., 'community.full_content':                                  id                                          embedding
+0  b3d07c3eddab44f291d3cb3e460be56b  [-0.0038059817161411047, 0.0634411871433258, 0..., 'text_unit.text':                                                    id                                          embedding
+0   df1853203a423b02938c49ce0b9614740d0c6022e66aa4...  [-0.09700825065374374, -0.006908137816935778, ...
+1   4769001ed7e9397faf7c9f6181edd811a41131159f8801...  [-0.07416114211082458, -0.008866377174854279, ...
+2   74c2f4bba0fcae336790f8550a8a7b9cd84719c361aace...  [-0.02425449900329113, -0.03942740336060524, 0...
+3   0369c682ec34cdd1197465995eb1f05dde3795146b9949...  [-0.07991885393857956, -0.05049711838364601, 0...
+4   c2228fb27ad55a39d3e8d85b9b6820755d527a1ad57004...  [-0.026753026992082596, -0.006955787073820829,...
+..                                                ...                                                ...
+81  c42d29c649bf29e5f96c78081a4d7356b373610e90957b...  [-0.03985387086868286, -0.047590021044015884, ...
+82  15012648d9c7ca4314704214a0d8551bda49bb2983e571...  [-0.031933076679706573, -0.011223307810723782,...
+83  f29aa39542278c8ba379af256c842e754f9bc0f63dad4b...  [-0.05636627972126007, -0.009270334616303444, ...
+84  2f0dca70e47b5344559d876da7623b13654e5d3b183f5c...  [-0.03790263459086418, 0.016678940504789352, 0...
+85  c5636943de1ed65c67b71119faf7080bac02ec20c9ea7c...  [-0.0410800576210022, -0.01318717747926712, 0....
+
+[86 rows x 2 columns]}
+2025-11-12 09:38:00.0612 - INFO - graphrag.index.run.run_pipeline - Indexing pipeline complete.
+2025-11-12 09:38:00.0621 - INFO - graphrag.cli.index - All workflows completed successfully.

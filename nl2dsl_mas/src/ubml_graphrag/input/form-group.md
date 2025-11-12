@@ -37,7 +37,7 @@ A Farris Input Component
 - 默认值: `false`
 
 ### editor
-- 类型: `obejct`
+- 类型: `object`
 - 是否必填: 是
 - 描述: 无描述
 
