@@ -1,0 +1,66 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/component.schema.json",
+    "title": "component",
+    "description": "A Farris Visual Component",
+    "type": "object",
+    "properties": {
+        "id": {
+            "description": "The unique identifier for a component",
+            "type": "string"
+        },
+        "type": {
+            "description": "The type string of component",
+            "type": "string",
+            "default": "component"
+        },
+        "componentType": {
+            "description": "The type string of component",
+            "type": "string"
+        },
+        "viewModel": {
+            "description": "The viewModel string of component",
+            "type": "string"
+        },
+        "appearance": {
+            "description": "组件的外观定制配置，包含自定义 CSS 类名和内联样式。",
+            "type": "object",
+            "properties": {
+                "class": {
+                    "description": "附加到组件根元素的自定义 CSS 类名，多个类名以空格分隔。",
+                    "type": "string"
+                },
+                "style": {
+                    "description": "附加到组件根元素的内联样式字符串，格式如 \"color: red; font-size: 14px\"。",
+                    "type": "string"
+                }
+            },
+            "default": {}
+        },
+        "contents": {
+            "description": "组件包含的子组件列表，每个子项为一个符合 schema 规范的组件对象。",
+            "type": "array",
+            "default": []
+        },
+        "visible": {
+            "description": "控制组件是否可见，设为 false 时组件将不渲染或隐藏。",
+            "type": "boolean",
+            "default": true
+        },
+        "onInit": {
+            "description": "初始化事件",
+            "type": "string",
+            "default": ""
+        },
+        "onAfterViewInit": {
+            "description": "视图初始化后事件",
+            "type": "string",
+            "default": ""
+        }
+    },
+    "required": [
+        "id",
+        "type",
+        "contents"
+    ]
+}

@@ -15,7 +15,7 @@
             "default": "number-spinner"
         },
         "appearance": {
-            "description": "",
+            "description": "用于自定义组件外观的 CSS 类名与内联样式。",
             "type": "object",
             "properties": {
                 "class": {
@@ -28,56 +28,56 @@
             "default": {}
         },
         "binding": {
-            "description": "",
+            "description": "预留的数据绑定配置对象，用于框架内部数据流管理。",
             "type": "object",
             "default": {}
         },
         "editable": {
-            "description": "",
+            "description": "控制输入框是否允许用户编辑内容，默认为 true。",
             "type": "boolean",
             "default": true
         },
         "placeholder": {
-            "description": "",
+            "description": "输入框为空时显示的提示文本，默认为“请输入数字”。",
             "type": "string",
             "default": "请输入数字"
         },
         "readonly": {
-            "description": "",
+            "description": "设置为 true 时，用户不可修改输入内容，但可聚焦与复制。",
             "type": "boolean",
             "default": false
         },
         "disabled": {
-            "description": "",
+            "description": "设置为 true 时，组件完全禁用，不可交互且视觉置灰。",
             "type": "boolean",
             "default": false
         },
         "required": {
-            "description": "",
+            "description": "标记为必填项，配合表单验证使用，不影响 UI 显示。",
             "type": "boolean",
             "default": false
-        },        
+        },
         "precision": {
-            "description": "",
+            "description": "数值保留的小数位数，默认为 0（整数）。",
             "type": "number",
             "default": 0
         },
-        "min":{
-            "description": "",
+        "min": {
+            "description": "允许输入的最小数值，超出将被限制或校验失败。",
             "type": "number"
         },
-        "step":{
-            "description": "",
+        "step": {
+            "description": "点击微调按钮时的数值变化步长，默认为 1。",
             "type": "number",
             "default": 1
         },
         "tabindex": {
-            "description": "",
+            "description": "控制组件在 Tab 键导航中的顺序，默认 -1 表示不参与导航。",
             "type": "number",
             "default": -1
         },
         "textAlign": {
-            "description": "",
+            "description": "输入框内文本的水平对齐方式，支持 left / middle / right，默认 left。",
             "type": "string",
             "enum": [
                 "left",
@@ -87,41 +87,41 @@
             "default": "left"
         },
         "nullable": {
-            "description": "",
+            "description": "是否允许值为空（null 或 undefined），默认 false。",
             "type": "boolean",
             "default": false
         },
-        "max":{
-            "description": "",
+        "max": {
+            "description": "允许输入的最大数值，超出将被限制或校验失败。",
             "type": "number"
         },
         "onBlur": {
-            "description": "",
+            "description": "输入框失去焦点时触发的回调函数名称或表达式。",
             "type": "string",
             "default": ""
         },
         "onClickLinkLabel": {
-            "description": "",
+            "description": "点击关联标签时触发的回调函数名称或表达式。",
             "type": "string",
             "default": ""
         },
-        "showZero":{
-            "description": "",
+        "showZero": {
+            "description": "数值为 0 时是否显示“0”，默认 true；设为 false 则显示为空。",
             "type": "boolean",
             "default": true
         },
         "useThousands": {
-            "description": "",
+            "description": "是否启用千分位分隔符（如 1,000），默认 true。",
             "type": "boolean",
             "default": true
         },
-        "keyboard":{
-            "description": "",
+        "keyboard": {
+            "description": "是否启用键盘快捷键（如方向键、PageUp/Down）调整数值，默认 true。",
             "type": "boolean",
             "default": true
         },
-        "bigNumber":{
-            "description": "",
+        "bigNumber": {
+            "description": "是否启用大数支持（如超过 Number.MAX_SAFE_INTEGER），默认 false。",
             "type": "boolean",
             "default": false
         }

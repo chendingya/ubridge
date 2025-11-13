@@ -6,92 +6,92 @@
     "type": "object",
     "properties": {
         "disabled": {
-            "description": "",
+            "description": "是否禁用整个字段选择器组件，禁用后用户无法打开弹窗或进行任何交互。",
             "type": "boolean",
             "default": "false"
         },
         "readonly": {
-            "description": "",
+            "description": "是否设为只读模式，只读状态下可查看当前值但不可更改或打开选择弹窗。",
             "type": "boolean",
             "default": "false"
         },
         "modelValue": {
-            "description": "",
+            "description": "组件当前选中的值，支持字符串或数组类型（取决于 multiSelect 设置），作为 v-model 绑定值使用。",
             "type": "object",
             "default": null
         },
         "data": {
-            "description": "",
+            "description": "弹窗内展示的主数据源，数组结构，每一项为对象，用于渲染字段列表。",
             "type": "array",
             "default": []
         },
         "idField": {
-            "description": "",
+            "description": "数据项中用作唯一标识的字段名，默认为 'id'，用于内部匹配与选中状态管理。",
             "type": "string",
             "default": "id"
         },
         "columns": {
-            "description": "",
+            "description": "弹窗表格列配置，数组结构，每项定义 field（字段名）与 title（列标题），默认显示 code/name/fieldType 三列。",
             "type": "array",
             "default": []
         },
         "title": {
-            "description": "",
+            "description": "弹窗标题文字，默认为“字段选择器”，可自定义以适配不同业务场景。",
             "type": "string",
             "default": "字段选择器"
         },
         "modalWidth": {
-            "description": "",
+            "description": "弹窗宽度，单位为像素，默认 800。注意：reference 中误标为 600，应以 props/schema 为准。",
             "type": "number",
             "default": 800
         },
         "modalHeight": {
-            "description": "",
+            "description": "弹窗高度，单位为像素，默认 600。注意：reference 中误标为 500，应以 props/schema 为准。",
             "type": "number",
             "default": 600
         },
         "multiSelect": {
-            "description": "",
+            "description": "是否允许多选，默认 false。开启后支持选择多个字段，结果以数组形式返回。",
             "type": "boolean",
             "default": false
         },
         "separator": {
-            "description": "",
+            "description": "多选模式下，modelValue 为字符串时使用的分隔符，默认为英文逗号 ','。",
             "type": "string",
             "default": ","
         },
         "bindingData": {
-            "description": "",
+            "description": "用于绑定的辅助数据源，通常配合 bindingType 使用，提供额外选项或上下文数据。",
             "type": "array",
             "default": []
         },
         "textField": {
-            "description": "",
+            "description": "用于显示文本内容的字段名，默认为 'code'，决定弹窗列表中显示的字段值。",
             "type": "string",
             "default": "code"
         },
         "beforeOpenDialog": {
-            "description": "",
+            "description": "弹窗打开前的钩子函数，可用于动态加载数据或权限校验，返回 false 可阻止弹窗打开。",
             "type": "object",
             "default": null
         },
         "editorParams": {
-            "description": "",
+            "description": "传递给弹窗编辑器的额外参数对象，用于定制弹窗行为或数据过滤条件。",
             "type": "object",
             "default": null
         },
         "onSubmitModal": {
-            "description": "",
+            "description": "弹窗确认提交时的回调函数，可用于处理选中结果或执行后续逻辑。",
             "type": "object",
             "default": null
         },
         "onFieldSelected": {
-            "description": "",
+            "description": "字段被选中时的回调函数，实时响应用户选择操作，参数为当前选中项或数组。",
             "type": "object",
             "default": null
         },
         "repositoryToken": {
-            "description": "",
+            "description": "用于依赖注入的服务标识符，指向 FieldSelectorService 实现，支持自定义数据获取逻辑。",
             "type": "object",
             "default": null
         }

@@ -1,0 +1,74 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/filter-bar.schema.json",
+    "title": "filter-bar",
+    "description": "A Farris Component",
+    "type": "object",
+    "properties": {
+        "id": {
+            "description": "The unique identifier for filter-bar",
+            "type": "string"
+        },
+        "type": {
+            "description": "The type string of filter-bar",
+            "type": "string",
+            "default": "filter-bar"
+        },
+        "appearance": {
+            "description": "用于自定义组件的 CSS 类名（class）和内联样式（style），以控制外观表现。",
+            "type": "object",
+            "properties": {
+                "class": {
+                    "type": "string"
+                },
+                "style": {
+                    "type": "string"
+                }
+            },
+            "default": {}
+        },
+        "binding": {
+            "description": "预留绑定配置对象，当前未定义具体结构，通常用于数据或事件绑定扩展。",
+            "type": "object",
+            "default": {}
+        },
+        "disable": {
+            "type": "string",
+            "default": false
+        },
+        "editable": {
+            "description": "控制筛选条整体是否可编辑。若为 false，则所有字段进入只读状态（与 mode='display-only' 效果类似）。",
+            "type": "boolean",
+            "default": true
+        },
+        "placeholder": {
+            "description": "当前组件不适用此属性。Filter Bar 由多个子编辑器组成，各编辑器应独立设置 placeholder。",
+            "type": "string",
+            "default": ""
+        },
+        "readonly": {
+            "description": "设置为 true 时，筛选条内容不可更改，但允许聚焦和查看（与 disable 不同，仍保留视觉交互能力）。",
+            "type": "boolean",
+            "default": false
+        },
+        "require": {
+            "description": "当前组件不强制校验必填，此属性暂无实际作用。未来可用于标记‘至少选择一个筛选条件’的场景。",
+            "type": "boolean",
+            "default": false
+        },
+        "tabindex": {
+            "description": "控制组件在页面 Tab 键导航中的顺序。默认 -1 表示不可通过 Tab 聚焦，设为 0 或正整数可参与导航。",
+            "type": "number",
+            "default": -1
+        },
+        "visible": {
+            "description": "控制筛选条是否显示。设为 false 时完全隐藏组件，不占用布局空间。",
+            "type": "boolean",
+            "default": true
+        }
+    },
+    "required": [
+        "id",
+        "type"
+    ]
+}

@@ -15,13 +15,15 @@
             "default": "fieldset"
         },
         "appearance": {
-            "description": "",
+            "description": "用于定义组件的外观表现，包括自定义 CSS 类名和行内样式。",
             "type": "object",
             "properties": {
                 "class": {
+                    "description": "指定应用到组件根元素的自定义 CSS 类名，支持多个类名空格分隔。",
                     "type": "string"
                 },
                 "style": {
+                    "description": "指定应用到组件根元素的行内 CSS 样式字符串，如 \"color: red; margin: 10px\"。",
                     "type": "string"
                 }
             },
@@ -32,7 +34,7 @@
             "type": "string"
         },
         "contents": {
-            "description": "",
+            "description": "定义 fieldset 容器内包含的子组件或内容项数组，每个元素应符合动态组件 schema 结构。",
             "type": "array",
             "default": []
         }

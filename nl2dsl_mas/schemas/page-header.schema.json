@@ -15,7 +15,7 @@
             "default": "page-header"
         },
         "appearance": {
-            "description": "",
+            "description": "用于设置组件的自定义样式类名（class）和行内样式（style），便于主题定制或局部覆盖。",
             "type": "object",
             "properties": {
                 "class": {
@@ -28,27 +28,27 @@
             "default": {}
         },
         "showIcon": {
-            "description": "",
+            "description": "是否在页头左侧显示图标，默认显示。设为 false 可隐藏图标区域。",
             "type": "boolean",
             "default": true
         },
         "icon": {
-            "description": "",
+            "description": "指定页头图标的样式名称，通常为 Farris Design 图标库中的类名，默认为 'f-icon-page-title-record'。",
             "type": "string",
             "default": "f-icon-page-title-record"
         },
         "iconClass": {
-            "description": "",
+            "description": "为图标元素附加的自定义 CSS 类名，可用于控制颜色、背景等样式，默认为 'f-text-orna-bill'。",
             "type": "string",
             "default": "f-text-orna-bill"
         },
         "title": {
-            "description": "",
+            "description": "页头主标题文本内容，支持动态绑定，默认为空字符串。",
             "type": "string",
             "default": ""
         },
         "subTitle": {
-            "description": "",
+            "description": "页头副标题文本内容，通常用于补充说明，默认为空字符串。",
             "type": "string",
             "default": ""
         },
@@ -57,21 +57,21 @@
             "type": "object",
             "properties": {
                 "appearance": {
-                    "description": "",
+                    "description": "用于设置工具栏容器的自定义样式类名，默认为 'col-6'，可调整宽度占比或布局。",
                     "type": "object",
                     "properties": {
                         "class": {
                             "type": "string",
-                            "default":"col-6"
+                            "default": "col-6"
                         }
                     }
                 },
                 "id": {
-                    "description": "",
+                    "description": "工具栏组件的唯一标识符，用于事件绑定或状态管理，建议保持唯一性。",
                     "type": "string"
                 },
                 "type": {
-                    "description": "",
+                    "description": "工具栏类型标识，固定为 'response-toolbar'，用于内部组件识别与渲染逻辑。",
                     "type": "string",
                     "default": "response-toolbar"
                 },
@@ -88,50 +88,50 @@
             }
         },
         "buttonClass": {
-            "description": "",
+            "description": "按钮组容器的自定义样式类名，默认为 'col-6'，用于控制按钮区域宽度或布局。",
             "type": "string",
             "default": "col-6"
         },
         "titleContentClass": {
-            "description": "",
+            "description": "左侧标题区域插槽的自定义样式类名，配合插槽 titleContent 使用，用于定制标题区外观。",
             "type": "string",
             "default": ""
         },
         "contentClass": {
-            "description": "",
+            "description": "中间内容区域插槽的自定义样式类名，配合插槽 content 使用，用于定制内容区外观。",
             "type": "string",
             "default": ""
         },
         "downContentClass": {
-            "description": "",
+            "description": "下方扩展区域插槽的自定义样式类名，配合插槽 downContent 使用，用于定制扩展区外观。",
             "type": "string",
             "default": ""
         },
         "showPagination": {
-            "description": "",
+            "description": "是否显示翻页图标按钮（向前/向后），默认不显示，适用于卡片类单据导航场景。",
             "type": "boolean",
             "default": false
         },
         "prePaginationDisabled": {
-            "description": "",
+            "description": "控制“向前翻页”按钮是否禁用，默认禁用（true），适用于首条记录时禁用前翻。",
             "type": "boolean",
             "default": true
         },
         "nextPaginationDisabled": {
-            "description": "",
+            "description": "控制“向后翻页”按钮是否禁用，默认不禁用（false），适用于末条记录时禁用后翻。",
             "type": "boolean",
             "default": false
         },
-        "visible":{
-            "description": "",
+        "visible": {
+            "description": "控制整个页头组件是否可见，默认可见。设为 false 将隐藏整个组件。",
             "type": "boolean",
             "default": true
         },
-        "buttonsVisible":{
-            "description": "",
+        "buttonsVisible": {
+            "description": "控制工具栏按钮组是否可见，默认可见。设为 false 可仅隐藏按钮而不影响标题区域。",
             "type": "boolean",
             "default": true
-        }        
+        }
     },
     "required": [
         "id",

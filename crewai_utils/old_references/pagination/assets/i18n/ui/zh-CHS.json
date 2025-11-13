@@ -1,0 +1,20 @@
+{
+    "pagination": {
+        "message": "共 <b>{1}</b> 条",
+        "totalInfo": {
+            "firstText": "共",
+            "lastText": "条"
+        },
+        "pageList": {
+            "firstText": "每页",
+            "lastText": "条"
+        },
+        "previous": "上一页",
+        "next": "下一页",
+        "goto": {
+            "prefix": "跳转至",
+            "suffix": "页"
+        },
+        "show": "显示"
+    }
+}

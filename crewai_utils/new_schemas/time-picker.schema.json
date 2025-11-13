@@ -1,0 +1,110 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/time-picker.schema.json",
+    "title": "time-picker",
+    "description": "A Farris Input Component",
+    "type": "object",
+    "properties": {
+        "id": {
+            "description": "The unique identifier for a time picker",
+            "type": "string"
+        },
+        "type": {
+            "description": "The type string of time picker component",
+            "type": "string",
+            "default": "time-picker"
+        },
+        "appearance": {
+            "description": "组件的外观配置，包含自定义 class 和 style 样式。用于覆盖默认样式或添加额外视觉表现。",
+            "type": "object",
+            "properties": {
+                "class": {
+                    "type": "string"
+                },
+                "style": {
+                    "type": "string"
+                }
+            },
+            "default": {}
+        },
+        "binding": {
+            "description": "数据绑定配置对象，通常用于连接表单模型或数据源（具体绑定机制需结合框架上下文）。",
+            "type": "object",
+            "default": {}
+        },
+        "disabled": {
+            "description": "是否禁用组件。设为 true 时用户无法操作，视觉上呈禁用态。默认 false。",
+            "type": "string",
+            "default": false
+        },
+        "editable": {
+            "description": "是否允许用户手动输入时间。设为 false 时仅可通过选择器面板选择时间。默认 true。",
+            "type": "boolean",
+            "default": true
+        },
+        "placeholder": {
+            "description": "输入框占位提示文字，当无值时显示。默认为空字符串。",
+            "type": "string",
+            "default": ""
+        },
+        "readonly": {
+            "description": "是否只读。设为 true 时用户不可更改值，但可聚焦和复制。默认 false。",
+            "type": "boolean",
+            "default": false
+        },
+        "require": {
+            "description": "是否必填。用于表单校验场景，标记该字段必须有值。默认 false。",
+            "type": "boolean",
+            "default": false
+        },
+        "tabindex": {
+            "description": "组件在页面 Tab 键导航中的顺序索引。默认 -1 表示不参与 Tab 导航。",
+            "type": "number",
+            "default": -1
+        },
+        "visible": {
+            "description": "是否可见。设为 false 时组件完全隐藏（非 display:none，可能仍占布局空间）。默认 true。",
+            "type": "boolean",
+            "default": true
+        },
+        "format": {
+            "description": "时间显示与输入格式，遵循 moment.js 格式规范（如 'HH:mm:ss'）。默认 'HH:mm:ss'。",
+            "type": "enum",
+            "default": "HH:mm:ss"
+        },
+        "showHeader": {
+            "description": "时间选择面板是否显示顶部标题栏（含“确认/取消”按钮等）。默认 false。",
+            "type": "boolean",
+            "default": false
+        },
+        "use12Hours": {
+            "description": "是否启用 12 小时制（AM/PM）。默认 false，使用 24 小时制。",
+            "type": "boolean",
+            "default": false
+        },
+        "hourStep": {
+            "description": "小时选择器的步长，即每次点击递增/递减的小时数。默认 1。",
+            "type": "number",
+            "default": 1
+        },
+        "minuteStep": {
+            "description": "分钟选择器的步长。默认 1。",
+            "type": "number",
+            "default": 1
+        },
+        "secondStep": {
+            "description": "秒选择器的步长。默认 1。",
+            "type": "number",
+            "default": 1
+        }
+    },
+    "required": [
+        "type"
+    ],
+    "ignore": [
+        "id",
+        "appearance",
+        "binding",
+        "visible"
+    ]
+}

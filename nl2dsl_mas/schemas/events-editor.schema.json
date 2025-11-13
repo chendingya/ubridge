@@ -15,10 +15,10 @@
             "default": "events-editor"
         },
         "initialData": {
-            "description": "",
+            "description": "用于初始化事件编辑器的数据对象，类型为 InternalCommand，包含预设的命令或事件结构；默认值为空对象（实际由模块提供初始结构）。该数据将作为编辑器启动时的初始状态。",
             "type": "object",
             "default": {}
-        }        
+        }
     },
     "required": [
         "id",

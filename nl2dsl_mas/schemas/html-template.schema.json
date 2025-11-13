@@ -15,12 +15,12 @@
             "default": "html-template"
         },
         "html": {
-            "description": "",
+            "description": "用于指定组件渲染的原始 HTML 字符串模板。若同时提供 `renderFunction`，优先使用函数渲染；仅当无函数时才渲染此 HTML 字符串。",
             "type": "string",
             "default": ""
         },
         "renderFunction": {
-            "description": "",
+            "description": "用于指定自定义的 Vue 渲染函数，支持动态生成组件内容。该函数接收标准渲染上下文参数，返回 VNode 结构；若未提供，则退化为渲染 `html` 字符串内容。",
             "type": "function",
             "default": null
         }

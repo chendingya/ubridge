@@ -15,7 +15,7 @@
             "default": "property-editor"
         },
         "appearance": {
-            "description": "",
+            "description": "用于自定义组件外观样式，包含 class（自定义 CSS 类名）和 style（内联样式字符串）。",
             "type": "object",
             "properties": {
                 "class": {
@@ -28,7 +28,7 @@
             "default": {}
         },
         "binding": {
-            "description": "",
+            "description": "数据绑定配置对象，用于关联组件值与外部数据模型。",
             "type": "object",
             "default": {}
         },
@@ -37,80 +37,80 @@
             "default": false
         },
         "editable": {
-            "description": "",
+            "description": "是否允许用户编辑内容，默认为 true。",
             "type": "boolean",
             "default": true
         },
         "placeholder": {
-            "description": "",
+            "description": "输入框的占位提示文本，当无值时显示。",
             "type": "string",
             "default": ""
         },
         "readonly": {
-            "description": "",
+            "description": "设置为只读模式，禁止用户修改内容，默认为 false。",
             "type": "boolean",
             "default": false
         },
         "require": {
-            "description": "",
+            "description": "是否为必填项，影响表单校验逻辑，默认为 false。",
             "type": "boolean",
             "default": false
         },
         "tabindex": {
-            "description": "",
+            "description": "组件在 Tab 键导航中的顺序索引，默认为 -1 表示不参与 Tab 导航。",
             "type": "number",
             "default": -1
         },
         "visible": {
-            "description": "",
+            "description": "控制组件是否可见，默认为 true。",
             "type": "boolean",
             "default": true
         },
         "propertyTypes": {
-            "description": "",
+            "description": "支持的属性类型列表，如 ['Const', 'Variable', 'Custom', 'StateMachine', 'Expression']。",
             "type": "array",
             "default": []
         },
         "constEnums": {
-            "description": "",
+            "description": "常量属性的可选枚举值列表，用于下拉选择或限制输入范围。",
             "type": "array",
             "default": []
         },
         "constType": {
-            "description": "",
+            "description": "当前常量属性的数据类型标识，如 'string'、'number'、'boolean' 等。",
             "type": "string",
             "default": ""
         },
         "variables": {
-            "description": "",
+            "description": "可用变量列表，供用户在表达式或绑定中引用。",
             "type": "array",
             "default": []
         },
         "controlName": {
-            "description": "",
+            "description": "组件在表单或配置系统中的唯一控件名称，用于数据映射。",
             "type": "string",
             "default": ""
         },
         "newVariablePrefix": {
-            "description": "",
+            "description": "新建变量时自动添加的前缀字符串，用于命名规范化。",
             "type": "string",
             "default": ""
         },
         "newVariableType": {
-            "description": "",
+            "description": "新建变量的默认数据类型，如 'string'、'number' 等。",
             "type": "string",
             "default": ""
         },
         "stateMachines": {
-            "description": "",
+            "description": "可用的状态机配置列表，供用户选择或绑定状态流转逻辑。",
             "type": "array",
             "default": []
         },
         "expressionConfig": {
-            "description": "",
+            "description": "表达式编辑器的配置对象，可能包含语法高亮、函数库、变量作用域等设置。",
             "type": "object",
             "default": {}
-        }   
+        }
     },
     "required": [
         "type"

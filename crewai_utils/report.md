@@ -1,0 +1,1 @@
+file: new_schemas/tree-view.schema.json, validate: OK

@@ -15,7 +15,7 @@
             "default": "check-box"
         },
         "appearance": {
-            "description": "",
+            "description": "自定义外观样式，包含 CSS 类名（class）和内联样式（style）。",
             "type": "object",
             "properties": {
                 "class": {
@@ -28,51 +28,52 @@
             "default": {}
         },
         "binding": {
-            "description": "",
+            "description": "数据绑定配置对象，用于关联数据源字段、格式化规则等（具体结构依框架实现而定）。",
             "type": "object",
             "default": {}
         },
         "disabled": {
+            "description": "是否禁用复选框，设为 true 时用户无法交互且通常呈现灰色状态。",
             "type": "string",
             "default": false
         },
         "editable": {
-            "description": "",
+            "description": "是否可编辑，设为 false 时禁止用户修改复选框状态（具体行为由实现决定）。",
             "type": "boolean",
             "default": true
         },
         "placeholder": {
-            "description": "",
+            "description": "占位提示文本（复选框组件通常不使用此属性，建议留空或忽略）。",
             "type": "string",
             "default": ""
         },
         "text": {
-            "description": "",
+            "description": "复选框右侧显示的文本标签内容。",
             "type": "string",
             "default": ""
         },
         "value": {
-            "description": "",
+            "description": "复选框选中时所代表的值，通常用于表单提交或数据绑定。",
             "type": "string",
             "default": ""
         },
         "readonly": {
-            "description": "",
+            "description": "只读状态，设为 true 时禁止用户修改值，但可能仍可获得焦点（具体行为取决于组件实现）。",
             "type": "boolean",
             "default": false
         },
         "tabindex": {
-            "description": "",
+            "description": "Tab 键导航顺序索引，-1 表示该复选框不可通过 Tab 键聚焦。",
             "type": "number",
             "default": -1
         },
         "visible": {
-            "description": "",
+            "description": "是否可见，设为 false 时组件将从界面中隐藏（不影响数据绑定）。",
             "type": "boolean",
             "default": true
         },
         "required": {
-            "description": "",
+            "description": "是否为必填项，用于表单验证，设为 true 时表示用户必须选中该复选框。",
             "type": "boolean",
             "default": false
         }

@@ -15,7 +15,7 @@
             "default": "tab-toolbar-item"
         },
         "appearance": {
-            "description": "",
+            "description": "用于自定义组件外观的样式配置对象，目前支持通过 class 属性传入自定义 CSS 类名。",
             "type": "object",
             "properties": {
                 "class": {
@@ -25,22 +25,22 @@
             "default": {}
         },
         "text": {
-            "description": "按钮",
+            "description": "按钮显示的文本内容，默认值为“按钮”，用于在工具栏中标识该操作项。",
             "type": "string",
             "default": "按钮"
         },
         "icon": {
-            "description": "图标",
+            "description": "按钮左侧显示的图标类名（如 Iconfont 或 SVG 图标类），留空则不显示图标。",
             "type": "string",
             "default": ""
         },
         "disabled": {
-            "description": "禁用",
+            "description": "是否禁用该工具栏项，设为 true 时不可点击且通常呈现灰色样式。",
             "type": "boolean",
             "default": false
         },
         "onClick": {
-            "description": "点击事件",
+            "description": "点击该工具栏项时触发的事件回调函数名或表达式，通常绑定业务逻辑方法。",
             "type": "string",
             "default": ""
         }

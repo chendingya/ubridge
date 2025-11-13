@@ -1,0 +1,12 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/filter-bar-config.schema.json",
+    "title": "filter-bar-config",
+    "description": "A Farris Container Component",
+    "properties": {
+        "fields": {
+            "description": "字段配置数组，用于定义过滤栏内各查询控件的结构与行为",
+            "type": "array"
+        }
+    }
+}

@@ -15,37 +15,37 @@
             "default": "code-editor"
         },
         "language": {
-            "description": "",
+            "description": "指定编辑器中代码的语言类型（如 'json'、'javascript'、'html' 等），用于启用对应语言的语法高亮与智能提示。",
             "type": "string",
             "default": "json"
         },
         "theme": {
-            "description": "",
+            "description": "设置编辑器的主题样式，可选值包括 'vs'（浅色）、'vs-dark'（深色）等 Monaco Editor 内置主题。",
             "type": "string",
             "default": "vs-dark"
         },
         "readonly": {
-            "description": "",
+            "description": "是否将编辑器设为只读模式，禁止用户修改内容。",
             "type": "boolean",
             "default": false
         },
         "monacoEditorOptions": {
-            "description": "",
+            "description": "传递给 Monaco Editor 的额外配置选项对象，用于自定义编辑器行为（如自动缩进、行号显示等）。",
             "type": "object",
             "default": {}
         },
         "configPath": {
-            "description": "",
+            "description": "Monaco Editor 资源加载配置文件的路径，用于指定编辑器所需 Web Worker 及语言包等静态资源的位置。",
             "type": "string",
             "default": "assets/monaco-editor.config.json"
         },
         "modalTitle": {
-            "description": "",
+            "description": "当编辑器以模态框形式打开时，显示在模态框顶部的标题文本。",
             "type": "string",
             "default": ""
         },
         "onSubmitModal": {
-            "description": "",
+            "description": "模态框中点击“确定”或“提交”按钮时触发的回调函数，用于处理用户编辑后的内容。",
             "type": "function",
             "default": null
         }

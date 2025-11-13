@@ -15,7 +15,7 @@
             "default": "radio-group"
         },
         "appearance": {
-            "description": "",
+            "description": "用于自定义组件的 CSS 类名（class）和内联样式（style）。",
             "type": "object",
             "properties": {
                 "class": {
@@ -28,60 +28,61 @@
             "default": {}
         },
         "binding": {
-            "description": "",
+            "description": "预留数据绑定配置对象，通常由框架内部使用，开发者一般无需手动设置。",
             "type": "object",
             "default": {}
         },
         "disabled": {
+            "description": "是否禁用组件，禁用后用户无法切换选项。",
             "type": "boolean",
             "default": false
         },
         "readonly": {
-            "description": "",
+            "description": "功能同 disabled，设为 true 时禁止用户交互。",
             "type": "boolean",
             "default": false
         },
         "required": {
-            "description": "",
+            "description": "标记该单选组为必填项，表单验证时若未选择将提示错误。",
             "type": "boolean",
             "default": false
         },
         "tabindex": {
-            "description": "",
+            "description": "设置组件在 Tab 键导航中的顺序索引，默认 -1 表示不参与 Tab 导航。",
             "type": "number",
             "default": -1
         },
         "visible": {
-            "description": "",
+            "description": "控制组件是否可见，设为 false 时完全隐藏组件且不参与布局。",
             "type": "boolean",
             "default": true
         },
         "textField": {
-            "description": "",
+            "description": "指定数据源中用于显示文本的字段名，默认为 'name'。",
             "type": "string",
             "default": "name"
         },
         "valueField": {
-            "description": "",
+            "description": "指定数据源中用于实际值的字段名，默认为 'value'。",
             "type": "string",
             "default": "value"
         },
         "dataSourceType": {
-            "description": "",
+            "description": "数据源类型，可选值如 'static'（静态数据），决定数据加载方式。",
             "type": "string",
             "default": "static"
         },
         "data": {
-            "description": "",
+            "description": "静态数据源数组，每一项应包含 textField 和 valueField 指定的字段。",
             "type": "array"
         },
         "bindDataSource": {
-            "description": "",
+            "description": "绑定动态数据源的标识符或路径，用于从外部数据服务获取选项列表。",
             "type": "string",
             "default": ""
         },
         "direction": {
-            "description": "",
+            "description": "枚举项排列方向，可选 'horizontal'（横向）或 'vertical'（纵向），默认横向。",
             "type": "string",
             "default": "horizontal"
         }

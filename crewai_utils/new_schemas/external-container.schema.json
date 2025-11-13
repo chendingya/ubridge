@@ -1,0 +1,51 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/external-container.schema.json",
+    "title": "external-container",
+    "description": "A Farris Visual Component",
+    "type": "object",
+    "properties": {
+        "id": {
+            "description": "The unique identifier for a external-container",
+            "type": "string"
+        },
+        "type": {
+            "description": "The type string of external-container",
+            "type": "string",
+            "default": "external-container"
+        },
+        "appearance": {
+            "description": "用于自定义组件的 CSS 类名和内联样式。",
+            "type": "object",
+            "properties": {
+                "class": {
+                    "type": "string"
+                },
+                "style": {
+                    "type": "string",
+                    "default": ""
+                }
+            },
+            "default": {}
+        },
+        "visible": {
+            "description": "控制组件是否显示，默认为 true。",
+            "type": "boolean",
+            "default": true
+        },
+        "url": {
+            "description": "The url that load the schema from",
+            "type": "string"
+        },
+        "externalComponent": {
+            "description": "外部组件的唯一标识对象，用于指定或传递被加载组件的元数据或实例信息。",
+            "type": "object",
+            "default": {}
+        }
+    },
+    "required": [
+        "id",
+        "type",
+        "externalComponent"
+    ]
+}

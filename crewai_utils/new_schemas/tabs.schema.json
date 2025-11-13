@@ -1,0 +1,65 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/tabs.schema.json",
+    "title": "tabs",
+    "description": "A Farris Container Component",
+    "type": "object",
+    "properties": {
+        "id": {
+            "description": "The unique identifier for a Tabs",
+            "type": "string"
+        },
+        "type": {
+            "description": "The type string of Tabs component",
+            "type": "string",
+            "default": "tabs"
+        },
+        "appearance": {
+            "description": "用于自定义组件的 CSS 类名和内联样式。",
+            "type": "object",
+            "properties": {
+                "class": {
+                    "type": "string"
+                },
+                "style": {
+                    "type": "string"
+                }
+            },
+            "default": {}
+        },
+        "contents": {
+            "description": "标签页内容数组，每个元素代表一个子标签页（TabPage），包含 id、title、selected、disabled 等配置。",
+            "type": "array",
+            "default": []
+        },
+        "autoTitleWidth": {
+            "description": "是否自动调整标题宽度；设为 true 时标题完整显示，false 时最多显示 titleLength 个字符。",
+            "type": "boolean",
+            "default": false
+        },
+        "titleWidth": {
+            "description": "指定每个标签标题的固定宽度（单位：像素），若未设置则由 autoTitleWidth 和 titleLength 共同控制宽度行为。",
+            "type": "number"
+        },
+        "titleLength": {
+            "description": "当 autoTitleWidth 为 false 时，标题最多显示的字符数，默认为 7。",
+            "type": "number",
+            "default": 7
+        },
+        "fill": {
+            "description": "是否启用填充模式，使内容区域占满外层容器宽度，默认为 false。",
+            "type": "boolean",
+            "default": false
+        },
+        "visible": {
+            "description": "控制整个 Tabs 组件是否可见，默认为 true。",
+            "type": "boolean",
+            "default": true
+        }
+    },
+    "required": [
+        "id",
+        "type",
+        "contents"
+    ]
+}

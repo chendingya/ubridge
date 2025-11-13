@@ -1,0 +1,103 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/date-picker.schema.json",
+    "title": "date-picker",
+    "description": "A Farris Input Component",
+    "type": "object",
+    "properties": {
+        "id": {
+            "description": "The unique identifier for date picker",
+            "type": "string"
+        },
+        "type": {
+            "description": "The type string of date picker",
+            "type": "string",
+            "default": "date-picker"
+        },
+        "appearance": {
+            "description": "用于自定义组件的 CSS 类名（class）和内联样式（style）。",
+            "type": "object",
+            "properties": {
+                "class": {
+                    "type": "string"
+                },
+                "style": {
+                    "type": "string"
+                }
+            },
+            "default": {}
+        },
+        "binding": {
+            "description": "预留数据绑定配置对象，用于连接外部数据源或状态管理。",
+            "type": "object",
+            "default": {}
+        },
+        "disabled": {
+            "description": "设置为 true 时禁用组件，用户无法交互。",
+            "type": "string",
+            "default": false
+        },
+        "editable": {
+            "description": "是否允许用户直接编辑输入框内容，默认不允许。",
+            "type": "boolean",
+            "default": false
+        },
+        "placeholder": {
+            "description": "输入框为空时显示的提示文字。",
+            "type": "string",
+            "default": "请选择日期"
+        },
+        "readonly": {
+            "description": "设置为 true 时组件只读，不可更改值，但保留焦点与样式。",
+            "type": "boolean",
+            "default": false
+        },
+        "required": {
+            "description": "标记为必填项，配合表单验证使用。",
+            "type": "boolean",
+            "default": false
+        },
+        "tabindex": {
+            "description": "控制组件在 Tab 键导航中的顺序，-1 表示不可通过 Tab 聚焦。",
+            "type": "number",
+            "default": -1
+        },
+        "visible": {
+            "description": "控制组件是否渲染显示，false 时完全从 DOM 中移除。",
+            "type": "boolean",
+            "default": true
+        },
+        "displayFormat": {
+            "description": "日期在界面上的显示格式，如 “yyyy-MM-dd HH:mm:ss”。",
+            "type": "enum",
+            "default": "yyyy-MM-dd"
+        },
+        "valueFormat": {
+            "description": "组件绑定值（v-model）的实际存储格式，应与后端或数据模型一致。",
+            "type": "enum",
+            "default": "yyyy-MM-dd"
+        },
+        "maxDate": {
+            "description": "允许选择的最大日期，格式需与 valueFormat 一致。",
+            "type": "string"
+        },
+        "minDate": {
+            "description": "允许选择的最小日期，格式需与 valueFormat 一致。",
+            "type": "string"
+        },
+        "showTime": {
+            "description": "是否在日期选择器中同时显示并选择时间部分。",
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "required": [
+        "type"
+    ],
+    "ignore": [
+        "id",
+        "appearance",
+        "binding",
+        "visible"
+    ]
+}

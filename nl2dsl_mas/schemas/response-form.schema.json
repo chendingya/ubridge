@@ -15,7 +15,7 @@
             "default": "response-form"
         },
         "appearance": {
-            "description": "",
+            "description": "用于自定义组件的 CSS 类名与内联样式。",
             "type": "object",
             "properties": {
                 "class": {
@@ -28,17 +28,17 @@
             "default": {}
         },
         "contents": {
-            "description": "",
+            "description": "表单内部包含的子控件或内容项数组，用于结构化组织表单元素。默认值为空数组 []。",
             "type": "array",
             "default": []
         },
         "visible": {
-            "description": "",
+            "description": "控制整个表单组是否可见。默认值 true。",
             "type": "boolean",
             "default": true
         },
         "labelAutoOverflow": {
-            "description": "",
+            "description": "控制标签文字是否自动溢出隐藏（如省略号处理），适用于空间受限场景。默认为 false，即不启用自动溢出。",
             "type": "boolean",
             "default": false
         }

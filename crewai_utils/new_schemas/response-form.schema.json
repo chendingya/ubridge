@@ -1,0 +1,51 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/response-form.schema.json",
+    "title": "response-form",
+    "description": "A Farris Data Collection Component",
+    "type": "object",
+    "properties": {
+        "id": {
+            "description": "The unique identifier for a form group",
+            "type": "string"
+        },
+        "type": {
+            "description": "The type string of form group component",
+            "type": "string",
+            "default": "response-form"
+        },
+        "appearance": {
+            "description": "用于自定义组件的 CSS 类名与内联样式。",
+            "type": "object",
+            "properties": {
+                "class": {
+                    "type": "string"
+                },
+                "style": {
+                    "type": "string"
+                }
+            },
+            "default": {}
+        },
+        "contents": {
+            "description": "表单内部包含的子控件或内容项数组，用于结构化组织表单元素。默认值为空数组 []。",
+            "type": "array",
+            "default": []
+        },
+        "visible": {
+            "description": "控制整个表单组是否可见。默认值 true。",
+            "type": "boolean",
+            "default": true
+        },
+        "labelAutoOverflow": {
+            "description": "控制标签文字是否自动溢出隐藏（如省略号处理），适用于空间受限场景。默认为 false，即不启用自动溢出。",
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "required": [
+        "id",
+        "type",
+        "contents"
+    ]
+}

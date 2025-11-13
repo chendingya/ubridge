@@ -15,7 +15,7 @@
             "default": "combo-list"
         },
         "appearance": {
-            "description": "",
+            "description": "自定义组件外观样式，包含 class（CSS 类名）和 style（内联样式字符串）。",
             "type": "object",
             "properties": {
                 "class": {
@@ -28,94 +28,94 @@
             "default": {}
         },
         "binding": {
-            "description": "",
+            "description": "数据绑定配置对象，用于关联模型字段（具体结构由运行时框架决定）。",
             "type": "object",
             "default": {}
         },
         "disabled": {
-            "description": "",
+            "description": "是否禁用组件交互，默认 false；禁用状态下无法打开下拉面板或修改值。",
             "type": "boolean",
             "default": false
         },
         "enableClear": {
-            "description": "",
+            "description": "是否启用清空按钮，默认 false（注意：props 默认为 true，但 schema 默认为 false，以 schema 为准）。",
             "type": "boolean",
             "default": false
         },
         "editable": {
-            "description": "",
+            "description": "是否允许用户直接在输入框中编辑文本，默认 false。",
             "type": "boolean",
             "default": false
         },
         "enableLinkLabel": {
-            "description": "",
+            "description": "是否启用链接样式的标签显示（点击可触发 onClickLinkLabel 事件），默认 false。",
             "type": "boolean",
             "default": false
         },
         "label": {
-            "description": "",
+            "description": "组件左侧显示的标签文本，默认为空。",
             "type": "string",
             "default": ""
         },
         "lableWidth": {
-            "description": "",
+            "description": "标签区域的宽度（单位：px），影响布局。",
             "type": "number"
         },
         "placeholder": {
-            "description": "",
+            "description": "输入框无值时显示的占位提示文本，默认“请选择”。",
             "type": "string",
             "default": "请选择"
         },
         "idField": {
-            "description": "",
+            "description": "数据项中作为唯一标识的字段名，默认“id”。",
             "type": "string",
             "default": "id"
         },
         "valueField": {
-            "description": "",
+            "description": "数据项中作为实际值的字段名，默认“id”。",
             "type": "string",
             "default": "id"
         },
         "titleField": {
-            "description": "",
+            "description": "数据项中用于 tooltip 提示的字段名，默认“name”。",
             "type": "string",
             "default": "name"
         },
         "textField": {
-            "description": "",
+            "description": "数据项中用于下拉选项显示文本的字段名，默认“name”。",
             "type": "string",
             "default": "name"
         },
         "dataSourceType": {
-            "description": "",
+            "description": "数据源类型，如“static”（静态）或“remote”（远程），默认“static”。",
             "type": "string",
             "default": "static"
         },
         "data": {
-            "description": "",
+            "description": "静态数据源数组，每个元素为包含 id/value/text 等字段的对象。",
             "type": "array"
         },
         "remote": {
-            "description": "",
+            "description": "远程数据源配置（如 url、method、headers 等），用于异步加载选项。",
             "type": "string"
         },
         "readonly": {
-            "description": "",
+            "description": "是否只读，默认 false；只读状态下可聚焦但不可修改值。",
             "type": "boolean",
             "default": false
         },
         "required": {
-            "description": "",
+            "description": "是否为必填项，默认 false；影响表单验证逻辑。",
             "type": "boolean",
             "default": false
         },
         "tabindex": {
-            "description": "",
+            "description": "组件的 tab 键索引顺序，默认 -1 表示不参与 tab 导航。",
             "type": "number",
             "default": -1
         },
         "textAlign": {
-            "description": "",
+            "description": "输入框中文本的对齐方式，可选 left / middle / right，默认 left。",
             "type": "string",
             "enum": [
                 "left",
@@ -125,47 +125,47 @@
             "default": "left"
         },
         "multiSelect": {
-            "description": "",
+            "description": "是否允许多选，默认 false；开启后可选择多个选项并以 separator 分隔。",
             "type": "boolean",
             "default": false
         },
         "maxLength": {
-            "description": "",
+            "description": "可编辑模式下的最大输入字符数，无默认值。",
             "type": "number",
             "default": null
         },
         "visible": {
-            "description": "",
+            "description": "组件是否可见，默认 true；设为 false 时完全隐藏。",
             "type": "boolean",
             "default": true
         },
         "onBlur": {
-            "description": "",
+            "description": "失去焦点时触发的回调函数名（字符串形式，用于低代码事件绑定）。",
             "type": "string",
             "default": ""
         },
         "onClickLinkLabel": {
-            "description": "",
+            "description": "点击链接标签时触发的回调函数名（字符串形式）。",
             "type": "string",
             "default": ""
         },
         "maxHeight": {
-            "description": "",
+            "description": "下拉面板的最大高度（px），超出将出现滚动条，默认 350。",
             "type": "number",
             "default": 350
         },
         "minPanelWidth": {
-            "description": "",
+            "description": "下拉面板的最小宽度（px），默认 160。",
             "type": "number",
             "default": 160
         },
         "popupOnClick": {
-            "description": "",
+            "description": "是否在点击输入框时自动弹出下拉面板，默认 true。",
             "type": "boolean",
             "default": true
         },
         "separator": {
-            "description": "",
+            "description": "多选模式下，多个值之间的分隔符，默认为英文逗号“,”。",
             "type": "string",
             "default": ","
         }

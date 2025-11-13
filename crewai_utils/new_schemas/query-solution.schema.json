@@ -1,0 +1,83 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/query-solution.schema.json",
+    "title": "query-solution",
+    "description": "A Farris Container Component",
+    "type": "object",
+    "properties": {
+        "id": {
+            "description": "The unique identifier for a query solution",
+            "type": "string"
+        },
+        "type": {
+            "description": "The type string of query solution component",
+            "type": "string",
+            "default": "query-solution"
+        },
+        "appearance": {
+            "description": "用于自定义组件的 CSS 类名和内联样式。class 指定附加类名，style 指定内联样式字符串。",
+            "type": "object",
+            "properties": {
+                "class": {
+                    "type": "string"
+                },
+                "style": {
+                    "type": "string"
+                }
+            },
+            "default": {}
+        },
+        "formId": {
+            "description": "关联表单的唯一标识符，用于绑定筛选方案所属的表单上下文。",
+            "type": "string",
+            "default": true
+        },
+        "isControlInline": {
+            "description": "控制筛选项标签是否与输入控件同行展示。true=同行，false=上下排列，部分实现支持 'auto' 自适应。",
+            "type": "boolean",
+            "default": true
+        },
+        "expanded": {
+            "description": "是否默认展开筛选面板。true=初始展开，false=折叠。",
+            "type": "boolean",
+            "default": true
+        },
+        "fields": {
+            "description": "筛选项配置数组，每个元素为 FieldConfig 类型，定义筛选条件字段及其行为（如类型、校验等）。",
+            "type": "array",
+            "default": []
+        },
+        "presetFields": {
+            "description": "预设筛选字段配置数组，用于初始化或覆盖默认筛选项结构。",
+            "type": "array"
+        },
+        "defaultValues": {
+            "description": "筛选方案的默认值配置数组，包含 readonly（是否只读）、data（键值对数组）、scope（作用范围：none/all/default）。",
+            "type": "array"
+        },
+        "solutions": {
+            "description": "筛选方案列表，每个元素为 QuerySolution 类型，包含 id、name、conditions 等属性，用于管理多个筛选方案。",
+            "type": "array"
+        },
+        "presetQuerySolutionName": {
+            "description": "预设筛选方案的显示名称，默认为“默认筛选方案”，用于 UI 展示。",
+            "type": "string",
+            "default": "默认筛选方案"
+        },
+        "filterText": {
+            "description": "筛选按钮上显示的文案，默认为“筛选”，支持国际化或自定义文案。",
+            "type": "string",
+            "default": "筛选"
+        },
+        "initQuery": {
+            "description": "初始化组件时是否自动触发查询。true=加载后立即查询，false=等待用户操作。",
+            "type": "boolean",
+            "default": false
+        },
+        "changeQuery": {
+            "description": "筛选条件值发生变化时是否自动触发查询。true=实时查询，false=手动触发。",
+            "type": "boolean",
+            "default": false
+        }
+    }
+}

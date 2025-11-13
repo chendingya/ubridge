@@ -1,0 +1,109 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/switch.schema.json",
+    "title": "textarea",
+    "description": "A Farris Component",
+    "type": "object",
+    "properties": {
+        "id": {
+            "description": "The unique identifier for a textarea",
+            "type": "string"
+        },
+        "type": {
+            "description": "The type string of textarea component",
+            "type": "string",
+            "default": "textarea"
+        },
+        "appearance": {
+            "description": "用于自定义组件的 CSS 类名与内联样式，支持外观定制。",
+            "type": "object",
+            "properties": {
+                "class": {
+                    "type": "string"
+                },
+                "style": {
+                    "type": "string"
+                }
+            },
+            "default": {}
+        },
+        "binding": {
+            "description": "数据绑定配置对象，用于连接表单模型或外部状态。",
+            "type": "object",
+            "default": {}
+        },
+        "disabled": {
+            "description": "是否禁用文本框，禁用状态下不可编辑且呈灰色样式。",
+            "type": "boolean",
+            "default": false
+        },
+        "editable": {
+            "description": "是否允许编辑内容（与readonly行为类似，但语义更广）。若为false，则用户无法修改内容。",
+            "type": "boolean",
+            "default": true
+        },
+        "placeholder": {
+            "description": "输入框无内容时显示的提示文字。",
+            "type": "string",
+            "default": ""
+        },
+        "readonly": {
+            "description": "设置为只读模式，内容不可编辑但可选中复制。",
+            "type": "boolean",
+            "default": false
+        },
+        "required": {
+            "description": "标记为必填项，配合表单校验使用。",
+            "type": "boolean",
+            "default": false
+        },
+        "tabindex": {
+            "description": "设置组件在 Tab 键导航中的顺序，-1 表示不参与导航。",
+            "type": "number",
+            "default": -1
+        },
+        "visible": {
+            "description": "控制组件是否显示，隐藏时不在页面渲染。",
+            "type": "boolean",
+            "default": true
+        },
+        "rows": {
+            "description": "设置文本区域默认可见的行数。",
+            "type": "number"
+        },
+        "showCount": {
+            "description": "是否在输入框下方显示当前字符数/最大字符数。",
+            "type": "boolean",
+            "default": false
+        },
+        "maxLength": {
+            "description": "限制用户可输入的最大字符数，0 表示无限制。",
+            "type": "number",
+            "default": 0
+        },
+        "updateOn": {
+            "description": "控制值更新时机，可选 blur（失焦时）或 input（输入时）。",
+            "type": "string",
+            "default": "blur"
+        },
+        "allowUnlimtedWhenEmpty": {
+            "description": "当 maxLength 为 0 时，若此属性为 true，则允许无限输入；否则仍受限制。",
+            "type": "boolean",
+            "default": true
+        },
+        "autoHeight": {
+            "description": "是否根据内容自动撑开文本框高度。",
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "required": [
+        "type"
+    ],
+    "ignore": [
+        "id",
+        "appearance",
+        "binding",
+        "visible"
+    ]
+}

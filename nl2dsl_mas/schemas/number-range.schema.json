@@ -15,7 +15,7 @@
             "default": "number-range"
         },
         "appearance": {
-            "description": "",
+            "description": "自定义组件外观样式，包括 CSS 类名与内联样式。",
             "type": "object",
             "properties": {
                 "class": {
@@ -28,68 +28,69 @@
             "default": {}
         },
         "binding": {
-            "description": "",
+            "description": "预留的数据绑定配置对象，用于动态绑定组件值或行为（具体实现依赖运行时框架）。",
             "type": "object",
             "default": {}
         },
         "disabled": {
+            "description": "设置组件是否禁用，禁用状态下用户无法交互。",
             "type": "boolean",
             "default": false
         },
         "editable": {
-            "description": "",
+            "description": "设置组件内容是否可编辑，设为 false 时保留显示但禁止修改。",
             "type": "boolean",
             "default": true
         },
         "placeholder": {
-            "description": "",
+            "description": "当组件值为空时显示的提示文本。",
             "type": "string",
             "default": ""
         },
         "readonly": {
-            "description": "",
+            "description": "设置组件是否只读，只读状态下可聚焦和复制，但不可修改值。",
             "type": "boolean",
             "default": false
         },
         "required": {
-            "description": "",
+            "description": "标记该字段为必填项，通常用于表单校验。",
             "type": "boolean",
             "default": false
         },
         "precision": {
-            "description": "",
+            "description": "设置数值的小数点后保留位数，超出部分将四舍五入。",
             "type": "number",
             "default": 0
         },
         "tabindex": {
-            "description": "",
+            "description": "设置组件在页面 Tab 键导航中的顺序，-1 表示不可通过 Tab 聚焦。",
             "type": "number",
             "default": -1
         },
         "visible": {
-            "description": "",
+            "description": "控制组件是否渲染显示，设为 false 时组件从 DOM 中隐藏。",
             "type": "boolean",
             "default": true
         },
         "beginValue": {
-            "description": "",
+            "description": "数字区间的下限值，支持数字或字符串类型。",
             "type": "number"
         },
         "endValue": {
-            "description": "",
+            "description": "数字区间的上限值，支持数字或字符串类型。",
             "type": "number"
         },
         "nullable": {
-            "description": "",
+            "description": "是否允许值为空（null 或 undefined），设为 true 时可清空输入。",
             "type": "boolean",
             "default": false
         },
         "min": {
-            "description": "",
+            "description": "允许输入的最小值，用于限制 beginValue 和 endValue 的合法范围。",
             "type": "string"
         },
         "max": {
-            "description": "",
+            "description": "允许输入的最大值，用于限制 beginValue 和 endValue 的合法范围。",
             "type": "string"
         }
     },

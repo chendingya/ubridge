@@ -15,13 +15,15 @@
             "default": "section-toolbar-item"
         },
         "appearance": {
-            "description": "",
+            "description": "用于自定义组件外观，包含 CSS 类名和行内样式配置。",
             "type": "object",
             "properties": {
                 "class": {
+                    "description": "附加到组件根元素的自定义 CSS 类名，用于扩展或覆盖默认样式。",
                     "type": "string"
                 },
                 "style": {
+                    "description": "附加到组件根元素的行内样式字符串（如 \"color: red; margin: 10px\"），优先级高于 class。",
                     "type": "string"
                 }
             },
@@ -43,7 +45,7 @@
             "default": false
         },
         "onClick": {
-            "description": "点击事件",
+            "description": "点击时触发的事件处理函数名称或表达式，通常绑定至父组件方法。",
             "type": "string",
             "default": ""
         }

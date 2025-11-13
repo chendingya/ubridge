@@ -1,0 +1,807 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/data-grid.schema.json",
+    "title": "data-grid",
+    "description": "A Farris Data Grid Component",
+    "type": "object",
+    "properties": {
+        "id": {
+            "description": "The unique identifier for a Input Group",
+            "type": "string"
+        },
+        "type": {
+            "description": "The type string of Input Group component",
+            "type": "string",
+            "default": "data-grid"
+        },
+        "appearance": {
+            "description": "组件的外观定制配置，包含自定义 CSS 类名(class)和内联样式(style)。",
+            "type": "object",
+            "properties": {
+                "class": {
+                    "type": "string"
+                },
+                "style": {
+                    "type": "string"
+                }
+            },
+            "default": {}
+        },
+        "fit": {
+            "description": "是否自动适配父容器尺寸。设为 true 时，表格宽度将填满父容器。",
+            "type": "boolean",
+            "default": false
+        },
+        "showStripe": {
+            "description": "是否显示斑马线样式（交替行背景色），提升可读性。",
+            "type": "boolean",
+            "default": true
+        },
+        "showBorder": {
+            "description": "是否显示表格边框。",
+            "type": "boolean",
+            "default": false
+        },
+        "showSetting": {
+            "description": "是否显示列设置按钮，允许用户自定义列的显示/隐藏。",
+            "type": "boolean",
+            "default": false
+        },
+        "size": {
+            "description": "表格的显式尺寸配置，包含 width(宽度) 和 height(高度) 数值。",
+            "type": "object",
+            "properties": {
+                "width": {
+                    "type": "number"
+                },
+                "height": {
+                    "type": "number"
+                }
+            },
+            "default": null
+        },
+        "dataSource": {
+            "description": "数据源绑定字段名，指定从上下文或模型中获取数据的路径。",
+            "type": "string",
+            "default": ""
+        },
+        "columns": {
+            "description": "表格列定义数组，每个元素描述一列的配置（字段、标题、宽度等）。",
+            "type": "array",
+            "default": []
+        },
+        "identifyField": {
+            "description": "行数据的唯一标识字段名，用于区分不同数据行，默认为 'id'。",
+            "type": "string"
+        },
+        "editable": {
+            "description": "是否允许编辑表格数据。",
+            "type": "boolean",
+            "default": false
+        },
+        "disabled": {
+            "description": "是否禁用整个表格组件，禁用时不可交互。",
+            "type": "boolean",
+            "default": false
+        },
+        "visible": {
+            "description": "是否显示该表格组件。",
+            "type": "boolean",
+            "default": true
+        },
+        "fieldEditable": {
+            "description": "是否可编辑",
+            "type": "boolean",
+            "default": false
+        },
+        "cell": {
+            "type": "object",
+            "properties": {
+                "highlightFocusingCell": {
+                    "description": "编辑时是否高亮显示当前获得焦点的单元格。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "mergeCell": {
+                    "description": "是否纵向合并相邻且值相同的单元格。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "showEditableIcon": {
+                    "description": "是否在可编辑单元格中显示编辑图标。",
+                    "type": "boolean",
+                    "default": false
+                }
+            }
+        },
+        "column": {
+            "type": "object",
+            "properties": {
+                "fitColumns": {
+                    "description": "是否启用自动列宽调整，使所有列填满表格宽度。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "fitMode": {
+                    "description": "自动列宽调整模式，可选 'average'(平均分配)、'expand'(扩展最后一列) 等。",
+                    "type": "string",
+                    "default": "average"
+                },
+                "groups": {
+                    "description": "列分组配置数组，用于创建多级表头。",
+                    "type": "array",
+                    "default": []
+                },
+                "reorderColumn": {
+                    "description": "Enable to drag column to reorder",
+                    "type": "boolean",
+                    "default": false
+                },
+                "resizeColumn": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "resizeColumnOnDoubleClick": {
+                    "description": "是否允许双击列分隔线自动调整列宽以适应内容。",
+                    "type": "boolean",
+                    "default": true
+                }
+            }
+        },
+        "command": {
+            "type": "object",
+            "properties": {
+                "enable": {
+                    "description": "是否启用操作列（包含编辑、删除等按钮的特殊列）。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "commands": {
+                    "type": "array",
+                    "default": []
+                },
+                "commandColumnWidth": {
+                    "description": "操作列的固定宽度（像素）。",
+                    "type": "number",
+                    "default": 120
+                },
+                "onClickDeleteCommand": {
+                    "description": "点击删除按钮时触发的事件处理函数名。",
+                    "type": "string",
+                    "default": ""
+                },
+                "onClickEditCommand": {
+                    "description": "点击编辑按钮时触发的事件处理函数名。",
+                    "type": "string",
+                    "default": ""
+                }
+            }
+        },
+        "contextMenu": {
+            "description": "是否启用表格右键上下文菜单。",
+            "type": "object",
+            "properties": {
+                "enable": {
+                    "description": "是否启用表格右键上下文菜单。",
+                    "type": "boolean",
+                    "default": false
+                }
+            }
+        },
+        "customizaiton": {
+            "type": "object",
+            "properties": {
+                "enableScheme": {
+                    "description": "是否启用方案定制功能。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "enableSetting": {
+                    "description": "是否启用设置面板。",
+                    "type": "boolean",
+                    "default": false
+                }
+            }
+        },
+        "edit": {
+            "type": "object",
+            "properties": {
+                "mode": {
+                    "description": "编辑模式，可选 'cell'(单元格编辑) 或 'row'(整行编辑)。",
+                    "type": "string",
+                    "default": "cell",
+                    "enum": [
+                        "cell",
+                        "row",
+                        "card"
+                    ]
+                },
+                "selectOnEditing": {
+                    "description": "编辑单元格时是否自动选中其内容。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "onAppendRow": {
+                    "description": "追加新行时触发的事件处理函数名。",
+                    "type": "string",
+                    "default": ""
+                },
+                "onBeforeEdit": {
+                    "description": "开始编辑前触发的事件处理函数名，可用于校验或阻止编辑。",
+                    "type": "string",
+                    "default": ""
+                }
+            }
+        },
+        "filter": {
+            "type": "object",
+            "properties": {
+                "enable": {
+                    "description": "是否启用数据筛选功能。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "filterStyle": {
+                    "description": "筛选控件的显示风格，可选 'filter-column'(列筛选) 或 'filter-row'(行筛选)。",
+                    "type": "string",
+                    "default": "filter-column",
+                    "enum": [
+                        "filter-column",
+                        "filter-row"
+                    ]
+                },
+                "mode": {
+                    "description": "筛选处理模式，'client'(前端处理) 或 'server'(后端处理)。",
+                    "type": "string",
+                    "default": "server",
+                    "enum": [
+                        "client",
+                        "server"
+                    ]
+                },
+                "showSummary": {
+                    "description": "是否显示筛选条件摘要。",
+                    "type": "boolean",
+                    "default": true
+                },
+                "onFilterChange": {
+                    "description": "筛选条件变更时触发的事件处理函数名。",
+                    "type": "string",
+                    "default": ""
+                }
+            }
+        },
+        "footer": {
+            "type": "object",
+            "properties": {
+                "enable": {
+                    "description": "是否启用表格底部区域。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "customFooterStyle": {
+                    "description": "自定义底部区域样式的配置对象。",
+                    "type": "object"
+                },
+                "footerDataCommand": {
+                    "description": "获取底部数据的命令名称。",
+                    "type": "string",
+                    "default": ""
+                },
+                "footerDataFrom": {
+                    "description": "底部数据来源，'client' 或 'server'。",
+                    "type": "string",
+                    "default": "client"
+                },
+                "footerHeight": {
+                    "description": "底部区域高度（像素）。",
+                    "type": "number",
+                    "default": 29
+                },
+                "footerPosition": {
+                    "description": "底部区域位置。",
+                    "type": "string",
+                    "default": "bottom"
+                },
+                "footerTemplate": {
+                    "description": "底部区域自定义模板。",
+                    "type": "string",
+                    "default": ""
+                }
+            }
+        },
+        "group": {
+            "description": "是否启用数据分组功能。",
+            "type": "object",
+            "properties": {
+                "enable": {
+                    "description": "是否启用数据分组功能。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "customGroupRow": {
+                    "description": "自定义分组行内容的渲染函数。",
+                    "type": "object"
+                },
+                "customGroupRowStyle": {
+                    "description": "自定义分组行样式的函数。",
+                    "type": "object"
+                },
+                "customSummaryStyle": {
+                    "description": "自定义分组合计行样式的函数。",
+                    "type": "object"
+                },
+                "groupColSpan": {
+                    "description": "分组行跨列数量。",
+                    "type": "number",
+                    "default": 1
+                },
+                "groupFields": {
+                    "description": "用于分组的字段名数组。",
+                    "type": "array",
+                    "default": []
+                },
+                "showGroupedColumn": {
+                    "description": "是否在表格中显示已被用于分组的列。",
+                    "type": "boolean",
+                    "default": true
+                },
+                "showGroupPanel": {
+                    "description": "是否显示分组面板（允许用户拖拽列进行分组）。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "showSummary": {
+                    "description": "是否在分组后显示合计信息。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "summaryPosition": {
+                    "description": "分组合计行的显示位置，'separate'(独立行) 或 'merge-to-group'(合并到分组行)。",
+                    "type": "string",
+                    "default": "separate",
+                    "enum": [
+                        "separate",
+                        "merge-to-group"
+                    ]
+                },
+                "disableGroupOnEditing": {
+                    "description": "编辑状态下是否禁用分组功能。",
+                    "type": "boolean",
+                    "default": true
+                },
+                "expandGroupRows": {
+                    "description": "是否默认展开所有分组。",
+                    "type": "boolean",
+                    "default": true
+                }
+            }
+        },
+        "header": {
+            "type": "object",
+            "properties": {
+                "wrapHeadings": {
+                    "description": "是否允许表头文字自动换行。",
+                    "type": "boolean",
+                    "default": false
+                }
+            }
+        },
+        "pagination": {
+            "type": "object",
+            "properties": {
+                "enable": {
+                    "description": "是否启用分页功能。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "disablePagination": {
+                    "description": "禁用分页的条件表达式。",
+                    "type": "string",
+                    "default": ""
+                },
+                "contentTemplate": {
+                    "description": "分页内容自定义模板。",
+                    "type": "string",
+                    "default": ""
+                },
+                "index": {
+                    "description": "当前页码。",
+                    "type": "number",
+                    "default": 1
+                },
+                "mode": {
+                    "description": "分页模式，'server'(服务端分页) 或 'client'(客户端分页)。",
+                    "type": "string",
+                    "default": "server",
+                    "enum": [
+                        "server",
+                        "client"
+                    ]
+                },
+                "showGoto": {
+                    "description": "是否显示跳转到指定页码的输入框。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "showIndex": {
+                    "description": "是否显示页码索引。",
+                    "type": "boolean",
+                    "default": true
+                },
+                "showLimits": {
+                    "description": "是否显示每页显示数量的选择器。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "showPageInfo": {
+                    "description": "是否显示分页统计信息（如\"共XX条\"）。",
+                    "type": "boolean",
+                    "default": true
+                },
+                "size": {
+                    "description": "每页显示的记录数。",
+                    "type": "number",
+                    "default": 20
+                },
+                "sizeLimits": {
+                    "description": "每页显示数量的可选项数组。",
+                    "type": "array",
+                    "default": [
+                        10,
+                        20,
+                        30,
+                        50,
+                        100
+                    ]
+                },
+                "onPageChange": {
+                    "description": "页码变更时触发的事件处理函数名。",
+                    "type": "string",
+                    "default": ""
+                },
+                "onPageSizeChange": {
+                    "description": "每页显示数量变更时触发的事件处理函数名。",
+                    "type": "string",
+                    "default": ""
+                }
+            }
+        },
+        "row": {
+            "type": "object",
+            "properties": {
+                "customRowStyle": {
+                    "description": "自定义行样式的函数，根据行数据返回样式对象。",
+                    "type": "object"
+                },
+                "disable": {
+                    "description": "行禁用条件的配置对象。",
+                    "type": "object"
+                },
+                "height": {
+                    "description": "行高（像素）。",
+                    "type": "number",
+                    "default": 30
+                },
+                "showHovering": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "wrapContent": {
+                    "type": "boolean",
+                    "default": false
+                }
+            }
+        },
+        "rowNumber": {
+            "description": "是否显示行号列。",
+            "type": "object",
+            "properties": {
+                "enable": {
+                    "description": "是否显示行号列。",
+                    "type": "boolean",
+                    "default": true
+                },
+                "heading": {
+                    "description": "行号列的表头标题。",
+                    "type": "string",
+                    "default": "序号"
+                },
+                "width": {
+                    "description": "行号列的宽度（像素）。",
+                    "type": "number",
+                    "default": 36
+                },
+                "showEllipsis": {
+                    "description": "行号列内容过长时是否显示省略号。",
+                    "type": "boolean",
+                    "default": true
+                }
+            }
+        },
+        "onClickRow": {
+            "description": "行点击事件",
+            "type": "string",
+            "default": ""
+        },
+        "onSelectionChange": {
+            "description": "行切换事件",
+            "type": "string",
+            "default": ""
+        },
+        "onPageIndexChanged": {
+            "description": "切换页码事件",
+            "type": "string",
+            "default": ""
+        },
+        "onPageSizeChanged": {
+            "description": "分页条数变化事件",
+            "type": "string",
+            "default": ""
+        },
+        "selection": {
+            "type": "object",
+            "properties": {
+                "enableSelectRow": {
+                    "description": "允许选中行",
+                    "type": "boolean",
+                    "default": true
+                },
+                "enable": {
+                    "description": "是否启用行选择功能。",
+                    "type": "boolean",
+                    "default": true
+                },
+                "checkOnSelect": {
+                    "description": "多选模式下，选中行时是否自动勾选对应的复选框。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "clearSelectionOnEmpty": {
+                    "description": "数据为空时是否自动清空已选中的行。",
+                    "type": "boolean",
+                    "default": true
+                },
+                "customSelectionItem": {
+                    "description": "自定义已选项目显示内容的函数。",
+                    "type": "object"
+                },
+                "focusSelection": {
+                    "description": "聚焦选择模式，'current'(仅当前页) 或 'all'(所有页)。",
+                    "type": "string",
+                    "default": "current",
+                    "enum": [
+                        "current",
+                        "all"
+                    ]
+                },
+                "keepSelectingOnClick": {
+                    "description": "重复点击已选中行时是否保持选中状态。",
+                    "type": "boolean",
+                    "default": true
+                },
+                "keepSelectingOnPaging": {
+                    "description": "分页切换时是否保持已选中的行。",
+                    "type": "boolean",
+                    "default": true
+                },
+                "multiSelect": {
+                    "description": "是否启用多行选择。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "selectionMode": {
+                    "description": "选择模式的具体类型。",
+                    "type": "string",
+                    "default": "default"
+                },
+                "selectOnCheck": {
+                    "description": "勾选复选框时是否自动选中对应行。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "selectOnEditing": {
+                    "description": "编辑行时是否自动选中该行。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "showCheckbox": {
+                    "description": "是否在每行前显示复选框。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "showSelectAll": {
+                    "description": "是否显示全选复选框。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "showSelection": {
+                    "description": "是否显示已选中项目列表。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "onBeforeSelect": {
+                    "description": "行选中前触发的事件处理函数名。",
+                    "type": "string",
+                    "default": ""
+                },
+                "onBeforeUnCheck": {
+                    "description": "取消勾选前触发的事件处理函数名。",
+                    "type": "string",
+                    "default": ""
+                },
+                "onBeforeUnSelect": {
+                    "description": "行取消选中前触发的事件处理函数名。",
+                    "type": "string",
+                    "default": ""
+                },
+                "onCheckAll": {
+                    "description": "全选时触发的事件处理函数名。",
+                    "type": "string",
+                    "default": ""
+                },
+                "onChecked": {
+                    "description": "行被勾选时触发的事件处理函数名。",
+                    "type": "string",
+                    "default": ""
+                },
+                "onSelectionChange": {
+                    "description": "选中状态变更时触发的事件处理函数名。",
+                    "type": "string",
+                    "default": ""
+                },
+                "onUnCheckAll": {
+                    "description": "取消全选时触发的事件处理函数名。",
+                    "type": "string",
+                    "default": ""
+                },
+                "onUnChecked": {
+                    "description": "行取消勾选时触发的事件处理函数名。",
+                    "type": "string",
+                    "default": ""
+                },
+                "onCheckedChange": {
+                    "description": "勾选状态变更时触发的事件处理函数名。",
+                    "type": "string"
+                }
+            }
+        },
+        "sort": {
+            "type": "object",
+            "properties": {
+                "enable": {
+                    "description": "是否启用排序功能。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "fields": {
+                    "description": "排序字段配置数组。",
+                    "type": "array",
+                    "default": []
+                },
+                "mode": {
+                    "description": "排序处理模式，'client'(前端排序) 或 'server'(后端排序)。",
+                    "type": "string",
+                    "default": "client",
+                    "enum": [
+                        "client",
+                        "server"
+                    ]
+                },
+                "multiSort": {
+                    "description": "是否启用多列排序。",
+                    "type": "boolean",
+                    "default": false
+                }
+            }
+        },
+        "summary": {
+            "description": "是否启用合计行功能。",
+            "type": "object",
+            "properties": {
+                "enable": {
+                    "description": "是否启用合计行功能。",
+                    "type": "boolean",
+                    "default": false
+                },
+                "customSummaryStyle": {
+                    "description": "自定义合计行样式的函数。",
+                    "type": "object"
+                },
+                "groupFields": {
+                    "description": "用于分组合计的字段名数组。",
+                    "type": "array",
+                    "default": []
+                },
+                "mode": {
+                    "description": "合计处理模式，'client' 或 'server'。",
+                    "type": "string",
+                    "default": "client",
+                    "enum": [
+                        "client",
+                        "server"
+                    ]
+                },
+                "position": {
+                    "description": "合计行显示位置，'bottom'(底部)、'top'(顶部) 或 'both'(两端)。",
+                    "type": "string",
+                    "default": "bottom",
+                    "enum": [
+                        "bottom",
+                        "top",
+                        "both"
+                    ]
+                }
+            }
+        },
+        "toolbar": {
+            "description": "是否启用表格工具栏。",
+            "type": "object",
+            "properties": {
+                "enable": {
+                    "description": "是否启用表格工具栏。",
+                    "type": "boolean",
+                    "default": false
+                }
+            }
+        },
+        "visualization": {
+            "autoHeight": {
+                "description": "是否根据内容自动调整表格高度。",
+                "type": "boolean",
+                "default": false
+            },
+            "emptyDataHeight": {
+                "description": "空数据状态下的表格高度（像素）。",
+                "type": "number",
+                "default": 36
+            },
+            "emptyTemplate": {
+                "description": "空数据状态下的自定义模板。",
+                "type": "string",
+                "default": ""
+            },
+            "maxHeight": {
+                "description": "表格最大高度（像素）。",
+                "type": "number",
+                "default": 300
+            },
+            "scrollBarShowMode": {
+                "description": "滚动条显示模式。",
+                "type": "string",
+                "default": "auto"
+            },
+            "showBorder": {
+                "description": "是否显示表格边框。",
+                "type": "boolean",
+                "default": false
+            },
+            "showScrollArrow": {
+                "description": "是否显示滚动箭头。",
+                "type": "boolean",
+                "default": false
+            },
+            "striped": {
+                "description": "是否显示斑马线样式（同 showStripe）。",
+                "type": "boolean",
+                "default": true
+            },
+            "useBlankWhenDataIsEmpty": {
+                "description": "数据为空时是否显示空白占位符。",
+                "type": "boolean",
+                "default": false
+            }
+        }
+    },
+    "required": [
+        "id",
+        "type",
+        "columns"
+    ],
+    "events": {
+        "onClickRow": "行点击事件",
+        "onSelectionChange": "行切换事件",
+        "onPageIndexChanged": "切换页码事件",
+        "onPageSizeChanged": "分页条数变化事件"
+    }
+}

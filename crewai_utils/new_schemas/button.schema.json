@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farris-design.gitee.io/button.schema.json",
+  "title": "button",
+  "description": "按钮组件",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "按钮组件的唯一标识",
+      "type": "string"
+    },
+    "type": {
+      "description": "按钮的视觉样式类型，可选值包括 primary（主按钮）、secondary（次按钮）、success（成功）、warning（警告）、danger（危险）、link（链接）等。",
+      "type": "string",
+      "default": "button"
+    },
+    "appearance": {
+      "description": "按钮组件的外观样式",
+      "type": "object",
+      "properties": {
+        "class": {
+          "description": "按钮组件的 CSS 类名（字符串形式，如 'my-btn'）",
+          "type": "string"
+        },
+        "style": {
+          "description": "按钮组件的内联样式（字符串形式，如 'color: red;'）",
+          "type": "string"
+        }
+      },
+      "default": {}
+    },
+    "disable": {
+      "description": "是否禁用按钮，设为 true 时按钮不可点击且呈现禁用样式。",
+      "type": "boolean",
+      "default": false
+    },
+    "text": {
+      "description": "按钮组件的文本",
+      "type": "string",
+      "default": ""
+    },
+    "textAlign": {
+      "description": "按钮组件的文本对齐方式",
+      "type": "string",
+      "enum": [
+        "left",
+        "middle",
+        "right"
+      ],
+      "default": "left"
+    },
+    "visible": {
+      "description": "按钮组件的可见状态",
+      "type": "boolean",
+      "default": true
+    },
+    "onClick": {
+      "description": "点击按钮时触发的事件处理逻辑，通常填写事件处理函数名称或表达式。",
+      "type": "string",
+      "default": ""
+    }
+  },
+  "required": [
+    "id",
+    "type"
+  ]
+}

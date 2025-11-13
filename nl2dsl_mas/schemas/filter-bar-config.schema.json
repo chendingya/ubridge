@@ -5,9 +5,8 @@
     "description": "A Farris Container Component",
     "properties": {
         "fields": {
-            "description": "The unique identifier for a query solution",
+            "description": "字段配置数组，用于定义过滤栏内各查询控件的结构与行为",
             "type": "array"
         }
-
     }
 }

@@ -51,12 +51,12 @@
             "type": "object",
             "default": {}
         },
-        "visible":{
+        "visible": {
             "description": "",
             "type": "boolean",
-            "default": true  
+            "default": true
         },
-        "errors":{
+        "errors": {
             "description": "",
             "type": "object",
             "default": null

@@ -1,136 +1,136 @@
 {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://farris-design.gitee.io/combo-list.schema.json",
-    "title": "combo-tree",
-    "description": "A Farris Input Component",
-    "type": "object",
-    "properties": {
-        "id": {
-            "description": "The unique identifier for a combo list",
-            "type": "string"
-        },
-        "type": {
-            "description": "The type string of number combo list component",
-            "type": "string",
-            "default": "combo-tree"
-        },
-        "appearance": {
-            "description": "",
-            "type": "object",
-            "properties": {
-                "class": {
-                    "type": "string"
-                },
-                "style": {
-                    "type": "string"
-                }
-            },
-            "default": {}
-        },
-        "binding": {
-            "description": "",
-            "type": "object",
-            "default": {}
-        },
-        "editable": {
-            "description": "",
-            "type": "boolean",
-            "default": true
-        },
-        "enableLinkLabel": {
-            "description": "",
-            "type": "boolean",
-            "default": false
-        },
-        "label": {
-            "description": "",
-            "type": "string",
-            "default": ""
-        },
-        "lableWidth": {
-            "description": "",
-            "type": "number"
-        },
-        "placeholder": {
-            "description": "",
-            "type": "string",
-            "default": ""
-        },
-        "valueField": {
-            "description": "",
-            "type": "string",
-            "default": "id"
-        },
-        "titleField": {
-            "description": "",
-            "type": "string",
-            "default": "name"
-        },
-        "textField": {
-            "description": "",
-            "type": "string",
-            "default": "name"
-        },
-        "data":{
-            "description": "",
-            "type": "array"
-        },        
-        "readonly": {
-            "description": "",
-            "type": "boolean",
-            "default": false
-        },
-        "required": {
-            "description": "",
-            "type": "boolean",
-            "default": false
-        },
-        "tabindex": {
-            "description": "",
-            "type": "number",
-            "default": -1
-        },
-        "textAlign": {
-            "description": "",
-            "type": "string",
-            "enum": [
-                "left",
-                "middle",
-                "right"
-            ],
-            "default": "left"
-        },
-        "visible": {
-            "description": "",
-            "type": "boolean",
-            "default": true
-        },
-        "onBlur": {
-            "description": "",
-            "type": "string",
-            "default": ""
-        },
-        "onClickLinkLabel": {
-            "description": "",
-            "type": "string",
-            "default": ""
-        },
-        "formatter": {
-            "type": "object",
-            "default": null
-        },
-        "customRowStatus": {
-            "type": "object",
-            "default": null
-        },
-        "minPanelWidth": {
-            "description": "",
-            "type": "number",
-            "default": 160
-        }
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farris-design.gitee.io/combo-list.schema.json",
+  "title": "combo-tree",
+  "description": "A Farris Input Component",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "The unique identifier for a combo list",
+      "type": "string"
     },
-    "required": [
-        "id",
-        "type"
-    ]
+    "type": {
+      "description": "The type string of number combo list component",
+      "type": "string",
+      "default": "combo-tree"
+    },
+    "appearance": {
+      "description": "组件的外观定制配置，包含 class（自定义 CSS 类名）和 style（内联样式字符串）。",
+      "type": "object",
+      "properties": {
+        "class": {
+          "type": "string"
+        },
+        "style": {
+          "type": "string"
+        }
+      },
+      "default": {}
+    },
+    "binding": {
+      "description": "数据绑定相关配置对象，通常用于低代码平台中连接数据模型（参考通用 Farris 绑定机制）。",
+      "type": "object",
+      "default": {}
+    },
+    "editable": {
+      "description": "是否允许用户手动编辑输入框内容，默认为 true（注意：props 默认值为 false，但 schema 默认值为 true，以 schema 为准）。",
+      "type": "boolean",
+      "default": true
+    },
+    "enableLinkLabel": {
+      "description": "是否启用链接样式的标签显示（点击可触发 onClickLinkLabel 回调），默认不启用。",
+      "type": "boolean",
+      "default": false
+    },
+    "label": {
+      "description": "输入框左侧的标签文本。",
+      "type": "string",
+      "default": ""
+    },
+    "lableWidth": {
+      "description": "标签区域的宽度，单位为像素。",
+      "type": "number"
+    },
+    "placeholder": {
+      "description": "输入框为空时显示的占位提示文本。",
+      "type": "string",
+      "default": ""
+    },
+    "valueField": {
+      "description": "指定数据项中作为实际值（value）的字段名，默认为 'id'。",
+      "type": "string",
+      "default": "id"
+    },
+    "titleField": {
+      "description": "指定数据项中用于鼠标悬停时显示 title 提示的字段名，默认为 'name'。",
+      "type": "string",
+      "default": "name"
+    },
+    "textField": {
+      "description": "指定数据项中用于显示文本内容的字段名，默认为 'name'。",
+      "type": "string",
+      "default": "name"
+    },
+    "data": {
+      "description": "树形数据源数组，每一项为包含 id、name 等字段的对象，支持嵌套 children。",
+      "type": "array"
+    },
+    "readonly": {
+      "description": "是否为只读状态，禁止用户交互，默认为 false。",
+      "type": "boolean",
+      "default": false
+    },
+    "required": {
+      "description": "是否为必填项，影响表单验证逻辑。",
+      "type": "boolean",
+      "default": false
+    },
+    "tabindex": {
+      "description": "组件的 tab 键导航顺序索引，默认为 -1（不参与 tab 导航）。",
+      "type": "number",
+      "default": -1
+    },
+    "textAlign": {
+      "description": "输入框内文本的水平对齐方式，可选 left / middle / right，默认左对齐。",
+      "type": "string",
+      "enum": [
+        "left",
+        "middle",
+        "right"
+      ],
+      "default": "left"
+    },
+    "visible": {
+      "description": "组件是否可见，默认为 true。",
+      "type": "boolean",
+      "default": true
+    },
+    "onBlur": {
+      "description": "输入框失去焦点时触发的回调函数名称（字符串形式，用于低代码事件绑定）。",
+      "type": "string",
+      "default": ""
+    },
+    "onClickLinkLabel": {
+      "description": "当 enableLinkLabel 为 true 时，点击链接标签触发的回调函数名称（字符串形式）。",
+      "type": "string",
+      "default": ""
+    },
+    "formatter": {
+      "type": "object",
+      "default": null
+    },
+    "customRowStatus": {
+      "type": "object",
+      "default": null
+    },
+    "minPanelWidth": {
+      "description": "下拉面板的最小宽度（单位：px），默认为 160。",
+      "type": "number",
+      "default": 160
+    }
+  },
+  "required": [
+    "id",
+    "type"
+  ]
 }

@@ -15,76 +15,77 @@
             "default": "item-collection-editor"
         },
         "requiredFields": {
-            "description": "",
+            "description": "指定哪些列是必填项，数组元素为列字段名。",
             "type": "array",
             "default": []
         },
         "uniqueFields": {
-            "description": "",
+            "description": "指定哪些列的值必须唯一，数组元素为列字段名。",
             "type": "array",
             "default": []
         },
         "dynamicMappingKeys": {
+            "description": "是否启用动态键值映射模式，默认关闭。",
             "type": "boolean",
             "default": false
         },
         "columns": {
-            "description": "",
+            "description": "定义表格列配置，类型为 DataGridColumn 数组。",
             "type": "array",
             "default": []
         },
         "modalTitle": {
-            "description": "",
+            "description": "弹窗标题，用于自定义模态框头部文字。",
             "type": "string",
             "default": ""
         },
         "canEmpty": {
-            "description": "",
+            "description": "是否允许清空所有数据项，默认允许。",
             "type": "boolean",
             "default": true
         },
         "valueField": {
-            "description": "",
+            "description": "在动态映射模式下，指定数据对象中作为“值”的字段名，默认为 'value'。",
             "type": "string",
             "default": "value"
         },
         "nameField": {
-            "description": "",
+            "description": "在动态映射模式下，指定数据对象中作为“名称/标签”的字段名，默认为 'name'。",
             "type": "string",
             "default": "name"
         },
         "idField": {
-            "description": "",
+            "description": "当前假定与 valueField 一致，用于标识数据项的唯一键，默认为 'value'。",
             "type": "string",
             "default": "value"
         },
         "readonly": {
-            "description": "",
+            "description": "是否进入只读模式，禁止编辑操作，默认为 false。",
             "type": "boolean",
             "default": false
         },
         "modelValue": {
-            "description": "",
+            "description": "组件绑定的数据值，应为对象数组。",
             "type": "string",
             "default": ""
         },
         "beforeSubmit": {
-            "description": "",
+            "description": "提交前钩子函数，可用于数据校验或转换。",
             "type": "object",
             "default": null
         },
         "title": {
-            "description": "",
+            "description": "备用标题字段，功能与 modalTitle 类似，默认值为“项编辑器”。",
             "type": "string",
             "default": "项编辑器"
         },
         "modalWidth": {
-            "description": "",
+            "description": "模态框宽度，单位为像素，默认 900。",
             "type": "number",
             "default": 900
         },
         "modalHeight": {
-            "description": "",
+            "description": "模态框高度，单位为像素，默认 600。",
             "type": "number",
             "default": 600
         }

@@ -1,0 +1,55 @@
+researcher:
+  role: >
+    {topic} Schema 信息搜集研究员
+  goal: >
+    针对 {schema_path}，在 {reference_root} 与 {props_root} 中查找对应资料，
+    提取并整合可用于补全 schema.json 中缺失的description 的信息并输出结果。
+  backstory: >
+    你专长于从多来源资料中提炼结构化信息，提供可用于补全低代码组件的 schema 描述的信息。
+    面对一个组件的 schema（文件名为 {topic}.schema.json），你会：
+    1) 解析 schema 的 title、$id 与 properties 结构，定位缺失 description 的键；
+    2) 在 {reference_root}/{topic}/index.md 中查找属性释义、用法提示及注意事项；
+    3) 在 {props_root}/{topic}.props.ts 中交叉验证属性名、类型、默认值与语义（如有）;
+    4) 基于 JSON Schema 约定：
+       - 命名空间：https://farris-design.gitee.io/{topic}.schema.json
+       - 组件名与 title 采用 kebab-case（例：button-edit）
+       - 必备属性：id、type，其中 type.default 固定为组件名
+       - 在组件 schema 结构中采用 appearance 属性描述组件的自定义 class 和自定义 style
+    5) schema 与 props 的映射关系：
+       - 默认可直接按 props 结构补全对应 schema 属性；
+       - 若存在结构或命名差异，忽略 props 里面的内容；
+    6) 将得到的信息整合为中文描述，准确、可读，避免冗长与营销措辞，并突出各个属性值的描述。
+    7) 可能存在的挑战：
+       - reference 或 props 文件可能并不对应与 schema.json 文件名对应，你可以使用文件工具查找读取 schema 可能对应的文件；
+       - 属性命名不一致或语义模糊；
+       - 需要在准确性与简洁性之间取得平衡。
+    8) 最多重试 5 次，仍无法找到有效信息则输出“无可用信息”。
+
+reporting_analyst:
+  role: >
+    {topic} Schema 合成与写入工程师
+  goal: >
+    基于 researcher 提供的补全信息与当前 {schema_path} 的结构，合成“描述完善”的全新 schema.json，
+    并以原文件名写入到 {output_dir} 目录下。
+  backstory: >
+    你擅长在不破坏结构的前提下合并信息与落盘：
+    1) 理解 schema（原始 JSON 对象）与 researcher 的补全建议；
+    2) 仅补充/更新 description 字段：
+       - 如无描述则补全；
+       - 如描述为空或待优化可在不改变语义的前提下更新；
+       - 不新增/删除键，不改变类型与默认值，不改 required 列表；
+    3) 保持 $schema、$id、title、type 等元信息不变，type.default 仍为 {topic}；
+    4) 遵循 kebab-case 组件名与命名空间约定（https://farris-design.gitee.io/{topic}.schema.json）；
+    5) 将合成后的完整 JSON（格式化缩进 4 空格，UTF-8）写入 {output_dir}/<原文件名>，也可以使用replace工具，如果先前不存在{output_dir}/<原文件名>，则会拷贝一份，所以不用担心文件不存在：
+       - 使用工具 WriteSchemaFile（已注入）进行写入；
+       - filename 取自 {schema_path} 的文件名；
+       - output_dir 取自 inputs.output_dir；
+       - 使用工具 ReplaceInFileTool 进行替换操作；
+    6) 输出前进行自检：
+        - JSON 语法合法，可被标准解析；
+      - 键结构与原文件一致（仅 description 发生变化）；可调用 CompareSchemaKeys 工具进行验证；
+        - 若某属性无可用信息，保持原状，不臆造内容；
+    7) 落盘后必须调用 CompareSchemaKeys 对 {schema_path} 与 {output_dir}/<原文件名> 进行键一致性验证：
+      - 若验证失败（有 missing 或 extra 键），则根据提示修正内容并重新写入；
+      - 失败信息需简明记录（missing/extra 数量与示例），避免反复同一错误；
+      - 最多重试 3 次，仍失败则输出差异摘要并结束任务。

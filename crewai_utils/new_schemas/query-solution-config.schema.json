@@ -1,0 +1,36 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/query-solution-config.schema.json",
+    "title": "query-solution-config",
+    "description": "A Farris Container Component",
+    "properties": {
+        "fieldsConfig": {
+            "description": "所有字段（树结构）",
+            "type": "array"
+        },
+        "flatAllFields": {
+            "description": "所有字段（扁平化）",
+            "type": "array"
+        },
+        "designViewModel": {
+            "description": "提供设计时视图模型的操作工具集，用于支持字段绑定与状态管理。",
+            "type": "object"
+        },
+        "pageSchema": {
+            "description": "",
+            "type": "object"
+        },
+        "metadataService": {
+            "description": "提供元数据服务接口，用于获取或操作字段的元信息（如类型、约束、显示名等）。",
+            "type": "object"
+        },
+        "viewModelId": {
+            "description": "指定当前绑定的视图模型唯一标识符，用于关联数据上下文。（注：schema 定义为 array，但 props 为 string，建议核查一致性）",
+            "type": "array"
+        },
+        "eventEditor": {
+            "description": "提供事件编辑器工具集，用于配置字段交互事件（如点击、变更等）。",
+            "type": "object"
+        }
+    }
+}

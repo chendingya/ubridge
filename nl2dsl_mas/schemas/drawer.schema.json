@@ -15,7 +15,7 @@
             "default": "drawer"
         },
         "appearance": {
-            "description": "",
+            "description": "用于设置抽屉的自定义样式类名与内联样式。",
             "type": "object",
             "properties": {
                 "class": {
@@ -28,26 +28,26 @@
             "default": {}
         },
         "visible": {
-            "description": "",
+            "description": "控制抽屉是否可见，对应双向绑定值 modelValue。",
             "type": "boolean",
             "default": true
         },
         "title": {
-            "description": "",
+            "description": "抽屉顶部显示的标题文本。",
             "type": "string",
             "default": "标题"
         },
         "position": {
-            "description": "",
+            "description": "抽屉弹出方向，可选值：left / right / top / bottom，默认从右侧弹出。",
             "type": "string",
             "default": "right"
         },
         "width": {
-            "description": "",
+            "description": "抽屉宽度，支持数值（像素）或字符串（如 '50%'）。",
             "type": "number"
         },
         "showMask": {
-            "description": "",
+            "description": "是否显示背景遮罩层，遮罩层用于阻止用户与底层内容交互。",
             "type": "boolean",
             "default": true
         },
@@ -56,21 +56,21 @@
             "type": "object",
             "properties": {
                 "appearance": {
-                    "description": "",
+                    "description": "工具栏的外观配置，包括自定义样式类。",
                     "type": "object",
                     "properties": {
                         "class": {
                             "type": "string",
-                            "default":"col-3"
+                            "default": "col-3"
                         }
                     }
                 },
                 "id": {
-                    "description": "",
+                    "description": "工具栏的唯一标识符，用于在组件树中定位或绑定事件。",
                     "type": "string"
                 },
                 "type": {
-                    "description": "",
+                    "description": "工具栏类型标识符，固定为 'response-toolbar'，用于框架识别组件类型。",
                     "type": "string",
                     "default": "response-toolbar"
                 },

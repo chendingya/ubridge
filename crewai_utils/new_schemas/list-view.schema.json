@@ -1,0 +1,74 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/list-view.schema.json",
+    "title": "list-view",
+    "description": "A Farris Component",
+    "type": "object",
+    "properties": {
+        "id": {
+            "description": "The unique identifier for list-view",
+            "type": "string"
+        },
+        "type": {
+            "description": "The type string of list-view",
+            "type": "string",
+            "default": "list-view"
+        },
+        "appearance": {
+            "description": "自定义外观样式配置，包含 class（CSS 类名）和 style（内联样式字符串）两个子属性，用于覆盖组件默认样式。",
+            "type": "object",
+            "properties": {
+                "class": {
+                    "type": "string"
+                },
+                "style": {
+                    "type": "string"
+                }
+            },
+            "default": {}
+        },
+        "binding": {
+            "description": "预留的数据绑定配置对象，当前无预设字段，可用于扩展绑定逻辑或与外部状态系统对接。",
+            "type": "object",
+            "default": {}
+        },
+        "disable": {
+            "type": "string",
+            "default": false
+        },
+        "editable": {
+            "description": "是否允许编辑列表项内容。默认为 true，设置为 false 时用户无法修改数据。",
+            "type": "boolean",
+            "default": true
+        },
+        "placeholder": {
+            "description": "列表为空时显示的占位提示文本。",
+            "type": "string",
+            "default": ""
+        },
+        "readonly": {
+            "description": "是否为只读模式。启用后用户无法进行选择、拖拽、删除等操作，但不影响数据展示。",
+            "type": "boolean",
+            "default": false
+        },
+        "require": {
+            "description": "是否为必填项。在表单上下文中使用时，若为 true，则用户必须选择至少一项才能提交。",
+            "type": "boolean",
+            "default": false
+        },
+        "tabindex": {
+            "description": "组件在页面 Tab 键导航中的顺序索引。-1 表示不可聚焦，0 或正整数表示可聚焦且按数值排序。",
+            "type": "number",
+            "default": -1
+        },
+        "visible": {
+            "description": "控制组件是否显示。设置为 false 时组件将从界面隐藏（display: none）。",
+            "type": "boolean",
+            "default": true
+        }
+    },
+    "required": [
+        "id",
+        "type"
+    ]
+}

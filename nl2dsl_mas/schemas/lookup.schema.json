@@ -15,7 +15,7 @@
             "default": "lookup"
         },
         "appearance": {
-            "description": "",
+            "description": "用于设置组件的自定义样式类名和行内样式。",
             "type": "object",
             "properties": {
                 "class": {
@@ -28,51 +28,51 @@
             "default": {}
         },
         "binding": {
-            "description": "",
+            "description": "预留的数据绑定配置对象，用于关联外部数据模型或状态管理。",
             "type": "object",
             "default": {}
         },
         "editable": {
-            "description": "",
+            "description": "是否允许在弹窗中编辑选中项，默认不允许。",
             "type": "boolean",
             "default": false
         },
         "enableLinkLabel": {
-            "description": "",
+            "description": "是否启用链接样式的标签（如“帮助”），点击可打开选择窗口。",
             "type": "boolean",
             "default": false
         },
         "label": {
-            "description": "",
+            "description": "触发选择窗口的按钮或链接文本，默认为“帮助”。",
             "type": "string",
             "default": "帮助"
         },
         "lableWidth": {
-            "description": "",
+            "description": "标签区域的宽度（单位：像素或 CSS 值），用于布局控制。",
             "type": "number"
         },
         "placeholder": {
-            "description": "",
+            "description": "输入框无值时的占位提示文字，默认为“请选择”。",
             "type": "string",
             "default": "请选择"
         },
         "readonly": {
-            "description": "",
+            "description": "是否只读，禁止用户交互修改当前值。",
             "type": "boolean",
             "default": false
         },
         "required": {
-            "description": "",
+            "description": "是否为必填项，影响表单验证逻辑。",
             "type": "boolean",
             "default": false
         },
         "tabindex": {
-            "description": "",
+            "description": "组件在页面 Tab 键导航中的顺序索引，默认 -1 表示不参与 Tab 导航。",
             "type": "number",
             "default": -1
         },
         "textAlign": {
-            "description": "",
+            "description": "文本内容对齐方式，支持左对齐、居中、右对齐，默认左对齐。",
             "type": "string",
             "enum": [
                 "left",
@@ -82,7 +82,7 @@
             "default": "left"
         },
         "visible": {
-            "description": "",
+            "description": "组件是否可见，默认为 true。",
             "type": "boolean",
             "default": true
         },
@@ -97,134 +97,167 @@
             "default": {}
         },
         "uri": {
+            "description": "远程数据源接口地址，用于异步加载选项数据。",
             "type": "string",
             "default": ""
         },
         "dataSource": {
+            "description": "本地或远程返回的数据源对象，结构需符合组件要求。",
             "type": "object",
             "default": null
         },
         "displayType": {
+            "description": "数据显示模式，支持普通列表、树表、双列表、左树右列表等。",
             "type": "string",
             "default": "list"
         },
         "onUpdate:dataMapping": {
+            "description": "数据映射更新时触发的回调配置。",
             "type": "object",
             "default": null
         },
         "onClear": {
+            "description": "用户点击清除按钮后触发的回调配置。",
             "type": "object",
             "default": null
         },
         "context": {
+            "description": "上下文数据对象，用于传递额外参数至数据加载或事件处理函数。",
             "type": "object",
             "default": null
         },
         "enableToSelect": {
+            "description": "是否允许选择数据项，默认允许。",
             "type": "boolean",
             "default": true
         },
         "idValue": {
+            "description": "当前选中项的标识值（ID），支持受控模式传入。",
             "type": "string",
             "default": ""
         },
         "multiSelect": {
+            "description": "是否允许多选，默认单选。",
             "type": "boolean",
             "default": false
         },
         "separator": {
+            "description": "多选模式下多个值之间的分隔符，默认为英文逗号。",
             "type": "string",
             "default": ","
         },
         "fitColumns": {
+            "description": "是否自动调整列宽以适应容器，默认开启。",
             "type": "boolean",
             "default": true
         },
         "enableFavorite": {
+            "description": "是否启用收藏夹功能，允许用户保存常用选项。",
             "type": "boolean",
             "default": false
         },
         "enableUserData": {
+            "description": "是否启用用户自定义数据存储功能。",
             "type": "boolean",
             "default": false
         },
         "showSelections": {
+            "description": "是否在界面中显示已选中项的列表预览。",
             "type": "boolean",
             "default": true
         },
         "treeToList": {
+            "description": "树形结构数据是否扁平化为列表展示。",
             "type": "boolean",
             "default": false
         },
         "navTreeToList": {
+            "description": "导航树结构是否转换为列表模式展示。",
             "type": "boolean",
             "default": false
         },
         "showNavigation": {
+            "description": "是否显示左侧导航区域（适用于 NAVLIST / NAVTREELIST 模式）。",
             "type": "boolean",
             "default": true
         },
         "dictPicking": {
+            "description": "打开选择窗口前触发的回调函数，可用于权限校验或参数注入。",
             "type": "object",
             "default": null
         },
         "dictPicked": {
+            "description": "确认选中数据后触发的回调函数，用于处理最终选中结果。",
             "type": "object",
             "default": null
         },
         "enableSearchBar": {
+            "description": "是否显示顶部搜索栏，默认显示。",
             "type": "boolean",
             "default": true
         },
         "searchAnyField": {
+            "description": "是否允许在任意字段中搜索，默认开启。",
             "type": "boolean",
             "default": true
         },
         "dialog": {
+            "description": "弹窗配置对象，可自定义标题、尺寸、位置等。",
             "type": "object",
             "default": null
         },
         "idField": {
+            "description": "数据项中用作唯一标识的字段名，默认为 'id'。",
             "type": "string",
             "default": "id"
         },
         "pagination": {
+            "description": "分页配置对象，控制每页条数、总页数、分页器显示等。",
             "type": "object",
             "default": null
         },
         "allowFreeInput": {
+            "description": "是否允许用户自由输入非预设选项的值。",
             "type": "boolean",
             "default": false
         },
         "loadTreeDataType": {
+            "description": "树形数据加载方式，如懒加载或全量加载，默认为 default。",
             "type": "string",
             "default": "default"
         },
         "onlySelectLeaf": {
+            "description": "是否仅允许选择叶子节点（树形模式下），默认不限制。",
             "type": "boolean",
-            "default": "default"
+            "default": false
         },
         "enableFullTree": {
+            "description": "是否默认展开全部树节点，默认开启。",
             "type": "boolean",
             "default": true
         },
         "beforeLoadData": {
+            "description": "数据加载前触发的回调函数，可用于修改请求参数或取消加载。",
             "type": "object",
             "default": null
         },
         "beforeSelectData": {
+            "description": "确认选中数据前触发的回调函数，可用于校验或拦截操作。",
             "type": "object",
             "default": null
         },
         "enableCascade": {
+            "description": "是否启用级联选择功能（如省市区联动）。",
             "type": "boolean",
             "default": false
         },
         "showCascadeControl": {
+            "description": "是否显示级联控制开关（如“父子联动”复选框）。",
             "type": "boolean",
             "default": false
         },
         "cascadeItems": {
+            "description": "级联控制项配置，包括父子双向、仅父、仅子、禁用等选项。",
             "type": "object",
             "default": {
                 "both": true,
@@ -234,18 +267,22 @@
             }
         },
         "cascadeStatus": {
+            "description": "当前级联状态，默认为 'both'（父子双向联动）。",
             "type": "string",
             "default": "both"
         },
         "expandLevel": {
+            "description": "树形结构默认展开层级，0=不展开，-1=全展开，>0=展开到指定层级。",
             "type": "number",
             "default": 0
         },
         "enableClear": {
+            "description": "是否显示清除按钮，允许用户一键清空已选值。",
             "type": "boolean",
             "default": true
         },
         "enableTitle": {
+            "description": "是否在弹窗顶部显示标题栏，默认不显示。",
             "type": "boolean",
             "default": false
         }

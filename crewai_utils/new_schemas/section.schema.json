@@ -1,0 +1,143 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/section.schema.json",
+    "title": "section",
+    "description": "A Farris Container Component",
+    "type": "object",
+    "properties": {
+        "id": {
+            "description": "The unique identifier for a Section",
+            "type": "string"
+        },
+        "type": {
+            "description": "The type string of Section component",
+            "type": "string",
+            "default": "section"
+        },
+        "appearance": {
+            "description": "用于设置组件的自定义样式类名（class）和内联样式（style），支持动态主题或布局微调。",
+            "type": "object",
+            "properties": {
+                "class": {
+                    "type": "string"
+                },
+                "style": {
+                    "type": "string"
+                }
+            },
+            "default": {}
+        },
+        "contentClass": {
+            "description": "为内容区域设置自定义 CSS 类名，用于定制内容区样式。",
+            "type": "string",
+            "default": ""
+        },
+        "contents": {
+            "description": "内容区域包含的子组件或元素数组，支持动态渲染。",
+            "type": "array",
+            "default": []
+        },
+        "enableAccordion": {
+            "description": "是否启用收折功能。支持值：空字符串（不启用）、\"default\"（默认收折）、\"custom\"（自定义收折，需配合特定样式类）。",
+            "type": "string",
+            "default": ""
+        },
+        "accordionMode": {
+            "description": "已废弃或冗余字段，实际收折行为由 enableAccordion 控制。建议移除或标记为 deprecated。",
+            "type": "string",
+            "default": "default"
+        },
+        "enableMaximize": {
+            "description": "是否启用最大化功能，点击按钮可将面板扩展至全屏或父容器最大区域。",
+            "type": "boolean",
+            "default": false
+        },
+        "expanded": {
+            "description": "已废弃字段，功能与 expandStatus 重复。expandStatus 为当前有效控制项。",
+            "type": "boolean",
+            "default": true
+        },
+        "fill": {
+            "description": "内容区域是否自动填充父容器剩余空间。设为 true 时，高度将拉伸以占满可用空间。",
+            "type": "boolean",
+            "default": false
+        },
+        "headerClass": {
+            "description": "为头部区域添加自定义 CSS 类名，仅在使用 header 插槽自定义头部模板时生效。",
+            "type": "string",
+            "default": ""
+        },
+        "size": {
+            "description": "设置组件的固定宽度与高度（数值，单位为 px）。若未设置，则按内容或父容器自动适应。",
+            "type": "object",
+            "properties": {
+                "width": {
+                    "type": "number"
+                },
+                "height": {
+                    "type": "number"
+                }
+            },
+            "default": null
+        },
+        "showHeader": {
+            "description": "是否显示头部区域（含标题、副标题、工具栏等）。设为 false 将完全隐藏头部。",
+            "type": "string",
+            "default": true
+        },
+        "mainTitle": {
+            "description": "面板主标题文本，显示在头部区域左侧。",
+            "type": "string",
+            "default": ""
+        },
+        "subTitle": {
+            "description": "面板副标题文本，通常显示在主标题下方或右侧，用于辅助说明。",
+            "type": "string",
+            "default": ""
+        },
+        "headerContentClass": {
+            "description": "为头部中间内容区域添加自定义 CSS 类名，仅在使用 headerContent 插槽时生效。",
+            "type": "string",
+            "default": ""
+        },
+        "extendClass": {
+            "description": "为头部与内容区之间的扩展区域添加自定义 CSS 类名，仅在使用 extend 插槽时生效。",
+            "type": "string",
+            "default": ""
+        },
+        "visible": {
+            "description": "控制组件整体是否可见。设为 false 时组件将从 DOM 中隐藏（display: none）。",
+            "type": "boolean",
+            "default": true
+        },
+        "expandStatus": {
+            "description": "组件初始化时的展开状态。true 表示内容区展开，false 表示收起。",
+            "type": "boolean",
+            "default": true
+        },
+        "toolbar": {
+            "description": "配置工具栏对象，包含类型（固定为 \"section-toolbar\"）、位置（如 \"inHead\"）及按钮数组。用于在头部或内容区插入操作按钮组。",
+            "type": "object",
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "default": "section-toolbar"
+                },
+                "position": {
+                    "type": "string",
+                    "default": "inHead"
+                },
+                "buttons": {
+                    "type": "array",
+                    "default": []
+                }
+            },
+            "default": null
+        }
+    },
+    "required": [
+        "id",
+        "type",
+        "contents"
+    ]
+}

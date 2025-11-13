@@ -1,0 +1,52 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/response-toolbar.schema.json",
+    "title": "response-toolbar",
+    "description": "A Farris Toolbar Component",
+    "type": "object",
+    "properties": {
+        "id": {
+            "description": "The unique identifier for a Response Toolbar",
+            "type": "string"
+        },
+        "type": {
+            "description": "The type string of Response Toolbar",
+            "type": "string",
+            "default": "response-toolbar"
+        },
+        "appearance": {
+            "description": "用于配置组件的自定义样式类名，通过 class 属性传入 CSS 类名字符串以实现样式覆盖或扩展。",
+            "type": "object",
+            "properties": {
+                "class": {
+                    "type": "string",
+                    "default": ""
+                }
+            }
+        },
+        "alignment": {
+            "description": "The alignment of Response Toolbar Button.",
+            "type": "string",
+            "default": "right"
+        },
+        "buttons": {
+            "description": "工具条内包含的按钮项数组，每一项需符合 ResponseToolbarItem 接口，包含 id、text、icon、onClick 等关键属性。",
+            "type": "array",
+            "default": []
+        },
+        "buttonSize": {
+            "type": "string",
+            "default": ""
+        },
+        "visible": {
+            "description": "控制工具条整体是否可见，默认为 true（可见）。设置为 false 时将完全隐藏组件。",
+            "type": "boolean",
+            "default": true
+        }
+    },
+    "required": [
+        "id",
+        "type",
+        "buttons"
+    ]
+}

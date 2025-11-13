@@ -1,0 +1,39 @@
+research_task:
+  description: >
+    针对 {schema_path}（组件 {topic}）开展信息搜集与提炼，可参考的文件是reference和props，目标是为 schema.properties 下缺失或待优化的
+    description 字段提供准确、简明的中文描述建议：
+    - 读取 inputs.schema（原始 JSON）；定位所有 properties.* 中缺失/空的 description 键；
+    - 遵循映射规则：若 props 与 schema 存在结构或命名差异，以 schema 为主，忽略不一致项；
+    - 输出“有用的上下文”（非 JSON 结构）：按属性分组提供建议描述要点、来源摘录与解释；
+    - 仅提供描述文本建议，不修改 schema 的结构、类型或默认值。
+    如果提供了源文件以及参考文件内容或者内容不为空，请直接结合所给文件内容进行分析，无需再去进行查找：
+    {topic}.schema.json 文件中的内容如下：{schema}
+    reference 文件内容如下：{reference_content}
+    props 文件内容如下：{props_content}
+    如果没有提供参考文件内容或者内容为空，请使用文件工具查找并读取可能对应的 reference 与 props 文件进行分析。
+    - 在 {reference_root} 目录下查找可能的对应文件挖掘属性释义、用法和注意事项（若存在）；
+    - 在 {props_root} 目录下查找可能的对应文件交叉验证属性名、类型、默认值及语义（若存在）；
+  expected_output: >
+    一份上下文内容（要点清单或短段落均可），建议包含：
+    - 组件简要用途与上下文；
+    - 针对每个缺失/待优化的属性：属性路径、建议描述要点（一句话或要点列表）、必要时的来源摘录与解释；
+    - 重要用法/限制/默认值提示；
+    - 要求中文、简洁可读。
+  agent: researcher
+
+reporting_task:
+  description: >
+    从 researcher 提供的“有用上下文”中提取可操作的描述建议，安全合并到 inputs.schema，
+    仅可填充存在但为空字符串的 description：
+    - 不新增/删除任何键；不改变类型、默认值和 required；
+    - 合并后，使用 WriteSchemaFile 工具将完整 JSON 写入 {output_dir}/<原文件名>（缩进 4 空格，UTF-8）或者使用 ReplaceInFileTool 进行替换操作；
+    - 立即调用 CompareSchemaKeys 工具对 {schema_path} 与写入文件进行键一致性校验：
+      * 若返回 OK，任务完成；
+      * 若返回 FAIL（存在 missing/extra），根据提示修正合并逻辑并重新写入与校验，最多重试 3 次；
+    - 如最终仍 FAIL，请输出差异摘要（missing/extra 的数量与前若干示例）并结束。
+    需要处理的{topic}.schema.json 文件中的内容如下：{schema}
+  expected_output: >
+    一段简要结果：
+    - file: 写入文件的绝对/相对路径
+    - validate: OK 或 FAIL；如 FAIL，包含 missing/extra 的数量与示例
+  agent: reporting_analyst

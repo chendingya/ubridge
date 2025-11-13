@@ -1,0 +1,32 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/menu-lookup.schema.json",
+    "title": "menu-lookup",
+    "description": "A Farris Component",
+    "type": "object",
+    "properties": {
+        "type": {
+            "description": "The type string of menu-lookup",
+            "type": "string",
+            "default": "menu-lookup"
+        },
+        "targetType": {
+            "description": "指定选择目标类型，可选值为 \"menu\"（菜单）或 \"app\"（应用），默认为 \"menu\"。",
+            "type": "string",
+            "enum": [
+                "menu",
+                "app"
+            ],
+            "default": "menu"
+        },
+        "fetchNodeApi": {
+            "description": "用于获取菜单树或应用树数据的接口函数或 URL 字符串，必填项。",
+            "type": "function"
+        }
+    },
+    "required": [
+        "type",
+        "fetchNodeApi"
+    ],
+    "ignore": []
+}

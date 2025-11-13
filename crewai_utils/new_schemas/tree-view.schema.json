@@ -1,0 +1,74 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/tree-view.schema.json",
+    "title": "tree-view",
+    "description": "A Farris Component",
+    "type": "object",
+    "properties": {
+        "id": {
+            "description": "The unique identifier for tree-view",
+            "type": "string"
+        },
+        "type": {
+            "description": "The type string of tree-view",
+            "type": "string",
+            "default": "tree-view"
+        },
+        "appearance": {
+            "description": "用于自定义组件的 CSS 类名（class）和内联样式（style），以便进行视觉定制。",
+            "type": "object",
+            "properties": {
+                "class": {
+                    "type": "string"
+                },
+                "style": {
+                    "type": "string"
+                }
+            },
+            "default": {}
+        },
+        "binding": {
+            "description": "预留数据绑定配置对象，当前版本暂未启用具体绑定逻辑，保持默认空对象即可。",
+            "type": "object",
+            "default": {}
+        },
+        "disable": {
+            "type": "string",
+            "default": false
+        },
+        "editable": {
+            "description": "是否允许对树节点内容进行编辑。开启后可通过双击或特定操作修改节点文本。",
+            "type": "boolean",
+            "default": true
+        },
+        "placeholder": {
+            "description": "当树视图无数据时显示的占位提示文本。",
+            "type": "string",
+            "default": ""
+        },
+        "readonly": {
+            "description": "设为 true 时，禁止用户修改节点内容或选中状态，但允许浏览。",
+            "type": "boolean",
+            "default": false
+        },
+        "require": {
+            "description": "标记该树视图是否为必填项，在表单验证场景下使用。",
+            "type": "boolean",
+            "default": false
+        },
+        "tabindex": {
+            "description": "控制组件在页面 Tab 键导航中的顺序，-1 表示不可通过 Tab 聚焦。",
+            "type": "number",
+            "default": -1
+        },
+        "visible": {
+            "description": "控制组件是否可见。设为 false 时，组件从界面隐藏但仍存在于 DOM 中。",
+            "type": "boolean",
+            "default": true
+        }
+    },
+    "required": [
+        "id",
+        "type"
+    ]
+}

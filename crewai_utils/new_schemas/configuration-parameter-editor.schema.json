@@ -1,0 +1,31 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/configuration-parameter-editor.schema.json",
+    "title": "configuration-parameter-editor",
+    "description": "A Farris Component",
+    "type": "object",
+    "properties": {
+        "type": {
+            "description": "The type string of configuration-parameter-editor",
+            "type": "string",
+            "default": "configuration-parameter-editor"
+        },
+        "parameterDescriptors": {
+            "description": "定义需要配置的参数列表，每个参数通常包含名称、类型、默认值、校验规则等元信息。",
+            "type": "array",
+            "default": []
+        },
+        "formContextData": {
+            "description": "提供表单上下文数据，用于参数配置过程中的动态计算或条件渲染（如依赖其他字段的值）。",
+            "type": "object",
+            "default": {}
+        },
+        "beforeOpen": {
+            "description": "在配置对话框打开前执行的回调函数，可用于预加载数据、校验权限或修改参数描述符。",
+            "type": "function",
+            "default": null
+        }
+    },
+    "required": [],
+    "ignore": []
+}

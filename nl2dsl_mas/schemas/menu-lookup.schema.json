@@ -11,7 +11,7 @@
             "default": "menu-lookup"
         },
         "targetType": {
-            "description": "",
+            "description": "指定选择目标类型，可选值为 \"menu\"（菜单）或 \"app\"（应用），默认为 \"menu\"。",
             "type": "string",
             "enum": [
                 "menu",
@@ -20,7 +20,7 @@
             "default": "menu"
         },
         "fetchNodeApi": {
-            "description": "",
+            "description": "用于获取菜单树或应用树数据的接口函数或 URL 字符串，必填项。",
             "type": "function"
         }
     },

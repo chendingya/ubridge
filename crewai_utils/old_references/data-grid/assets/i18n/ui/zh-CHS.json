@@ -1,0 +1,118 @@
+{
+    "datagrid": {
+        "lineNumberTitle": "序号",
+        "emptyMessage": "暂无数据",
+        "pagination": {
+            "previousLabel": "上一页",
+            "nextLabel": "下一页",
+            "message": "共 <b>{1}</b> 条",
+            "pagelist": {
+                "firstText": "显示",
+                "lastText": "条"
+            }
+        },
+        "filter": {
+            "title": "筛选",
+            "reset": "重置",
+            "clear": "清空",
+            "clearAll": "清空所有条件",
+            "setting": "高级设置",
+            "nofilter": "[ 无 ]",
+            "checkAll": "全选",
+            "and": "并且",
+            "or": "或者",
+            "operators": {
+                "equal": "等于",
+                "notEqual": "不等于",
+                "greater": "大于",
+                "greaterOrEqual": "大于等于",
+                "less": "小于",
+                "lessOrEqual": "小于等于",
+                "contains": "包含",
+                "notContains": "不包含",
+                "like": "包含",
+                "notLike": "不包含",
+                "in": "属于",
+                "notIn": "不属于",
+                "empty": "为空",
+                "notEmpty": "不为空",
+                "null": "null",
+                "notNull": "不为null"
+            },
+            "more": "查看更多",
+            "ok": "确定",
+            "cancel": "取消",
+            "sevenDays": "七天",
+            "oneMonth": "一个月",
+            "threeMonths": "三个月",
+            "sixMonths": "半年"
+        },
+        "settings": {
+            "visible": "显示列",
+            "sortting": "列排序",
+            "title": "列配置",
+            "canchoose": "可选列",
+            "choosed": "已选列",
+            "asc": "升序",
+            "desc": "降序",
+            "cancelSort": "取消排序",
+            "ok": "确定",
+            "cancel": "取消",
+            "reset": "恢复默认",
+            "conciseMode": "简洁模式",
+            "advancedMode": "高级模式",
+            "formatSetting": "列格式",
+            "properties": "列属性",
+            "groupping": "分组",
+            "allColumns": "所有列",
+            "visibleColumns": "可见列",
+            "hiddenColumns": "隐藏列",
+            "searchPlaceholder": "请输入列名称",
+            "checkall": "全部显示/隐藏",
+            "headeralign": "表头对齐",
+            "dataalign": "数据对齐",
+            "alignLeft": "左对齐",
+            "alignCenter": "居中对齐",
+            "alignRight": "右对齐",
+            "summarytype": "汇总合计类型",
+            "summarytext": "汇总合计文本",
+            "summaryNone": "无",
+            "summarySum": "求和",
+            "summaryMax": "最大值",
+            "summaryMin": "最小值",
+            "summarCount": "计数",
+            "summaryAverage": "平均值",
+            "grouppingField": "分组字段",
+            "moreGrouppingFieldWarningMessage": "最多设置3个字段进行分组",
+            "grouppingSummary": "分组合计",
+            "addGrouppingFieldTip": "添加分组字段",
+            "removeGrouppingFieldTip": "移除分组字段",
+            "grouppingSummaryType": "分组合计类型",
+            "grouppingSummaryText": "分组合计文本",
+            "restoreDefaultSettingsText": "确认要恢复默认设置吗?",
+            "simple": {
+                "title": "显示列",
+                "tip": "选中的字段可展示到列表中，拖拽可调整在列表中的展示顺序。",
+                "count": "已显示 <span class='visible-cols-count'>{0}</span> 列"
+            }
+        },
+        "selectionData": {
+            "clearAll": "清空",
+            "tooltip": "点击显示已选记录列表",
+            "currentLenth": "已选择：<b>{0}</b> 条"
+        },
+        "groupRow": {
+            "tips": "拖动列到这儿可进行数据分组",
+            "removeColumn": "移除分组列",
+            "clearTip": "清除所有分组字段",
+            "clear": "清空"
+        },
+        "summary": {
+            "title": "当页合计"
+        },
+        "loadingMessage": "正在加载",
+        "commandColumn": {
+            "title": "操作"
+        }
+    }
+}

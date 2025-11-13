@@ -1,0 +1,94 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://farris-design.gitee.io/switch.schema.json",
+    "title": "switch",
+    "description": "A Farris Component",
+    "type": "object",
+    "properties": {
+        "id": {
+            "description": "The unique identifier for a switch",
+            "type": "string"
+        },
+        "type": {
+            "description": "The type string of switch component",
+            "type": "string",
+            "default": "switch"
+        },
+        "appearance": {
+            "description": "用于设置组件的自定义 CSS 类名与内联样式。",
+            "type": "object",
+            "properties": {
+                "class": {
+                    "type": "string"
+                },
+                "style": {
+                    "type": "string"
+                }
+            },
+            "default": {}
+        },
+        "binding": {
+            "description": "预留数据绑定配置项，用于连接表单或数据模型。",
+            "type": "object",
+            "default": {}
+        },
+        "disabled": {
+            "description": "是否禁用开关，禁用时用户无法操作且视觉置灰。",
+            "type": "boolean",
+            "default": false
+        },
+        "onBackground": {
+            "description": "开关处于“开启”状态时的背景色，接受 CSS 颜色值。",
+            "type": "string",
+            "default": ""
+        },
+        "offBackground": {
+            "description": "开关处于“关闭”状态时的背景色，接受 CSS 颜色值。",
+            "type": "string",
+            "default": ""
+        },
+        "onColor": {
+            "description": "开关“开启”状态时的文字颜色，接受 CSS 颜色值。",
+            "type": "string",
+            "default": ""
+        },
+        "offColor": {
+            "description": "开关“关闭”状态时的文字颜色，接受 CSS 颜色值。",
+            "type": "string",
+            "default": ""
+        },
+        "onLabel": {
+            "description": "开关“开启”状态时显示的自定义文字标签。",
+            "type": "string",
+            "default": ""
+        },
+        "offLabel": {
+            "description": "开关“关闭”状态时显示的自定义文字标签。",
+            "type": "string",
+            "default": ""
+        },
+        "readonly": {
+            "description": "是否只读，表现同 disabled，但语义上更强调“不可更改”而非“不可交互”。",
+            "type": "boolean",
+            "default": false
+        },
+        "size": {
+            "description": "开关尺寸，可选 small（小号）、medium（中号，默认）、large（大号）。",
+            "type": "enum",
+            "default": "medium"
+        },
+        "required": {
+            "description": "是否为必填项，影响表单验证逻辑，不影响视觉或交互。",
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "required": [
+        "type"
+    ],
+    "ignore": [
+        "id",
+        "appearance",
+        "binding"
+    ]
+}

@@ -15,7 +15,7 @@
             "default": "external-container"
         },
         "appearance": {
-            "description": "",
+            "description": "用于自定义组件的 CSS 类名和内联样式。",
             "type": "object",
             "properties": {
                 "class": {
@@ -29,7 +29,7 @@
             "default": {}
         },
         "visible": {
-            "description": "",
+            "description": "控制组件是否显示，默认为 true。",
             "type": "boolean",
             "default": true
         },
@@ -38,8 +38,8 @@
             "type": "string"
         },
         "externalComponent": {
-            "description": "The unique identifier for component",
-            "type": "ojbect",
+            "description": "外部组件的唯一标识对象，用于指定或传递被加载组件的元数据或实例信息。",
+            "type": "object",
             "default": {}
         }
     },

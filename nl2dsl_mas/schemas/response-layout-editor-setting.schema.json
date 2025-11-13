@@ -15,22 +15,22 @@
             "default": "response-layout-editor-setting"
         },
         "initialState": {
-            "description": "",
+            "description": "传入组件的初始状态对象，用于恢复或预设布局编辑器的原始数据结构。",
             "type": "object",
             "default": {}
         },
         "height": {
-            "description": "",
+            "description": "设置组件容器的高度，单位为像素，默认值为 0 表示自适应或未显式指定。",
             "type": "number",
             "default": 0
         },
         "width": {
-            "description": "",
+            "description": "设置组件容器的宽度，单位为像素，默认值为 0 表示自适应或未显式指定。",
             "type": "number",
             "default": 0
         },
-        "beforeOpen":{
-            "description": "",
+        "beforeOpen": {
+            "description": "在弹窗或编辑器打开前触发的校验函数，应返回一个符合 InitialState 类型的状态对象，可用于动态调整初始状态或阻止打开操作。",
             "type": "function"
         }
     },
