@@ -1,150 +1,103 @@
-# Number Spinner 数字输入框 (number-spinner)
-
-Number Spinner 数字输入框用于展示和录入数字类数据，支持格式化、精度控制、最大最小值限制等功能。
+# 数字微调器 (number-spinner)
 
 ## 属性说明
 
-**id** (`string`)  
-- 无默认值 / 非必填  
-- 说明：组件的唯一标识符。
+**id** (`string`)
+- 默认值：无
+- 说明：The unique identifier for a number spinner
 
-**type** (`string`)  
-- 默认值：`"number-spinner"`  
-- 必填  
-- 说明：组件类型字符串，固定为 `"number-spinner"`。
+**type** (`string`)
+- 默认值：`number-spinner`
+- 说明：The type string of number spinner component
 
-**appearance** (`object`)  
-- 默认值：`{}`  
-- 非必填  
-- 说明：外观相关配置。
-  - **class** (`string`)：自定义 CSS 类名。
-  - **style** (`string`)：内联样式字符串。
+**appearance** (`object`)
+- 默认值：`{}`
+- 说明：用于自定义组件外观的 CSS 类名与内联样式。
+  - **class** (`string`)
+    - 默认值：无
+    - 说明：(Schema 中无描述)
+  - **style** (`string`)
+    - 默认值：无
+    - 说明：(Schema 中无描述)
 
-**binding** (`object`)  
-- 默认值：`{}`  
-- 非必填  
-- 说明：数据绑定配置（具体结构由框架决定）。
+**binding** (`object`)
+- 默认值：`{}`
+- 说明：预留的数据绑定配置对象，用于框架内部数据流管理。
 
-**editable** (`boolean`)  
-- 默认值：`true`  
-- 非必填  
-- 说明：是否可编辑。设为 `false` 时禁止用户修改内容。
+**editable** (`boolean`)
+- 默认值：`true`
+- 说明：控制输入框是否允许用户编辑内容，默认为 true。
 
-**placeholder** (`string`)  
-- 默认值：`"请输入数字"`  
-- 非必填  
-- 说明：输入框为空时显示的提示文本。
+**placeholder** (`string`)
+- 默认值：`请输入数字`
+- 说明：输入框为空时显示的提示文本，默认为“请输入数字”。
 
-**readonly** (`boolean`)  
-- 默认值：`false`  
-- 非必填  
-- 说明：是否只读。设为 `true` 时用户不能修改值，但可聚焦和复制。
+**readonly** (`boolean`)
+- 默认值：`false`
+- 说明：设置为 true 时，用户不可修改输入内容，但可聚焦与复制。
 
-**disabled** (`boolean`)  
-- 默认值：`false`  
-- 非必填  
-- 说明：是否禁用。设为 `true` 时组件不可交互且通常显示为灰色。
+**disabled** (`boolean`)
+- 默认值：`false`
+- 说明：设置为 true 时，组件完全禁用，不可交互且视觉置灰。
 
-**required** (`boolean`)  
-- 默认值：`false`  
-- 非必填  
-- 说明：是否为必填项（主要用于表单验证）。
+**required** (`boolean`)
+- 默认值：`false`
+- 说明：标记为必填项，配合表单验证使用，不影响 UI 显示。
 
-**precision** (`number`)  
-- 默认值：`0`  
-- 非必填  
-- 说明：数值的小数位数精度。
+**precision** (`number`)
+- 默认值：`0`
+- 说明：数值保留的小数位数，默认为 0（整数）。
 
-**min** (`number`)  
-- 无默认值 / 非必填  
-- 说明：允许输入的最小值。
+**min** (`number`)
+- 默认值：无
+- 说明：允许输入的最小数值，超出将被限制或校验失败。
 
-**max** (`number`)  
-- 无默认值 / 非必填  
-- 说明：允许输入的最大值。
+**step** (`number`)
+- 默认值：`1`
+- 说明：点击微调按钮时的数值变化步长，默认为 1。
 
-**step** (`number`)  
-- 默认值：`1`  
-- 非必填  
-- 说明：每次增减的步长。
+**tabindex** (`number`)
+- 默认值：`-1`
+- 说明：控制组件在 Tab 键导航中的顺序，默认 -1 表示不参与导航。
 
-**tabindex** (`number`)  
-- 默认值：`-1`  
-- 非必填  
-- 说明：组件的 tabindex 属性，控制键盘焦点顺序。
+**textAlign** (`string`)
+- 默认值：`left`
+- 说明：输入框内文本的水平对齐方式，支持 left / middle / right，默认 left。
+- 可选值：`left` | `middle` | `right`
 
-**textAlign** (`string`)  
-- 默认值：`"left"`  
-- 可选值：`"left"` | `"middle"` | `"right"`  
-- 非必填  
-- 说明：输入框内文本的对齐方式。
+**nullable** (`boolean`)
+- 默认值：`false`
+- 说明：是否允许值为空（null 或 undefined），默认 false。
 
-**nullable** (`boolean`)  
-- 默认值：`false`  
-- 非必填  
-- 说明：是否允许值为空（null 或 undefined）。
+**max** (`number`)
+- 默认值：无
+- 说明：允许输入的最大数值，超出将被限制或校验失败。
 
-**showZero** (`boolean`)  
-- 默认值：`true`  
-- 非必填  
-- 说明：当值为 0 时是否显示（若为 `false`，0 值可能显示为空）。
+**onBlur** (`string`)
+- 默认值：`""`
+- 说明：输入框失去焦点时触发的回调函数名称或表达式。
 
-**useThousands** (`boolean`)  
-- 默认值：`true`  
-- 非必填  
-- 说明：是否启用千分位分隔符（如 1,000）。
+**onClickLinkLabel** (`string`)
+- 默认值：`""`
+- 说明：点击关联标签时触发的回调函数名称或表达式。
 
-**keyboard** (`boolean`)  
-- 默认值：`true`  
-- 非必填  
-- 说明：是否启用键盘操作（如方向键、Enter 等）。
+**showZero** (`boolean`)
+- 默认值：`true`
+- 说明：数值为 0 时是否显示“0”，默认 true；设为 false 则显示为空。
 
-**bigNumber** (`boolean`)  
-- 默认值：`false`  
-- 非必填  
-- 说明：是否启用大数支持（如处理超过 JavaScript 安全整数范围的数值）。
+**useThousands** (`boolean`)
+- 默认值：`true`
+- 说明：是否启用千分位分隔符（如 1,000），默认 true。
 
-**onBlur** (`string`)  
-- 默认值：`""`  
-- 非必填  
-- 说明：失焦事件的回调函数名称（由框架解析执行）。
+**keyboard** (`boolean`)
+- 默认值：`true`
+- 说明：是否启用键盘快捷键（如方向键、PageUp/Down）调整数值，默认 true。
 
-**onClickLinkLabel** (`string`)  
-- 默认值：`""`  
-- 非必填  
-- 说明：点击链接标签时的回调函数名称（用途需结合具体业务）。
-
-> ⚠️ 注意：参考文档中提到的 `showButton`、`groupSeparator`、`groupSize`、`prefix`、`suffix`、`decimalSeparator`、`formatter`、`parser` 等属性 **未在 JSON Schema 中定义**，因此不属于当前组件的标准属性，可能为旧版或扩展功能，不建议依赖。
-
-## 使用场景
-
-- **基本用法**：`demos/number-spinner/appearance.vue`
-- **禁用状态**：`demos/number-spinner/disabled.vue`
-- **只读模式**：`demos/number-spinner/readonly.vue`
-- **可编辑控制**：`demos/number-spinner/editable.vue`
-- **最大值与最小值限制**：`demos/number-spinner/max-min-value.vue`
-- **格式化显示**：`demos/number-spinner/format.vue`
-- **空值与零值处理**：`demos/number-spinner/zero-null.vue`
-
-## 示例与演示
-
-所有示例均通过 Vue 单文件组件实现，路径如下：
-- 基础样式：`{demos/number-spinner/appearance.vue}`
-- 禁用：`{demos/number-spinner/disabled.vue}`
-- 只读：`{demos/number-spinner/readonly.vue}`
-- 可编辑：`{demos/number-spinner/editable.vue}`
-- 最大最小值：`{demos/number-spinner/max-min-value.vue}`
-- 格式化：`{demos/number-spinner/format.vue}`
-- 零值与空值：`{demos/number-spinner/zero-null.vue}`
-
-## 事件
-
-- **onBlur**：输入框失去焦点时触发，值为回调函数名字符串。
-- **onClickLinkLabel**：点击关联链接标签时触发（具体行为由业务逻辑定义）。
+**bigNumber** (`boolean`)
+- 默认值：`false`
+- 说明：是否启用大数支持（如超过 Number.MAX_SAFE_INTEGER），默认 false。
 
 ## 技术规范
-
-- **Schema ID**: `https://farris-design.gitee.io/number-spinner.schema.json`
-- **必填字段**: `type`
-- **组件类型**: `object`
-- **忽略字段（非核心配置）**: `id`, `appearance`, `binding`, `visible`
+- Schema ID: https://farris-design.gitee.io/number-spinner.schema.json
+- 必填字段: ["type"]
+- 组件类型: object

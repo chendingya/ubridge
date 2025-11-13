@@ -16,19 +16,19 @@
 - 说明：(Schema 中无描述)
 
 **colspan** (`number`)
-- 无
+- 无默认值
 - 说明：(Schema 中无描述)
 
 **dataType** (`string`)
-- 无
+- 无默认值
 - 说明：(Schema 中无描述)
 
 **editor** (`object`)
-- 无
+- 无默认值
 - 说明：(Schema 中无描述)
 
 **field** (`string`)
-- 无
+- 无默认值
 - 说明：(Schema 中无描述)
 
 **filterable** (`boolean`)
@@ -36,7 +36,7 @@
 - 说明：(Schema 中无描述)
 
 **fixed** (`string`)
-- 无
+- 无默认值
 - 说明：(Schema 中无描述)
 - 可选值：`left` | `right`
 
@@ -51,7 +51,7 @@
 - 可选值：`left` | `center` | `right`
 
 **title** (`string`)
-- 无
+- 无默认值
 - 说明：(Schema 中无描述)
 
 **readonly** (`boolean`)
@@ -63,7 +63,7 @@
 - 说明：(Schema 中无描述)
 
 **rowspan** (`number`)
-- 无
+- 无默认值
 - 说明：(Schema 中无描述)
 
 **showTips** (`boolean`)
@@ -71,7 +71,7 @@
 - 说明：(Schema 中无描述)
 
 **sort** (`string`)
-- 无
+- 无默认值
 - 说明：(Schema 中无描述)
 - 可选值：`asc` | `desc` | `none`
 
@@ -80,11 +80,11 @@
 - 说明：(Schema 中无描述)
 
 **sortOrder** (`number`)
-- 无
+- 无默认值
 - 说明：(Schema 中无描述)
 
 **tipMode** (`string`)
-- 无
+- 无默认值
 - 说明：(Schema 中无描述)
 - 可选值：`allways` | `auto`
 
@@ -98,7 +98,7 @@
 - 说明：(Schema 中无描述)
 
 **width** (`number`)
-- 无
+- 无默认值
 - 说明：(Schema 中无描述)
 
 ## 技术规范

@@ -13,16 +13,15 @@
 
 **appearance** (`object`)  
 - 默认值：`{}`  
-- 无  
-- 说明：(Schema 中无描述)  
+- 说明：用于自定义组件外观，包含 CSS 类名和行内样式配置。  
 
   **class** (`string`)  
   - 无  
-  - 说明：(Schema 中无描述)  
+  - 说明：附加到组件根元素的自定义 CSS 类名，用于扩展或覆盖默认样式。  
 
   **style** (`string`)  
   - 无  
-  - 说明：(Schema 中无描述)  
+  - 说明：附加到组件根元素的行内样式字符串（如 "color: red; margin: 10px"），优先级高于 class。  
 
 **text** (`string`)  
 - 默认值：`"按钮"`  
@@ -42,7 +41,7 @@
 **onClick** (`string`)  
 - 默认值：`""`  
 - 无  
-- 说明：点击事件  
+- 说明：点击时触发的事件处理函数名称或表达式，通常绑定至父组件方法。  
 
 ## 技术规范
 - Schema ID: https://farris-design.gitee.io/section-toolbar-item.schema.json

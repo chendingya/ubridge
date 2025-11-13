@@ -1,95 +1,80 @@
-# Textarea 多行文本框 (textarea)
-
-Textarea 组件用于输入多行文本。
+# 文本域 (textarea)
 
 ## 属性说明
 
-**id** (`string`)  
-- 默认值：无  
-- 说明：组件的唯一标识符。
+**id** (`string`)
+- 默认值：无
+- 说明：The unique identifier for a textarea
 
-**type** (`string`)  
-- 默认值：`"textarea"`  
-- 说明：组件类型字符串，必须为 `"textarea"`。  
-- 必填字段。
+**type** (`string`)
+- 默认值：`"textarea"`
+- 说明：The type string of textarea component
+- 必填
 
-**appearance** (`object`)  
-- 默认值：`{}`  
-- 说明：外观相关配置。
-  - **class** (`string`)：自定义 CSS 类名。
-  - **style** (`string`)：内联样式字符串。
+**appearance** (`object`)
+- 默认值：`{}`
+- 说明：用于自定义组件的 CSS 类名与内联样式，支持外观定制。
+- 子属性：
+  - **class** (`string`)
+  - **style** (`string`)
 
-**binding** (`object`)  
-- 默认值：`{}`  
-- 说明：数据绑定相关配置（具体结构由运行时决定）。
+**binding** (`object`)
+- 默认值：`{}`
+- 说明：数据绑定配置对象，用于连接表单模型或外部状态。
 
-**disabled** (`boolean`)  
-- 默认值：`false`  
-- 说明：是否禁用组件。
+**disabled** (`boolean`)
+- 默认值：`false`
+- 说明：是否禁用文本框，禁用状态下不可编辑且呈灰色样式。
 
-**editable** (`boolean`)  
-- 默认值：`true`  
-- 说明：是否可编辑。
+**editable** (`boolean`)
+- 默认值：`true`
+- 说明：是否允许编辑内容（与readonly行为类似，但语义更广）。若为false，则用户无法修改内容。
 
-**placeholder** (`string`)  
-- 默认值：`""`  
-- 说明：输入框占位提示文字。
+**placeholder** (`string`)
+- 默认值：`""`
+- 说明：输入框无内容时显示的提示文字。
 
-**readonly** (`boolean`)  
-- 默认值：`false`  
-- 说明：是否只读。
+**readonly** (`boolean`)
+- 默认值：`false`
+- 说明：设置为只读模式，内容不可编辑但可选中复制。
 
-**required** (`boolean`)  
-- 默认值：`false`  
-- 说明：是否为必填项。
+**required** (`boolean`)
+- 默认值：`false`
+- 说明：标记为必填项，配合表单校验使用。
 
-**tabindex** (`number`)  
-- 默认值：`-1`  
-- 说明：组件的 tabindex 属性，控制焦点顺序。
+**tabindex** (`number`)
+- 默认值：`-1`
+- 说明：设置组件在 Tab 键导航中的顺序，-1 表示不参与导航。
 
-**visible** (`boolean`)  
-- 默认值：`true`  
-- 说明：是否可见。
+**visible** (`boolean`)
+- 默认值：`true`
+- 说明：控制组件是否显示，隐藏时不在页面渲染。
 
-**rows** (`number`)  
-- 默认值：无  
-- 说明：文本区域的可见行数。
+**rows** (`number`)
+- 默认值：无
+- 说明：设置文本区域默认可见的行数。
 
-**showCount** (`boolean`)  
-- 默认值：`false`  
-- 说明：是否显示字数统计。
+**showCount** (`boolean`)
+- 默认值：`false`
+- 说明：是否在输入框下方显示当前字符数/最大字符数。
 
-**maxLength** (`number`)  
-- 默认值：`0`  
-- 说明：最大允许输入字符数；设为 0 表示不限制。
+**maxLength** (`number`)
+- 默认值：`0`
+- 说明：限制用户可输入的最大字符数，0 表示无限制。
 
-**updateOn** (`string`)  
-- 默认值：`"blur"`  
-- 说明：值更新的触发时机，如 `"blur"`（失焦时）、`"input"`（输入时）等。
+**updateOn** (`string`)
+- 默认值：`"blur"`
+- 说明：控制值更新时机，可选 blur（失焦时）或 input（输入时）。
 
-**allowUnlimtedWhenEmpty** (`boolean`)  
-- 默认值：`true`  
-- 说明：当 maxLength 设置为 0 时，若开启此选项，则允许无限制输入。
+**allowUnlimtedWhenEmpty** (`boolean`)
+- 默认值：`true`
+- 说明：当 maxLength 为 0 时，若此属性为 true，则允许无限输入；否则仍受限制。
 
-**autoHeight** (`boolean`)  
-- 默认值：`false`  
-- 说明：是否自动撑开高度以适应内容。
-
-> 注意：参考文档中提到的 `autofocus`、`autocomplete`、`enableClear`、`minLength`、`modelValue`、`resizable`、`focusOnCreated` 和 `selectOnCreated` 等属性未在 JSON Schema 中定义，因此不属于当前规范支持的属性。
-
-## 使用场景
-
-- **基础用法**：提供一个多行文本输入区域。
-- **只读禁用**：通过设置 `readonly` 或 `disabled` 控制用户交互能力。
-
-## 示例与演示
-
-- 基础用法：`{demos/textarea/basic.vue}`
-- 只读禁用：`{demos/textarea/disabled.vue}`
+**autoHeight** (`boolean`)
+- 默认值：`false`
+- 说明：是否根据内容自动撑开文本框高度。
 
 ## 技术规范
-
-- Schema ID: `https://farris-design.gitee.io/switch.schema.json`
-- 必填字段: `type`
-- 组件类型: `object`
-- 忽略字段（非核心配置）: `id`, `appearance`, `binding`, `visible`
+- Schema ID: https://farris-design.gitee.io/switch.schema.json
+- 必填字段: `["type"]`
+- 组件类型: object

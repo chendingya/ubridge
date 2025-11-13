@@ -13,8 +13,7 @@
 
 **layout** (`object`)  
 - 默认值：`{}`  
-- 无  
-- 说明：(Schema 中无描述)  
+- 说明：定义响应式布局中各分割区域的配置数组，每个元素为一个区域对象，包含尺寸、最小尺寸、可拖拽等配置项。
 
 ## 技术规范
 - Schema ID: https://farris-design.gitee.io/response-layout-splitter.schema.json

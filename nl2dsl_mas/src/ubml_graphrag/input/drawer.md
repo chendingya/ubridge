@@ -1,67 +1,72 @@
-# Drawer 抽屉 (drawer)
+# 抽屉组件 (drawer)
 
 ## 属性说明
 
-**id** (`string`)  
-- 必填  
-- 说明：抽屉的唯一标识符。
+**id** (`string`)
+- 必填
+- 说明：The unique identifier for drawer
 
-**type** (`string`)  
-- 默认值：`drawer`  
-- 说明：组件类型字符串，固定为 `drawer`。
+**type** (`string`)
+- 默认值：`drawer`
+- 必填
+- 说明：The type string of drawer
 
-**visible** (`boolean`)  
-- 默认值：`true`  
-- 说明：控制抽屉是否可见。
+**appearance** (`object`)
+- 默认值：`{}`
+- 说明：用于设置抽屉的自定义样式类名与内联样式。
+- 子属性：
+  - **class** (`string`)  
+    - 无默认值  
+    - 说明：(Schema 中无描述)
+  - **style** (`string`)  
+    - 无默认值  
+    - 说明：(Schema 中无描述)
 
-**title** (`string`)  
-- 默认值：`"标题"`  
-- 说明：抽屉的标题文本。
+**visible** (`boolean`)
+- 默认值：`true`
+- 说明：控制抽屉是否可见，对应双向绑定值 modelValue。
 
-**position** (`string`)  
-- 默认值：`"right"`  
-- 说明：抽屉弹出的位置。
+**title** (`string`)
+- 默认值：`标题`
+- 说明：抽屉顶部显示的标题文本。
 
-**width** (`number`)  
-- 默认值：无  
-- 说明：抽屉的宽度（单位为像素）。
+**position** (`string`)
+- 默认值：`right`
+- 说明：抽屉弹出方向，可选值：left / right / top / bottom，默认从右侧弹出。
 
-**showMask** (`boolean`)  
-- 默认值：`true`  
-- 说明：是否显示遮罩层。
+**width** (`number`)
+- 无默认值
+- 说明：抽屉宽度，支持数值（像素）或字符串（如 '50%'）。
 
-**appearance** (`object`)  
-- 默认值：`{}`  
-- 说明：外观配置对象。
-  - **class** (`string`)：自定义 CSS 类名。
-  - **style** (`string`)：内联样式字符串。
+**showMask** (`boolean`)
+- 默认值：`true`
+- 说明：是否显示背景遮罩层，遮罩层用于阻止用户与底层内容交互。
 
-**toolbar** (`object`)  
-- 默认值：无  
-- 说明：工具栏配置。
-  - **id** (`string`)：工具栏唯一标识。
-  - **type** (`string`)：默认为 `"response-toolbar"`。
-  - **alignment** (`string`)：按钮对齐方式，默认为 `"right"`。
-  - **buttons** (`array`)：工具栏按钮项列表，默认为空数组。
-  - **appearance** (`object`)：
-    - **class** (`string`)：默认为 `"col-3"`，用于设置工具栏外观类。
-
-> 注意：参考文档中提到的 `allowClickMaskToClose`、`beforeClose`、`maskClass`、`backgroundColor`、`height`、`modelValue`、`showClose` 等属性在 JSON Schema 中未定义，因此不作为标准属性纳入。若需使用，请确认是否属于运行时扩展或框架特定实现。
-
-## 使用场景
-
-- **基本用法**：展示基础抽屉功能。
-- **打开位置**：支持从不同方向（如左侧、右侧）弹出抽屉。
-- **渲染在 DOM 内**：将抽屉挂载到指定容器而非 body 根节点。
-
-## 示例与演示
-
-- 基本用法：`{demos/drawer/basic.vue}`
-- 打开位置：`{demos/drawer/position.vue}`
-- 渲染在 DOM 内：`{demos/drawer/host.vue}`
+**toolbar** (`object`)
+- 无默认值
+- 说明：(Schema 中无描述)
+- 子属性：
+  - **appearance** (`object`)  
+    - 无默认值  
+    - 说明：工具栏的外观配置，包括自定义样式类。  
+    - 子属性：  
+      - **class** (`string`)  
+        - 默认值：`col-3`  
+        - 说明：(Schema 中无描述)
+  - **id** (`string`)  
+    - 无默认值  
+    - 说明：工具栏的唯一标识符，用于在组件树中定位或绑定事件。
+  - **type** (`string`)  
+    - 默认值：`response-toolbar`  
+    - 说明：工具栏类型标识符，固定为 'response-toolbar'，用于框架识别组件类型。
+  - **alignment** (`string`)  
+    - 默认值：`right`  
+    - 说明：The alignment of Response Toolbar Button.
+  - **buttons** (`array`)  
+    - 默认值：`[]`  
+    - 说明：The items of Response Toolbar.
 
 ## 技术规范
-
-- Schema ID: `https://farris-design.gitee.io/drawer.schema.json`
+- Schema ID: https://farris-design.gitee.io/drawer.schema.json
 - 必填字段: `id`, `type`, `contents`
-- 组件类型: `object`
+- 组件类型: object
