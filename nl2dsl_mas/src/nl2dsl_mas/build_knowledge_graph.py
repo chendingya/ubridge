@@ -212,12 +212,13 @@ def _template_based_fusion(schema_content: str, reference_content: str, componen
             lines.append(f"- **可选值**: {', '.join(f'`{v}`' for v in enum)}")
         lines.append("")
     
-    lines.extend([
-        "",
-        "## 📚 使用文档",
-        "",
-        reference_content,
-    ])
+    if reference_content:
+        lines.extend([
+            "",
+            "## 使用文档",
+            "",
+            reference_content,
+        ])
     
     return "\n".join(lines)
 
@@ -363,30 +364,18 @@ def schema_to_markdown(component_type: str, schema_data: Dict[str, Any]) -> str:
 
 
 def collect_ubml_samples(
-    schemas_dir: Path, 
-    references_dir: Path,
+    schemas_dir: Path,
     output_dir: Path,
     use_llm_fusion: bool = True
 ) -> List[Dict[str, Any]]:
-    """
-    收集并融合 UBML 组件文档。
-    
-    Args:
-        schemas_dir: Schema 文件目录
-        references_dir: Reference 文档目录
-        output_dir: 输出目录
-        use_llm_fusion: 是否使用 LLM 进行融合（默认 True）
-    
-    Returns:
-        组件记录列表
-    """
+    """将 UBML Schema 转换为 GraphRAG 输入文档。"""
     output_dir.mkdir(parents=True, exist_ok=True)
     samples: List[Dict[str, Any]] = []
 
     schema_files = sorted(schemas_dir.glob("*.schema.json"))
     total = len(schema_files)
     
-    print(f"  📊 Processing mode: {'LLM-based fusion' if use_llm_fusion else 'Template-based fusion'}")
+    print(f"  📊 Processing mode: {'LLM-based schema conversion' if use_llm_fusion else 'Schema-only conversion'}")
     print(f"  📁 Total schema files: {total}")
     print()
     
@@ -397,31 +386,12 @@ def collect_ubml_samples(
             schema_data = json.loads(schema_content)
             component_type = schema_file.stem.replace(".schema", "")
             
-            # 2. 查找对应的 Reference 文档
-            # 命名规范：组件 A 的 reference 在 references/A/index.md
-            reference_file = references_dir / component_type / "index.md"
-            reference_content = ""
-            
-            if reference_file.exists():
-                reference_content = reference_file.read_text(encoding="utf-8")
-                print(f"  [{idx}/{total}] 📖 Found reference: {component_type}/index.md")
-            else:
-                print(f"  [{idx}/{total}] ⚠️  No reference found for {component_type}, using schema only")
-            
-            # 3. 融合生成文档 - 始终尝试使用 LLM
-            has_ref = bool(reference_content)
+            # 2. 使用 Schema 生成文档
             if use_llm_fusion and OpenAI is not None:
-                if has_ref:
-                    print(f"  [{idx}/{total}] 🤖 Using LLM to fuse Schema + Reference: {component_type}")
-                else:
-                    print(f"  [{idx}/{total}] 🤖 Using LLM to convert Schema: {component_type}")
-                markdown = _call_llm_for_fusion(schema_content, reference_content, component_type, has_reference=has_ref)
-            elif reference_content:
-                print(f"  [{idx}/{total}] 📝 Using template fusion: {component_type}")
-                markdown = _template_based_fusion(schema_content, reference_content, component_type)
+                print(f"  [{idx}/{total}] 🤖 Using LLM to convert Schema: {component_type}")
+                markdown = _call_llm_for_fusion(schema_content, "", component_type, has_reference=False)
             else:
-                # LLM 不可用且无 Reference，使用原有方法
-                print(f"  [{idx}/{total}] 📋 Schema only (template): {component_type}")
+                print(f"  [{idx}/{total}] 📋 Schema only (no LLM): {component_type}")
                 markdown = schema_to_markdown(component_type, schema_data)
 
             # 4. 写入输出文件
@@ -432,8 +402,6 @@ def collect_ubml_samples(
             # 判断实际使用的融合方法
             if use_llm_fusion and OpenAI is not None:
                 fusion_method = "llm"
-            elif reference_content:
-                fusion_method = "template"
             else:
                 fusion_method = "schema_only"
                 
@@ -442,10 +410,8 @@ def collect_ubml_samples(
                     "kind": "fused",  # 标记为融合文档
                     "component": component_type,
                     "title": schema_data.get("title", component_type),
-                    "has_reference": reference_file.exists(),
                     "fusion_method": fusion_method,
                     "source_schema": str(Path("schemas") / schema_file.relative_to(schemas_dir)),
-                    "source_reference": str(Path("references") / component_type / "index.md") if reference_file.exists() else None,
                     "document": str(output_file.relative_to(output_dir.parent)),
                 }
             )
@@ -461,12 +427,10 @@ def collect_ubml_samples(
     
     # 统计融合方法
     llm_count = sum(1 for s in samples if s.get("fusion_method") == "llm")
-    template_count = sum(1 for s in samples if s.get("fusion_method") == "template")
     schema_only_count = sum(1 for s in samples if s.get("fusion_method") == "schema_only")
     
     print(f"\n📊 Fusion Statistics:")
     print(f"   - LLM fusion: {llm_count} components")
-    print(f"   - Template fusion: {template_count} components")
     print(f"   - Schema only: {schema_only_count} components")
     
     return samples
@@ -683,21 +647,20 @@ def main() -> None:
         # 检查是否启用 LLM 融合
         use_llm_fusion = os.environ.get("USE_LLM_FUSION", "true").lower() in ("true", "1", "yes")
         if not use_llm_fusion:
-            print("⚠️  LLM fusion disabled, using template-based fusion\n")
+            print("⚠️  LLM fusion disabled, using schema-only conversion\n")
 
         print("=" * 70)
-        print("📝 Step 1: Fusing Schema and Reference documents")
+        print("📝 Step 1: Converting Schema documents")
         print("=" * 70)
-        print("  Strategy: Schema + Reference → Single unified document per component")
+        print("  Strategy: Schema → Canonical document per component")
         print("  This approach:")
-        print("  ✓ Combines technical specs with usage examples")
-        print("  ✓ Eliminates duplicate information")
-        print("  ✓ Improves RAG retrieval quality")
+        print("  ✓ 保持 Schema 为唯一事实来源")
+        print("  ✓ 输出统一结构便于 GraphRAG 索引")
+        print("  ✓ 避免依赖外部参考文档")
         print()
         
         fused_records = collect_ubml_samples(
             schemas_dir=schemas_dir,
-            references_dir=project_root / "references",
             output_dir=docs_dir,
             use_llm_fusion=use_llm_fusion
         )

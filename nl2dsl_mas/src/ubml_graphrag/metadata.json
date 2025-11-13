@@ -3,550 +3,440 @@
     "kind": "fused",
     "component": "button-edit",
     "title": "button-edit",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\button-edit.schema.json",
-    "source_reference": "references\\button-edit\\index.md",
     "document": "input\\button-edit.md"
   },
   {
     "kind": "fused",
     "component": "button",
     "title": "button",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\button.schema.json",
-    "source_reference": "references\\button\\index.md",
     "document": "input\\button.md"
   },
   {
     "kind": "fused",
     "component": "check-group",
     "title": "check-group",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\check-group.schema.json",
-    "source_reference": null,
     "document": "input\\check-group.md"
   },
   {
     "kind": "fused",
     "component": "checkbox",
     "title": "check-box",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\checkbox.schema.json",
-    "source_reference": "references\\checkbox\\index.md",
     "document": "input\\checkbox.md"
   },
   {
     "kind": "fused",
     "component": "code-editor",
     "title": "code-editor",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\code-editor.schema.json",
-    "source_reference": null,
     "document": "input\\code-editor.md"
   },
   {
     "kind": "fused",
     "component": "combo-list",
     "title": "combo-list",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\combo-list.schema.json",
-    "source_reference": "references\\combo-list\\index.md",
     "document": "input\\combo-list.md"
   },
   {
     "kind": "fused",
     "component": "combo-tree",
     "title": "combo-tree",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\combo-tree.schema.json",
-    "source_reference": "references\\combo-tree\\index.md",
     "document": "input\\combo-tree.md"
   },
   {
     "kind": "fused",
     "component": "component",
     "title": "component",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\component.schema.json",
-    "source_reference": null,
     "document": "input\\component.md"
   },
   {
     "kind": "fused",
     "component": "configuration-parameter-editor",
     "title": "configuration-parameter-editor",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\configuration-parameter-editor.schema.json",
-    "source_reference": null,
     "document": "input\\configuration-parameter-editor.md"
   },
   {
     "kind": "fused",
     "component": "data-grid-column",
     "title": "data-grid-column",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\data-grid-column.schema.json",
-    "source_reference": null,
     "document": "input\\data-grid-column.md"
   },
   {
     "kind": "fused",
     "component": "data-grid",
     "title": "data-grid",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\data-grid.schema.json",
-    "source_reference": "references\\data-grid\\index.md",
     "document": "input\\data-grid.md"
   },
   {
     "kind": "fused",
     "component": "date-picker",
     "title": "date-picker",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\date-picker.schema.json",
-    "source_reference": "references\\date-picker\\index.md",
     "document": "input\\date-picker.md"
   },
   {
     "kind": "fused",
     "component": "drag-drop-rules",
     "title": "Dragging Rules",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\drag-drop-rules.schema.json",
-    "source_reference": null,
     "document": "input\\drag-drop-rules.md"
   },
   {
     "kind": "fused",
     "component": "drawer",
     "title": "drawer",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\drawer.schema.json",
-    "source_reference": "references\\drawer\\index.md",
     "document": "input\\drawer.md"
   },
   {
     "kind": "fused",
     "component": "events-editor",
     "title": "events-editor",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\events-editor.schema.json",
-    "source_reference": null,
     "document": "input\\events-editor.md"
   },
   {
     "kind": "fused",
     "component": "expression-editor",
     "title": "expression-editor",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\expression-editor.schema.json",
-    "source_reference": null,
     "document": "input\\expression-editor.md"
   },
   {
     "kind": "fused",
     "component": "external-container",
     "title": "external-container",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\external-container.schema.json",
-    "source_reference": null,
     "document": "input\\external-container.md"
   },
   {
     "kind": "fused",
     "component": "field-selector",
     "title": "field-selector",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\field-selector.schema.json",
-    "source_reference": "references\\field-selector\\index.md",
     "document": "input\\field-selector.md"
   },
   {
     "kind": "fused",
     "component": "fieldset",
     "title": "fieldset",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\fieldset.schema.json",
-    "source_reference": null,
     "document": "input\\fieldset.md"
   },
   {
     "kind": "fused",
     "component": "filter-bar-config",
     "title": "filter-bar-config",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\filter-bar-config.schema.json",
-    "source_reference": null,
     "document": "input\\filter-bar-config.md"
   },
   {
     "kind": "fused",
     "component": "filter-bar",
     "title": "filter-bar",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\filter-bar.schema.json",
-    "source_reference": "references\\filter-bar\\index.md",
     "document": "input\\filter-bar.md"
   },
   {
     "kind": "fused",
     "component": "form-group",
     "title": "form-group",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\form-group.schema.json",
-    "source_reference": null,
     "document": "input\\form-group.md"
   },
   {
     "kind": "fused",
     "component": "html-template",
     "title": "html-template",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\html-template.schema.json",
-    "source_reference": null,
     "document": "input\\html-template.md"
   },
   {
     "kind": "fused",
     "component": "input-group",
     "title": "input-group",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\input-group.schema.json",
-    "source_reference": "references\\input-group\\index.md",
     "document": "input\\input-group.md"
   },
   {
     "kind": "fused",
     "component": "item-collection-editor",
     "title": "item-collection-editor",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\item-collection-editor.schema.json",
-    "source_reference": null,
     "document": "input\\item-collection-editor.md"
   },
   {
     "kind": "fused",
     "component": "list-nav",
     "title": "list-nav",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\list-nav.schema.json",
-    "source_reference": "references\\list-nav\\index.md",
     "document": "input\\list-nav.md"
   },
   {
     "kind": "fused",
     "component": "list-view",
     "title": "list-view",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\list-view.schema.json",
-    "source_reference": "references\\list-view\\index.md",
     "document": "input\\list-view.md"
   },
   {
     "kind": "fused",
     "component": "lookup",
     "title": "lookup",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\lookup.schema.json",
-    "source_reference": "references\\lookup\\index.md",
     "document": "input\\lookup.md"
   },
   {
     "kind": "fused",
     "component": "menu-lookup",
     "title": "menu-lookup",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\menu-lookup.schema.json",
-    "source_reference": null,
     "document": "input\\menu-lookup.md"
   },
   {
     "kind": "fused",
     "component": "number-range",
     "title": "number-range",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\number-range.schema.json",
-    "source_reference": "references\\number-range\\index.md",
     "document": "input\\number-range.md"
   },
   {
     "kind": "fused",
     "component": "number-spinner",
     "title": "number-spinner",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\number-spinner.schema.json",
-    "source_reference": "references\\number-spinner\\index.md",
     "document": "input\\number-spinner.md"
   },
   {
     "kind": "fused",
     "component": "page-header",
     "title": "page-header",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\page-header.schema.json",
-    "source_reference": "references\\page-header\\index.md",
     "document": "input\\page-header.md"
   },
   {
     "kind": "fused",
     "component": "property-editor",
     "title": "property-editor",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\property-editor.schema.json",
-    "source_reference": null,
     "document": "input\\property-editor.md"
   },
   {
     "kind": "fused",
     "component": "query-solution-config",
     "title": "query-solution-config",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\query-solution-config.schema.json",
-    "source_reference": null,
     "document": "input\\query-solution-config.md"
   },
   {
     "kind": "fused",
     "component": "query-solution",
     "title": "query-solution",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\query-solution.schema.json",
-    "source_reference": "references\\query-solution\\index.md",
     "document": "input\\query-solution.md"
   },
   {
     "kind": "fused",
     "component": "radio-group",
     "title": "radio-group",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\radio-group.schema.json",
-    "source_reference": "references\\radio-group\\index.md",
     "document": "input\\radio-group.md"
   },
   {
     "kind": "fused",
     "component": "response-form-layout-setting",
     "title": "response-form-layout-setting",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\response-form-layout-setting.schema.json",
-    "source_reference": null,
     "document": "input\\response-form-layout-setting.md"
   },
   {
     "kind": "fused",
     "component": "response-form",
     "title": "response-form",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\response-form.schema.json",
-    "source_reference": null,
     "document": "input\\response-form.md"
   },
   {
     "kind": "fused",
     "component": "response-layout-editor-setting",
     "title": "response-layout-editor-setting",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\response-layout-editor-setting.schema.json",
-    "source_reference": null,
     "document": "input\\response-layout-editor-setting.md"
   },
   {
     "kind": "fused",
     "component": "response-layout-splitter",
     "title": "response-layout-splitter",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\response-layout-splitter.schema.json",
-    "source_reference": null,
     "document": "input\\response-layout-splitter.md"
   },
   {
     "kind": "fused",
     "component": "response-toolbar-item",
     "title": "response-toolbar-item",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\response-toolbar-item.schema.json",
-    "source_reference": null,
     "document": "input\\response-toolbar-item.md"
   },
   {
     "kind": "fused",
     "component": "response-toolbar",
     "title": "response-toolbar",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\response-toolbar.schema.json",
-    "source_reference": "references\\response-toolbar\\index.md",
     "document": "input\\response-toolbar.md"
   },
   {
     "kind": "fused",
     "component": "schema-editor",
     "title": "schema-editor",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\schema-editor.schema.json",
-    "source_reference": null,
     "document": "input\\schema-editor.md"
   },
   {
     "kind": "fused",
     "component": "section-toolbar-item",
     "title": "section-toolbar-item",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\section-toolbar-item.schema.json",
-    "source_reference": null,
     "document": "input\\section-toolbar-item.md"
   },
   {
     "kind": "fused",
     "component": "section",
     "title": "section",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\section.schema.json",
-    "source_reference": "references\\section\\index.md",
     "document": "input\\section.md"
   },
   {
     "kind": "fused",
     "component": "splitter-pane",
     "title": "splitter-pane",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\splitter-pane.schema.json",
-    "source_reference": null,
     "document": "input\\splitter-pane.md"
   },
   {
     "kind": "fused",
     "component": "switch",
     "title": "switch",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\switch.schema.json",
-    "source_reference": "references\\switch\\index.md",
     "document": "input\\switch.md"
   },
   {
     "kind": "fused",
     "component": "tab-page",
     "title": "tab-page",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\tab-page.schema.json",
-    "source_reference": null,
     "document": "input\\tab-page.md"
   },
   {
     "kind": "fused",
     "component": "tab-toolbar-item",
     "title": "tab-toolbar-item",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\tab-toolbar-item.schema.json",
-    "source_reference": null,
     "document": "input\\tab-toolbar-item.md"
   },
   {
     "kind": "fused",
     "component": "tabs",
     "title": "tabs",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\tabs.schema.json",
-    "source_reference": "references\\tabs\\index.md",
     "document": "input\\tabs.md"
   },
   {
     "kind": "fused",
     "component": "textarea",
     "title": "textarea",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\textarea.schema.json",
-    "source_reference": "references\\textarea\\index.md",
     "document": "input\\textarea.md"
   },
   {
     "kind": "fused",
     "component": "time-picker",
     "title": "time-picker",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\time-picker.schema.json",
-    "source_reference": "references\\time-picker\\index.md",
     "document": "input\\time-picker.md"
   },
   {
     "kind": "fused",
     "component": "tree-grid-column",
     "title": "tree-grid-column",
-    "has_reference": false,
     "fusion_method": "llm",
     "source_schema": "schemas\\tree-grid-column.schema.json",
-    "source_reference": null,
     "document": "input\\tree-grid-column.md"
   },
   {
     "kind": "fused",
     "component": "tree-grid",
     "title": "tree-grid",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\tree-grid.schema.json",
-    "source_reference": "references\\tree-grid\\index.md",
     "document": "input\\tree-grid.md"
   },
   {
     "kind": "fused",
     "component": "tree-view",
     "title": "tree-view",
-    "has_reference": true,
     "fusion_method": "llm",
     "source_schema": "schemas\\tree-view.schema.json",
-    "source_reference": "references\\tree-view\\index.md",
     "document": "input\\tree-view.md"
   }
 ]
