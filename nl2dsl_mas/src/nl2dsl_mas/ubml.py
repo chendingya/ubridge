@@ -15,6 +15,18 @@ from jsonschema import Draft202012Validator, ValidationError
 
 from mcp.server.fastmcp import FastMCP
 
+# GraphRAG 集成
+try:
+	from nl2dsl_mas.graphrag_wrapper import (
+		ensure_graphrag_initialized,
+		run_graphrag_query,
+		build_graphrag_index,
+		get_index_stats,
+	)
+	GRAPHRAG_AVAILABLE = True
+except ImportError:
+	GRAPHRAG_AVAILABLE = False
+
 
 # Instantiate FastMCP server
 mcp = FastMCP(name="UBML MCP Server")
@@ -254,6 +266,85 @@ def prompt_list_schemas() -> str:
 		"List available UBML schemas by calling the resource 'schema://list'.\n"
 		"Then read specific schema content using resource 'schema://{filename}'."
 	)
+
+
+# ---------- GraphRAG Tools ----------
+if GRAPHRAG_AVAILABLE:
+	
+	@mcp.tool()
+	def search_ubml_local(query: str, top_k: int = 5) -> str:
+		"""使用向量检索搜索 UBML 组件文档（Local Search）
+		
+		Args:
+			query: 查询问题，例如 "button 组件的 disabled 属性"
+			top_k: 返回结果数量（默认 5）
+			
+		Returns:
+			JSON 字符串，包含查询结果和状态信息
+		"""
+		result = run_graphrag_query(query, method="local", top_k=top_k)
+		return json.dumps(result, ensure_ascii=False, indent=2)
+	
+	
+	@mcp.tool()
+	def search_ubml_global(query: str) -> str:
+		"""使用知识图谱搜索 UBML 组件文档（Global Search）
+		
+		Args:
+			query: 查询问题，例如 "UBML 的核心组件有哪些类别"
+			
+		Returns:
+			JSON 字符串，包含查询结果和状态信息
+		"""
+		result = run_graphrag_query(query, method="global")
+		return json.dumps(result, ensure_ascii=False, indent=2)
+	
+	
+	@mcp.tool()
+	def get_knowledge_base_status() -> str:
+		"""获取 GraphRAG 知识库状态
+		
+		Returns:
+			JSON 字符串，包含索引状态、统计信息等
+		"""
+		status = ensure_graphrag_initialized()
+		stats = get_index_stats()
+		result = {**status, **stats}
+		return json.dumps(result, ensure_ascii=False, indent=2)
+	
+	
+	@mcp.tool()
+	def build_knowledge_base() -> str:
+		"""构建或重建 GraphRAG 知识库索引
+		
+		注意：此操作可能需要 10-20 分钟
+		
+		Returns:
+			JSON 字符串，包含构建结果
+		"""
+		result = build_graphrag_index()
+		return json.dumps(result, ensure_ascii=False, indent=2)
+	
+	
+	@mcp.resource("ubml://knowledge-base/status")
+	def resource_kb_status() -> str:
+		"""GraphRAG 知识库状态资源"""
+		return get_knowledge_base_status()
+	
+	
+	@mcp.prompt(title="Search UBML Components")
+	def prompt_search_ubml() -> str:
+		return (
+			"Search UBML component documentation using GraphRAG:\n\n"
+			"1. For specific questions about component properties:\n"
+			"   Use search_ubml_local(query='your question')\n"
+			"   Example: 'button 组件的 disabled 属性'\n\n"
+			"2. For broad questions about component architecture:\n"
+			"   Use search_ubml_global(query='your question')\n"
+			"   Example: 'UBML 的核心组件有哪些类别'\n\n"
+			"3. Check knowledge base status:\n"
+			"   Use get_knowledge_base_status()"
+		)
 
 
 # ---------- Resources: Prompts directory access ----------

@@ -2,5 +2,7 @@
     "schemas_directory": "schemas",
     "references_directory": "references",
     "prompts_directory": "prompts",
-    "description": "UBML MCP Server configuration for schemas, references and prompts access"
+    "graphrag_enabled": true,
+    "graphrag_root": "src/ubml_graphrag",
+    "description": "UBML MCP Server configuration for schemas, references, prompts and GraphRAG access"
 }

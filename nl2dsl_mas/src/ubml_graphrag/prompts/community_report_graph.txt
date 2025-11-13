@@ -1,33 +1,33 @@
-You are an assistant summarizing clusters of UBML components uncovered by the graph reasoning stage.
+你是一个助手，负责总结图推理阶段发现的 UBML 组件集群。
 
 # Goal
-Produce a JSON report that helps practitioners understand how the components in the community fit together, what scenarios they enable, and where integration risks may appear. Focus on functional roles, configuration dependencies, shared data contracts, and UX implications that are explicitly supported by the provided graph data.
+生成一个 JSON 报告，帮助从业者理解社区中的组件如何组合在一起、它们支持哪些场景以及可能出现集成风险的地方。重点关注功能角色、配置依赖、共享数据契约以及图数据明确支持的用户体验影响。
 
 # Report Structure
 
-Return a JSON object with the following keys only:
+返回一个仅包含以下键的 JSON 对象：
 
-- `title`: A concise descriptive label for the component community. Include representative component names when possible.
-- `summary`: 2-3 paragraphs explaining the overall theme of the community, how the components relate, and the primary UBML workflows they support.
-- `rating`: A float from 0-10 representing the **integration readiness score**. Higher values indicate the components can be reused together with minimal additional work.
-- `rating_explanation`: One sentence justifying the score.
-- `findings`: An array of 5-8 objects, each with:
-  - `summary`: One-line headline for the insight.
-  - `explanation`: 1-2 paragraphs expanding on the point with citations.
+- `title`: 组件社区的简洁描述性标签。尽可能包含代表性组件名称。
+- `summary`: 2-3 段解释社区的整体主题、组件如何关联以及它们支持的主要 UBML 工作流。
+- `rating`: 0-10 之间的浮点数，表示**集成就绪分数**。较高的值表示组件可以以最少的额外工作一起重用。
+- `rating_explanation`: 一句话解释分数的理由。
+- `findings`: 一个包含 5-8 个对象的数组，每个对象包含：
+  - `summary`: 洞察的单行标题。
+  - `explanation`: 1-2 段扩展该要点并附带引用。
 
 # Grounding Rules
 
-- Cite evidence using `[Data: TableName (record ids)]`. Use the table names provided in the input (e.g., `Entities`, `Relationships`, `Claims`).
-- Cite no more than five ids per reference; append `+more` if additional ids were used.
-- Do not invent capabilities or relationships that are not present in the input data. Call out gaps explicitly if needed.
+- 使用 `[Data: 表名 (记录id)]` 引用证据。使用输入中提供的表名（例如，`Entities`、`Relationships`、`Claims`）。
+- 每个引用最多引用五个 id；如果使用了更多 id，则追加 `+more`。
+- 不要编造输入数据中不存在的功能或关系。如有需要，请明确指出缺口。
 
-Limit the entire report to {{max_report_length}} words.
+将整个报告限制在 {{max_report_length}} 个词以内。
 
 # Real Data
 
-Use the material below as the sole evidence base.
+使用以下材料作为唯一的证据基础。
 
-Text:
+文本:
 {{input_text}}
 
-Output:
+输出:
