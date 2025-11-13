@@ -1,38 +1,38 @@
 {
-    "total_runtime": 497.06813383102417,
+    "total_runtime": 434.81690549850464,
     "num_documents": 55,
     "update_documents": 0,
     "input_load_time": 0,
     "workflows": {
         "load_input_documents": {
-            "overall": 0.3419620990753174
+            "overall": 0.1301717758178711
         },
         "create_base_text_units": {
-            "overall": 0.4101676940917969
+            "overall": 0.16406726837158203
         },
         "create_final_documents": {
-            "overall": 0.12454867362976074
+            "overall": 0.07671165466308594
         },
         "extract_graph": {
-            "overall": 429.0863790512085
+            "overall": 387.93555307388306
         },
         "finalize_graph": {
-            "overall": 0.0719759464263916
+            "overall": 0.0499110221862793
         },
         "extract_covariates": {
-            "overall": 0.0
+            "overall": 0.000997304916381836
         },
         "create_communities": {
-            "overall": 0.07468056678771973
+            "overall": 0.05472898483276367
         },
         "create_final_text_units": {
-            "overall": 0.056296586990356445
+            "overall": 0.049828290939331055
         },
         "create_community_reports": {
-            "overall": 53.55612134933472
+            "overall": 34.18488168716431
         },
         "generate_text_embeddings": {
-            "overall": 13.334973573684692
+            "overall": 12.155643939971924
         }
     }
 }
