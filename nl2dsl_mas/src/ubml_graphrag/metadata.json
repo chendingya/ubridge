@@ -24,7 +24,7 @@
     "component": "check-group",
     "title": "check-group",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\check-group.schema.json",
     "source_reference": null,
     "document": "input\\check-group.md"
@@ -44,7 +44,7 @@
     "component": "code-editor",
     "title": "code-editor",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\code-editor.schema.json",
     "source_reference": null,
     "document": "input\\code-editor.md"
@@ -74,7 +74,7 @@
     "component": "component",
     "title": "component",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\component.schema.json",
     "source_reference": null,
     "document": "input\\component.md"
@@ -84,7 +84,7 @@
     "component": "configuration-parameter-editor",
     "title": "configuration-parameter-editor",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\configuration-parameter-editor.schema.json",
     "source_reference": null,
     "document": "input\\configuration-parameter-editor.md"
@@ -94,7 +94,7 @@
     "component": "data-grid-column",
     "title": "data-grid-column",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\data-grid-column.schema.json",
     "source_reference": null,
     "document": "input\\data-grid-column.md"
@@ -124,7 +124,7 @@
     "component": "drag-drop-rules",
     "title": "Dragging Rules",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\drag-drop-rules.schema.json",
     "source_reference": null,
     "document": "input\\drag-drop-rules.md"
@@ -144,7 +144,7 @@
     "component": "events-editor",
     "title": "events-editor",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\events-editor.schema.json",
     "source_reference": null,
     "document": "input\\events-editor.md"
@@ -154,7 +154,7 @@
     "component": "expression-editor",
     "title": "expression-editor",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\expression-editor.schema.json",
     "source_reference": null,
     "document": "input\\expression-editor.md"
@@ -164,7 +164,7 @@
     "component": "external-container",
     "title": "external-container",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\external-container.schema.json",
     "source_reference": null,
     "document": "input\\external-container.md"
@@ -184,7 +184,7 @@
     "component": "fieldset",
     "title": "fieldset",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\fieldset.schema.json",
     "source_reference": null,
     "document": "input\\fieldset.md"
@@ -194,7 +194,7 @@
     "component": "filter-bar-config",
     "title": "filter-bar-config",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\filter-bar-config.schema.json",
     "source_reference": null,
     "document": "input\\filter-bar-config.md"
@@ -214,7 +214,7 @@
     "component": "form-group",
     "title": "form-group",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\form-group.schema.json",
     "source_reference": null,
     "document": "input\\form-group.md"
@@ -224,7 +224,7 @@
     "component": "html-template",
     "title": "html-template",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\html-template.schema.json",
     "source_reference": null,
     "document": "input\\html-template.md"
@@ -244,7 +244,7 @@
     "component": "item-collection-editor",
     "title": "item-collection-editor",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\item-collection-editor.schema.json",
     "source_reference": null,
     "document": "input\\item-collection-editor.md"
@@ -284,7 +284,7 @@
     "component": "menu-lookup",
     "title": "menu-lookup",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\menu-lookup.schema.json",
     "source_reference": null,
     "document": "input\\menu-lookup.md"
@@ -324,7 +324,7 @@
     "component": "property-editor",
     "title": "property-editor",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\property-editor.schema.json",
     "source_reference": null,
     "document": "input\\property-editor.md"
@@ -334,7 +334,7 @@
     "component": "query-solution-config",
     "title": "query-solution-config",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\query-solution-config.schema.json",
     "source_reference": null,
     "document": "input\\query-solution-config.md"
@@ -364,7 +364,7 @@
     "component": "response-form-layout-setting",
     "title": "response-form-layout-setting",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\response-form-layout-setting.schema.json",
     "source_reference": null,
     "document": "input\\response-form-layout-setting.md"
@@ -374,7 +374,7 @@
     "component": "response-form",
     "title": "response-form",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\response-form.schema.json",
     "source_reference": null,
     "document": "input\\response-form.md"
@@ -384,7 +384,7 @@
     "component": "response-layout-editor-setting",
     "title": "response-layout-editor-setting",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\response-layout-editor-setting.schema.json",
     "source_reference": null,
     "document": "input\\response-layout-editor-setting.md"
@@ -394,7 +394,7 @@
     "component": "response-layout-splitter",
     "title": "response-layout-splitter",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\response-layout-splitter.schema.json",
     "source_reference": null,
     "document": "input\\response-layout-splitter.md"
@@ -404,7 +404,7 @@
     "component": "response-toolbar-item",
     "title": "response-toolbar-item",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\response-toolbar-item.schema.json",
     "source_reference": null,
     "document": "input\\response-toolbar-item.md"
@@ -424,7 +424,7 @@
     "component": "schema-editor",
     "title": "schema-editor",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\schema-editor.schema.json",
     "source_reference": null,
     "document": "input\\schema-editor.md"
@@ -434,7 +434,7 @@
     "component": "section-toolbar-item",
     "title": "section-toolbar-item",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\section-toolbar-item.schema.json",
     "source_reference": null,
     "document": "input\\section-toolbar-item.md"
@@ -454,7 +454,7 @@
     "component": "splitter-pane",
     "title": "splitter-pane",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\splitter-pane.schema.json",
     "source_reference": null,
     "document": "input\\splitter-pane.md"
@@ -474,7 +474,7 @@
     "component": "tab-page",
     "title": "tab-page",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\tab-page.schema.json",
     "source_reference": null,
     "document": "input\\tab-page.md"
@@ -484,7 +484,7 @@
     "component": "tab-toolbar-item",
     "title": "tab-toolbar-item",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\tab-toolbar-item.schema.json",
     "source_reference": null,
     "document": "input\\tab-toolbar-item.md"
@@ -524,7 +524,7 @@
     "component": "tree-grid-column",
     "title": "tree-grid-column",
     "has_reference": false,
-    "fusion_method": "schema_only",
+    "fusion_method": "llm",
     "source_schema": "schemas\\tree-grid-column.schema.json",
     "source_reference": null,
     "document": "input\\tree-grid-column.md"

@@ -1,35 +1,25 @@
-# 组件：html-template (html-template)
-
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/html-template.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
-
-## 概述
-A Farris Component
-
-## 必需字段
-- `id`
-- `type`
+# HTML 模板组件 (html-template)
 
 ## 属性说明
-### id
-- 类型: `string`
-- 是否必填: 是
-- 描述: The unique identifier for a html-template
 
-### type
-- 类型: `string`
-- 是否必填: 是
-- 描述: The type string of html-template
-- 默认值: `"html-template"`
+**id** (`string`)  
+- 必填  
+- 说明：The unique identifier for a html-template  
 
-### html
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+**type** (`string`)  
+- 默认值：`"html-template"`  
+- 必填  
+- 说明：The type string of html-template  
 
-### renderFunction
-- 类型: `function`
-- 是否必填: 否
-- 描述: 无描述
+**html** (`string`)  
+- 默认值：`""`  
+- 说明：(Schema 中无描述)  
+
+**renderFunction** (`function`)  
+- 默认值：`null`  
+- 说明：(Schema 中无描述)  
+
+## 技术规范
+- Schema ID: https://farris-design.gitee.io/html-template.schema.json
+- 必填字段: `id`, `type`
+- 组件类型: object

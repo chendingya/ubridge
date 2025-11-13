@@ -1,30 +1,22 @@
-# 组件：events-editor (events-editor)
-
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/events-editor.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
-
-## 概述
-A Farris Component
-
-## 必需字段
-- `id`
-- `type`
+# 事件编辑器 (events-editor)
 
 ## 属性说明
-### id
-- 类型: `string`
-- 是否必填: 是
-- 描述: The unique identifier for events-editor
 
-### type
-- 类型: `events`
-- 是否必填: 是
-- 描述: The type events of events-editor
-- 默认值: `"events-editor"`
+**id** (`string`)  
+- 必填  
+- 说明：The unique identifier for events-editor  
 
-### initialData
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `{}`
+**type** (`events`)  
+- 默认值：`events-editor`  
+- 必填  
+- 说明：The type events of events-editor  
+
+**initialData** (`object`)  
+- 默认值：`{}`  
+- 无  
+- 说明：(Schema 中无描述)  
+
+## 技术规范
+- Schema ID: https://farris-design.gitee.io/events-editor.schema.json
+- 必填字段: `id`, `type`
+- 组件类型: object

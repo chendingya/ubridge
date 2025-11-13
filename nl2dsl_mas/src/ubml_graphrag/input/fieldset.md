@@ -1,42 +1,33 @@
-# 组件：fieldset (fieldset)
-
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/fieldset.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
-
-## 概述
-A Farris Container Component
-
-## 必需字段
-- `contents`
-- `id`
-- `type`
+# Fieldset (fieldset)
 
 ## 属性说明
-### id
-- 类型: `string`
-- 是否必填: 是
-- 描述: The unique identifier for a fieldset
 
-### type
-- 类型: `string`
-- 是否必填: 是
-- 描述: The type string of fieldset component
-- 默认值: `"fieldset"`
+**id** (`string`)  
+- 必填  
+- 说明：The unique identifier for a fieldset  
 
-### appearance
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `{}`
+**type** (`string`)  
+- 默认值：`"fieldset"`  
+- 必填  
+- 说明：The type string of fieldset component  
 
-### title
-- 类型: `string`
-- 是否必填: 否
-- 描述: The title for a fieldset
+**appearance** (`object`)  
+- 默认值：`{}`  
+- 说明：(Schema 中无描述)  
+- 子属性：
+  - **class** (`string`)
+  - **style** (`string`)
 
-### contents
-- 类型: `array`
-- 是否必填: 是
-- 描述: 无描述
-- 默认值: `[]`
+**title** (`string`)  
+- 无默认值  
+- 说明：The title for a fieldset  
+
+**contents** (`array`)  
+- 默认值：`[]`  
+- 必填  
+- 说明：(Schema 中无描述)  
+
+## 技术规范
+- Schema ID: https://farris-design.gitee.io/fieldset.schema.json
+- 必填字段: `id`, `type`, `contents`
+- 组件类型: object

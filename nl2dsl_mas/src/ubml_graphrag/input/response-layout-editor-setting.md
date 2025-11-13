@@ -1,47 +1,33 @@
-# 组件：response-layout-editor-setting (response-layout-editor-setting)
-
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/response-layout-editor-setting.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
-
-## 概述
-A Farris Data Collection Component
-
-## 必需字段
-- `id`
-- `type`
+# 响应式布局编辑器设置 (response-layout-editor-setting)
 
 ## 属性说明
-### id
-- 类型: `string`
-- 是否必填: 是
-- 描述: The unique identifier for response layout editor
 
-### type
-- 类型: `string`
-- 是否必填: 是
-- 描述: The type string of response layout editor component
-- 默认值: `"response-layout-editor-setting"`
+**id** (`string`)  
+- 必填  
+- 说明：The unique identifier for response layout editor  
 
-### initialState
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `{}`
+**type** (`string`)  
+- 默认值：`"response-layout-editor-setting"`  
+- 必填  
+- 说明：The type string of response layout editor component  
 
-### height
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `0`
+**initialState** (`object`)  
+- 默认值：`{}`  
+- 说明：(Schema 中无描述)  
 
-### width
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `0`
+**height** (`number`)  
+- 默认值：`0`  
+- 说明：(Schema 中无描述)  
 
-### beforeOpen
-- 类型: `function`
-- 是否必填: 否
-- 描述: 无描述
+**width** (`number`)  
+- 默认值：`0`  
+- 说明：(Schema 中无描述)  
+
+**beforeOpen** (`function`)  
+- 无  
+- 说明：(Schema 中无描述)  
+
+## 技术规范
+- Schema ID: https://farris-design.gitee.io/response-layout-editor-setting.schema.json
+- 必填字段: `id`, `type`
+- 组件类型: object

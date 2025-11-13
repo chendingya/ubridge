@@ -1,135 +1,91 @@
-# 组件：property-editor (property-editor)
-
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/property-editor.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
-
-## 概述
-A Farris Component
-
-## 必需字段
-- `type`
+# 属性编辑器 (property-editor)
 
 ## 属性说明
-### id
-- 类型: `string`
-- 是否必填: 否
-- 描述: The unique identifier for property-editor
 
-### type
-- 类型: `string`
-- 是否必填: 是
-- 描述: The type string of property-editor
-- 默认值: `"property-editor"`
+**id** (`string`)
+- 默认值：无
+- 说明：The unique identifier for property-editor
 
-### appearance
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `{}`
+**type** (`string`)
+- 默认值：`property-editor`
+- 说明：The type string of property-editor
 
-### binding
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `{}`
+**appearance** (`object`)
+- 默认值：`{}`
+- 说明：(Schema 中无描述)
+- 子属性：
+  - **class** (`string`)
+  - **style** (`string`)
 
-### disable
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**binding** (`object`)
+- 默认值：`{}`
+- 说明：(Schema 中无描述)
 
-### editable
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `true`
+**disable** (`string`)
+- 默认值：`false`
+- 说明：(Schema 中无描述)
 
-### placeholder
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+**editable** (`boolean`)
+- 默认值：`true`
+- 说明：(Schema 中无描述)
 
-### readonly
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**placeholder** (`string`)
+- 默认值：`""`
+- 说明：(Schema 中无描述)
 
-### require
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**readonly** (`boolean`)
+- 默认值：`false`
+- 说明：(Schema 中无描述)
 
-### tabindex
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `-1`
+**require** (`boolean`)
+- 默认值：`false`
+- 说明：(Schema 中无描述)
 
-### visible
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `true`
+**tabindex** (`number`)
+- 默认值：`-1`
+- 说明：(Schema 中无描述)
 
-### propertyTypes
-- 类型: `array`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `[]`
+**visible** (`boolean`)
+- 默认值：`true`
+- 说明：(Schema 中无描述)
 
-### constEnums
-- 类型: `array`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `[]`
+**propertyTypes** (`array`)
+- 默认值：`[]`
+- 说明：(Schema 中无描述)
 
-### constType
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+**constEnums** (`array`)
+- 默认值：`[]`
+- 说明：(Schema 中无描述)
 
-### variables
-- 类型: `array`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `[]`
+**constType** (`string`)
+- 默认值：`""`
+- 说明：(Schema 中无描述)
 
-### controlName
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+**variables** (`array`)
+- 默认值：`[]`
+- 说明：(Schema 中无描述)
 
-### newVariablePrefix
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+**controlName** (`string`)
+- 默认值：`""`
+- 说明：(Schema 中无描述)
 
-### newVariableType
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+**newVariablePrefix** (`string`)
+- 默认值：`""`
+- 说明：(Schema 中无描述)
 
-### stateMachines
-- 类型: `array`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `[]`
+**newVariableType** (`string`)
+- 默认值：`""`
+- 说明：(Schema 中无描述)
 
-### expressionConfig
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `{}`
+**stateMachines** (`array`)
+- 默认值：`[]`
+- 说明：(Schema 中无描述)
 
-## 忽略字段
-以下字段在某些场景下应该被忽略：
-- `id`
+**expressionConfig** (`object`)
+- 默认值：`{}`
+- 说明：(Schema 中无描述)
+
+## 技术规范
+- Schema ID: https://farris-design.gitee.io/property-editor.schema.json
+- 必填字段: `type`
+- 组件类型: object

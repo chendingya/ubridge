@@ -1,14 +1,12 @@
-# 组件：filter-bar-config (filter-bar-config)
-
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/filter-bar-config.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
-
-## 概述
-A Farris Container Component
+# 筛选栏配置 (filter-bar-config)
 
 ## 属性说明
-### fields
-- 类型: `array`
-- 是否必填: 否
-- 描述: The unique identifier for a query solution
+**fields** (`array`)
+- 默认值：无
+- 说明：The unique identifier for a query solution
+- 无
+
+## 技术规范
+- Schema ID: https://farris-design.gitee.io/filter-bar-config.schema.json
+- 必填字段: []
+- 组件类型: object

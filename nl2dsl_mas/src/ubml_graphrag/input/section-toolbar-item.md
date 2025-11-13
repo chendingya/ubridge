@@ -1,55 +1,50 @@
-# 组件：section-toolbar-item (section-toolbar-item)
-
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/section-toolbar-item.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
-
-## 概述
-A Farris Toolbar Item Component
-
-## 必需字段
-- `id`
-- `text`
-- `type`
+# 区段工具栏项 (section-toolbar-item)
 
 ## 属性说明
-### id
-- 类型: `string`
-- 是否必填: 是
-- 描述: The unique identifier for a Response Toolbar
 
-### type
-- 类型: `string`
-- 是否必填: 是
-- 描述: The type string of Response Toolbar
-- 默认值: `"section-toolbar-item"`
+**id** (`string`)  
+- 必填  
+- 说明：The unique identifier for a Response Toolbar  
 
-### appearance
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `{}`
+**type** (`string`)  
+- 默认值：`"section-toolbar-item"`  
+- 必填  
+- 说明：The type string of Response Toolbar  
 
-### text
-- 类型: `string`
-- 是否必填: 是
-- 描述: 按钮
-- 默认值: `"按钮"`
+**appearance** (`object`)  
+- 默认值：`{}`  
+- 无  
+- 说明：(Schema 中无描述)  
 
-### icon
-- 类型: `string`
-- 是否必填: 否
-- 描述: 图标
-- 默认值: `""`
+  **class** (`string`)  
+  - 无  
+  - 说明：(Schema 中无描述)  
 
-### disabled
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 禁用
-- 默认值: `false`
+  **style** (`string`)  
+  - 无  
+  - 说明：(Schema 中无描述)  
 
-### onClick
-- 类型: `string`
-- 是否必填: 否
-- 描述: 点击事件
-- 默认值: `""`
+**text** (`string`)  
+- 默认值：`"按钮"`  
+- 必填  
+- 说明：按钮  
+
+**icon** (`string`)  
+- 默认值：`""`  
+- 无  
+- 说明：图标  
+
+**disabled** (`boolean`)  
+- 默认值：`false`  
+- 无  
+- 说明：禁用  
+
+**onClick** (`string`)  
+- 默认值：`""`  
+- 无  
+- 说明：点击事件  
+
+## 技术规范
+- Schema ID: https://farris-design.gitee.io/section-toolbar-item.schema.json
+- 必填字段: `id`, `type`, `text`
+- 组件类型: object

@@ -1,65 +1,51 @@
-# 组件：code-editor (code-editor)
-
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/code-editor.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
-
-## 概述
-A Farris Code Editor Component
-
-## 必需字段
-- `id`
-- `type`
+# 代码编辑器 (code-editor)
 
 ## 属性说明
-### id
-- 类型: `string`
-- 是否必填: 是
-- 描述: The unique identifier for a Code Editor
+**id** (`string`)
+- 必填
+- 说明：The unique identifier for a Code Editor
 
-### type
-- 类型: `string`
-- 是否必填: 是
-- 描述: The type string of Code Editor component
-- 默认值: `"code-editor"`
+**type** (`string`)
+- 默认值：`code-editor`
+- 必填
+- 说明：The type string of Code Editor component
 
-### language
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"json"`
+**language** (`string`)
+- 默认值：`json`
+- 无
+- 说明：(Schema 中无描述)
 
-### theme
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"vs-dark"`
+**theme** (`string`)
+- 默认值：`vs-dark`
+- 无
+- 说明：(Schema 中无描述)
 
-### readonly
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**readonly** (`boolean`)
+- 默认值：`false`
+- 无
+- 说明：(Schema 中无描述)
 
-### monacoEditorOptions
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `{}`
+**monacoEditorOptions** (`object`)
+- 默认值：`{}`
+- 无
+- 说明：(Schema 中无描述)
 
-### configPath
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"assets/monaco-editor.config.json"`
+**configPath** (`string`)
+- 默认值：`assets/monaco-editor.config.json`
+- 无
+- 说明：(Schema 中无描述)
 
-### modalTitle
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+**modalTitle** (`string`)
+- 默认值：``
+- 无
+- 说明：(Schema 中无描述)
 
-### onSubmitModal
-- 类型: `function`
-- 是否必填: 否
-- 描述: 无描述
+**onSubmitModal** (`function`)
+- 默认值：`null`
+- 无
+- 说明：(Schema 中无描述)
+
+## 技术规范
+- Schema ID: https://farris-design.gitee.io/code-editor.schema.json
+- 必填字段: ["id", "type"]
+- 组件类型: object

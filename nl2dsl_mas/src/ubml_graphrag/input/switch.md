@@ -1,130 +1,88 @@
-# Switch 开关
+# Switch 开关 (`switch`)
 
-Switch 组件用于在两种状态之间进行切换，常用于开启/关闭某项功能或设置。
-
----
+Switch 组件用于在两种状态之间进行切换，常用于启用/禁用某项功能或设置。
 
 ## 属性说明
 
-**id** (`string`)  
-- 说明：组件的唯一标识符  
-- 默认值：无  
-
-**type** (`string`)  
-- 必填字段  
+**`type`** (`string`)  
 - 默认值：`"switch"`  
-- 说明：组件类型字符串，固定为 `"switch"`
+- 说明：组件类型标识符，必须为 `"switch"`。  
+- 必填字段。
 
-**disabled** (`boolean`)  
+**`disabled`** (`boolean`)  
 - 默认值：`false`  
-- 说明：是否禁用开关。设为 `true` 时用户无法操作该组件
+- 说明：是否禁用开关。设为 `true` 时用户无法操作。
 
-**readonly** (`boolean`)  
+**`readonly`** (`boolean`)  
 - 默认值：`false`  
-- 说明：是否只读（Schema 中定义，参考文档未明确提及）
+- 说明：是否只读。与 `disabled` 不同，只读状态下仍可聚焦但不可更改值（若框架支持）。
 
-**required** (`boolean`)  
+**`required`** (`boolean`)  
 - 默认值：`false`  
-- 说明：是否为必填项（Schema 中定义，参考文档未明确提及）
+- 说明：是否为必填项，通常用于表单验证场景。
 
-**size** (`enum`)  
+**`size`** (`enum`)  
 - 默认值：`"medium"`  
-- 可选值：`"small"` | `"medium"` | `"large"`  
-- 说明：切换标签的尺寸  
-  - `"small"`：小号  
-  - `"medium"`：中号（默认）  
-  - `"large"`：大号
+- 说明：开关尺寸。  
+- 可选值：`"small"` | `"medium"` | `"large"`
 
-**onBackground** (`string`)  
+**`onBackground`** (`string`)  
+- 默认值：`""`（空字符串）  
+- 说明：开启状态下的背景颜色（CSS 颜色值，如 `#409EFF` 或 `red`）。
+
+**`offBackground`** (`string`)  
 - 默认值：`""`  
-- 说明：开启状态下的背景颜色（支持 CSS 颜色值）
+- 说明：关闭状态下的背景颜色。
 
-**offBackground** (`string`)  
+**`onColor`** (`string`)  
 - 默认值：`""`  
-- 说明：关闭状态下的背景颜色（支持 CSS 颜色值）
+- 说明：开启状态下的文本/图标颜色。
 
-**onColor** (`string`)  
+**`offColor`** (`string`)  
 - 默认值：`""`  
-- 说明：开启状态下的文本颜色（支持 CSS 颜色值）
+- 说明：关闭状态下的文本/图标颜色。
 
-**offColor** (`string`)  
+**`onLabel`** (`string`)  
 - 默认值：`""`  
-- 说明：关闭状态下的文本颜色（支持 CSS 颜色值）
+- 说明：开启状态下显示的文字标签（如 `"开"`）。
 
-**onLabel** (`string`)  
+**`offLabel`** (`string`)  
 - 默认值：`""`  
-- 说明：开启状态下显示的文字内容
+- 说明：关闭状态下显示的文字标签（如 `"关"`）。
 
-**offLabel** (`string`)  
-- 默认值：`""`  
-- 说明：关闭状态下显示的文字内容
+> **注意**：参考文档中提到的 `modelValue`（类型 `boolean`）未出现在 JSON Schema 中，但在实际使用中作为核心绑定值存在，用于控制开关状态。该属性由框架自动处理，不属于组件配置属性的一部分。
 
-### 外观配置 (appearance)
+以下属性存在于 Schema 中但通常由系统自动管理，开发者一般无需手动设置：
 
-**class** (`string`)  
-- 说明：自定义 CSS 类名
-
-**style** (`string`)  
-- 说明：内联样式字符串
-
-### 数据绑定 (binding)
-
-**binding** (`object`)  
-- 默认值：`{}`  
-- 说明：数据绑定相关配置（具体结构由框架决定）
-
-> ⚠️ 注意：`id`、`appearance` 和 `binding` 被标记为 `ignore`，通常由底层框架自动处理，开发者一般无需手动设置。
-
----
+- **`id`** (`string`)：组件唯一标识。
+- **`appearance`** (`object`)：包含 `class` 和 `style`，用于自定义样式。
+- **`binding`** (`object`)：数据绑定配置对象。
 
 ## 使用场景
 
-**基本用法**  
-演示文件：`demos/switch/basic.vue`
+- **基本用法**：实现简单的布尔状态切换。
+- **禁用状态**：在特定条件下禁止用户操作。
+- **尺寸调整**：适配不同布局需求（小、中、大）。
+- **自定义颜色**：匹配品牌色或主题风格。
+- **文字标签**：增强语义表达（如“开启/关闭”、“是/否”）。
 
-**禁用状态**  
-演示文件：`demos/switch/disable.vue`
+## 示例与演示
 
-**不同尺寸**  
-演示文件：`demos/switch/size.vue`
-
-**自定义颜色**  
-演示文件：`demos/switch/color.vue`
-
-**带文字提示**  
-演示文件：`demos/switch/text.vue`
-
-**事件监听**  
-演示文件：`demos/switch/events.vue`
-
----
+- 基本用法：`{demos/switch/basic.vue}`
+- 禁用状态：`{demos/switch/disable.vue}`
+- 尺寸控制：`{demos/switch/size.vue}`
+- 自定义颜色：`{demos/switch/color.vue}`
+- 文字标签：`{demos/switch/text.vue}`
+- 事件监听：`{demos/switch/events.vue}`
 
 ## 事件
 
-**update:modelValue**  
-- 触发时机：当开关状态发生变化时  
-- 参数：`boolean` — 当前开关状态（`true` 表示开启，`false` 表示关闭）  
-- 说明：用于实现双向绑定的标准 Vue 事件
-
-**onModelValueChanged**  
-- 触发时机：开关值发生改变后  
-- 参数：无  
-- 说明：值变化回调事件（可能用于兼容旧版 API 或特定业务逻辑）
-
----
-
-## 插槽
-
-暂不支持插槽。
-
----
+- **`update:modelValue`**：当开关状态改变时触发，参数为当前布尔值。用于双向绑定（如 Vue 的 `v-model`）。
+- **`onModelValueChanged`**：开关值发生变化时触发，无参数（具体行为依实现而定）。
 
 ## 技术规范
 
 - **Schema ID**: `https://farris-design.gitee.io/switch.schema.json`
 - **必填字段**: `type`
-- **组件类型**: `switch`
-- **默认尺寸**: `medium`
-- **默认状态**: 非禁用、非只读、非必填
-
-> 💡 提示：实际开发中推荐通过 `v-model` 绑定 `modelValue` 来控制开关状态，并监听 `update:modelValue` 事件响应状态变更。
+- **组件类型**: `object`
+- **忽略字段（非用户配置重点）**: `id`, `appearance`, `binding`

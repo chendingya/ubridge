@@ -1,165 +1,93 @@
-# CheckBox 多选组（check-box）
-
-CheckBox 组件用于实现多选功能，支持单个复选框或复选框组的使用场景。该组件基于 Farris 设计体系构建，可通过配置化方式灵活定义外观、数据源及交互行为。
-
----
+# CheckBox 多选框 (check-box)
 
 ## 属性说明
 
-### 基础属性
-
 **id** (`string`)  
 - 默认值：无  
-- 说明：组件的唯一标识符  
+- 说明：组件的唯一标识符。
 
 **type** (`string`)  
 - 默认值：`"check-box"`  
-- 说明：组件类型字符串，必须为 `"check-box"`  
-- 必填项：是  
-
-**disabled** (`string`)  
-- 默认值：`false`  
-- 说明：是否禁用组件。注意：Schema 中定义为 `string` 类型，但参考文档中为 `boolean`，实际使用建议传入布尔值或可被转换为布尔值的字符串（如 `'true'` / `'false'`）  
-
-**editable** (`boolean`)  
-- 默认值：`true`  
-- 说明：是否可编辑（Schema 中无描述，根据命名推断）  
-
-**readonly** (`boolean`)  
-- 默认值：`false`  
-- 说明：是否只读（Schema 中无描述）  
-
-**visible** (`boolean`)  
-- 默认值：`true`  
-- 说明：组件是否可见（在 Schema 的 `ignore` 列表中，可能由框架控制渲染）  
-
-**required** (`boolean`)  
-- 默认值：`false`  
-- 说明：是否为必填项（Schema 中无描述）  
-
-**tabindex** (`number`)  
-- 默认值：`-1`  
-- 说明：组件的 tabindex 属性，用于控制键盘焦点顺序  
-
-**placeholder** (`string`)  
-- 默认值：`""`  
-- 说明：占位文本（对复选框通常无效，可能用于兼容输入类组件结构）  
-
-**text** (`string`)  
-- 默认值：`""`  
-- 说明：显示文本（可能用于单个复选框的标签文本）  
-
-**value** (`string`)  
-- 默认值：`""`  
-- 说明：组件的值（注意：参考文档中 `modelValue` 支持 `string | Array<string>`，此处可能存在命名差异）  
-
----
-
-### 外观与绑定
+- 必填  
+- 说明：组件类型字符串，用于标识该组件为 CheckBox。
 
 **appearance** (`object`)  
 - 默认值：`{}`  
-- 说明：外观样式配置  
-  - **class** (`string`)：自定义 CSS 类名  
-  - **style** (`string`)：内联样式字符串  
+- 说明：外观相关配置。
+  - **class** (`string`)：自定义 CSS 类名。
+  - **style** (`string`)：内联样式字符串。
 
 **binding** (`object`)  
 - 默认值：`{}`  
-- 说明：数据绑定配置（Schema 中无详细描述，可能用于表单联动）  
+- 说明：数据绑定相关配置（具体结构由运行时决定）。
 
----
+**disabled** (`string`)  
+- 默认值：`false`  
+- 说明：是否禁用组件。注意：Schema 中类型为 `string`，但参考文档中为 `boolean`，以 Schema 为准，实际使用建议传入字符串形式的布尔值如 `"true"` 或 `"false"`。
 
-### 复选框组特有属性（来自参考文档）
-
-> ⚠️ 注意：以下属性未在 JSON Schema 中定义，但在参考文档中明确列出，适用于 `f-checkbox-group` 场景。
-
-**data** (`Array<Checkbox>`)  
-- 默认值：`[]`  
-- 说明：枚举项数组，每项包含 `value` 和 `name` 字段  
-  ```ts
-  type Checkbox = {
-    value: any;   // 枚举值
-    name: string; // 显示文本
-  };
-  ```
-
-**direction** (`string`)  
-- 默认值：`'horizontal'`  
-- 说明：枚举项排列方向，可选 `'horizontal'`（横向）或 `'vertical'`（纵向）  
-
-**isStringValue** (`boolean`)  
+**editable** (`boolean`)  
 - 默认值：`true`  
-- 说明：值类型是否为字符串。若为 `false`，则值可能为数字、布尔值等原始类型  
+- 说明：是否可编辑。
 
-**modelValue** (`string | Array<string>`)  
-- 默认值：无  
-- 说明：组件绑定的值。单选时为字符串，多选时为字符串数组  
-- 📝 注：Schema 中使用 `value` 字段，而参考文档使用 `modelValue`，可能存在命名不一致，实际使用需根据框架约定  
+**placeholder** (`string`)  
+- 默认值：`""`  
+- 说明：占位文本（对 CheckBox 组件通常无效，可能用于兼容其他输入组件接口）。
 
-**name** (`number` 或 `string`?)  
-- 默认值：`''`  
-- 说明：组件名称，用于区分多个同类型组件（参考文档中标注类型为 `number`，但默认值为字符串，可能存在笔误）  
+**text** (`string`)  
+- 默认值：`""`  
+- 说明：复选框旁显示的文本内容。
 
-**separator** (`string`)  
-- 默认值：`','`  
-- 说明：当值以字符串形式存储时使用的分隔符  
+**value** (`string`)  
+- 默认值：`""`  
+- 说明：当前选中状态对应的值（单个复选框场景）。在多选组中，整体值由外部管理。
 
-**textField** (`string`)  
-- 默认值：`'name'`  
-- 说明：`data` 数组中用于显示文本的字段名  
+**readonly** (`boolean`)  
+- 默认值：`false`  
+- 说明：是否只读。
 
-**valueField** (`string`)  
-- 默认值：`'value'`  
-- 说明：`data` 数组中用于取值的字段名  
+**tabindex** (`number`)  
+- 默认值：`-1`  
+- 说明：Tab 键导航顺序。
 
-> 🚫 **废弃属性**：`enumData` 已废弃，请使用 `data` 替代。
+**visible** (`boolean`)  
+- 默认值：`true`  
+- 说明：是否可见。
 
----
+**required** (`boolean`)  
+- 默认值：`false`  
+- 说明：是否为必填项。
 
-## 事件
-
-**changeValue**  
-- 触发时机：复选框值发生变化时  
-- 参数类型：`EventEmitter<any>`  
-- 说明：返回当前选中的值（可能是字符串或字符串数组，取决于 `isStringValue` 和选择数量）
-
----
+> **注意**：根据 Schema 定义，`id`、`appearance`、`binding`、`visible` 被标记为 `ignore`，可能在某些上下文中被忽略或由框架自动处理。
 
 ## 使用场景
 
-**基本用法**  
-演示文件：`demos/checkbox/basic.vue`
+- **基本用法**：创建标准复选框。
+- **组件状态**：展示禁用、只读等状态。
+- **数据值类型**：支持字符串或数组形式的值。
+- **自定义字段**：通过 `textField` 和 `valueField` 自定义枚举项结构。
+- **复选框模板**：使用插槽自定义选项渲染（尽管插槽部分标注“暂无内容”，但模板用法示例存在）。
+- **按钮样式**：以按钮形式呈现复选框。
+- **单个复选框**：独立使用的非分组复选框。
 
-**组件状态（禁用、只读等）**  
-演示文件：`demos/checkbox/status.vue`
+## 示例与演示
 
-**数据值类型（字符串 vs 非字符串）**  
-演示文件：`demos/checkbox/valueType.vue`
+- `{demos/checkbox/basic.vue}`：基本用法
+- `{demos/checkbox/status.vue}`：组件状态（禁用、只读等）
+- `{demos/checkbox/valueType.vue}`：值类型处理
+- `{demos/checkbox/field.vue}`：自定义字段映射
+- `{demos/checkbox/checkbox_template.vue}`：模板用法
+- `{demos/checkbox/checkbox_button.vue}`：按钮样式
+- `{demos/checkbox/checkbox.vue}`：单个复选框
 
-**自定义字段（textField / valueField）**  
-演示文件：`demos/checkbox/field.vue`
+## 事件
 
-**复选框模板（自定义渲染）**  
-演示文件：`demos/checkbox/checkbox_template.vue`
+- **changeValue**：当组件值发生变化时触发，回调参数为当前值（类型为 `any`）。
 
-**按钮样式复选框**  
-演示文件：`demos/checkbox/checkbox_button.vue`
+## 技术规范
 
-**单个复选框**  
-演示文件：`demos/checkbox/checkbox.vue`
+- **Schema ID**: `https://farris-design.gitee.io/check-box.schema.json`
+- **必填字段**: `type`
+- **组件类型**: `object`
+- **忽略字段**: `id`, `appearance`, `binding`, `visible`
 
----
-
-## 重要提示
-
-- **类型不一致**：`disabled` 在 Schema 中为 `string`，但逻辑上应为布尔值；`name` 在参考文档中标注为 `number` 但默认值为字符串，使用时需注意。
-- **命名差异**：Schema 使用 `value`，而参考文档使用 `modelValue` 作为值绑定字段，集成时需确认框架实际采用的属性名。
-- **忽略字段**：`id`、`appearance`、`binding`、`visible` 被标记为 `ignore`，可能由上层框架自动处理，无需手动维护。
-- **插槽支持**：当前版本暂不支持插槽自定义内容。
-
---- 
-
-> ✅ 技术规范  
-> - Schema ID: `https://farris-design.gitee.io/check-box.schema.json`  
-> - 必填字段: `type`  
-> - 组件类型: `check-box`
+> 注：参考文档中提到的 `f-checkbox-group` 属性（如 `data`, `direction`, `isStringValue`, `modelValue`, `textField`, `valueField` 等）未出现在 JSON Schema 中，表明这些属性可能属于父级分组组件（如 `check-box-group`），而非单个 `check-box` 组件本身。单个 `check-box` 组件主要关注自身状态（`value`, `text`, `disabled` 等）。

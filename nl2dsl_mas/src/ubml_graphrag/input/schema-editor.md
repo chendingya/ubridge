@@ -1,97 +1,72 @@
-# 组件：schema-editor (schema-editor)
-
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/schema-editor.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
-
-## 概述
-A Farris Input Component
+# Schema 编辑器 (schema-editor)
 
 ## 属性说明
-### title
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"选择数据源"`
 
-### textField
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"name"`
+**title** (`string`)  
+- 默认值：`"选择数据源"`  
+- 说明：(Schema 中无描述)
 
-### viewOptions
-- 类型: `array`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `[]`
+**textField** (`string`)  
+- 默认值：`"name"`  
+- 说明：(Schema 中无描述)
 
-### beforeOpenDialog
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
+**viewOptions** (`array`)  
+- 默认值：`[]`  
+- 说明：(Schema 中无描述)
 
-### repositoryToken
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
+**beforeOpenDialog** (`object`)  
+- 默认值：`null`  
+- 说明：(Schema 中无描述)
 
-### onSchemaSelected
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
+**repositoryToken** (`object`)  
+- 默认值：`null`  
+- 说明：(Schema 中无描述)
 
-### editorParams
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
+**onSchemaSelected** (`object`)  
+- 默认值：`null`  
+- 说明：(Schema 中无描述)
 
-### onSubmitModal
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
+**editorParams** (`object`)  
+- 默认值：`null`  
+- 说明：(Schema 中无描述)
 
-### disabled
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**onSubmitModal** (`object`)  
+- 默认值：`null`  
+- 说明：(Schema 中无描述)
 
-### readonly
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**disabled** (`boolean`)  
+- 默认值：`false`  
+- 说明：(Schema 中无描述)
 
-### modelValue
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
+**readonly** (`boolean`)  
+- 默认值：`false`  
+- 说明：(Schema 中无描述)
 
-### displayFormatter
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
+**modelValue** (`object`)  
+- 默认值：`null`  
+- 说明：(Schema 中无描述)
 
-### modalHeight
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `600`
+**displayFormatter** (`object`)  
+- 默认值：`null`  
+- 说明：(Schema 中无描述)
 
-### modalWidth
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `800`
+**modalHeight** (`number`)  
+- 默认值：`600`  
+- 说明：(Schema 中无描述)
 
-### requiredTip
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"请选择数据源"`
+**modalWidth** (`number`)  
+- 默认值：`800`  
+- 说明：(Schema 中无描述)
 
-### validateFunction
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
+**requiredTip** (`string`)  
+- 默认值：`"请选择数据源"`  
+- 说明：(Schema 中无描述)
+
+**validateFunction** (`object`)  
+- 默认值：`null`  
+- 说明：(Schema 中无描述)
+
+## 技术规范
+- Schema ID: `https://farris-design.gitee.io/schema-editor.schema.json`
+- 必填字段: 无
+- 组件类型: object

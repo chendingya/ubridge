@@ -1,31 +1,21 @@
-# 组件：menu-lookup (menu-lookup)
-
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/menu-lookup.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
-
-## 概述
-A Farris Component
-
-## 必需字段
-- `fetchNodeApi`
-- `type`
+# 菜单选择器 (menu-lookup)
 
 ## 属性说明
-### type
-- 类型: `string`
-- 是否必填: 是
-- 描述: The type string of menu-lookup
-- 默认值: `"menu-lookup"`
+**type** (`string`)
+- 默认值：`"menu-lookup"`
+- 说明：The type string of menu-lookup
 
-### targetType
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"menu"`
-- 枚举取值: "menu", "app"
+**targetType** (`string`)
+- 默认值：`"menu"`
+- 说明：(Schema 中无描述)
+- 可选值：`menu` | `app`
 
-### fetchNodeApi
-- 类型: `function`
-- 是否必填: 是
-- 描述: 无描述
+**fetchNodeApi** (`function`)
+- 默认值：无
+- 说明：(Schema 中无描述)
+- 必填
+
+## 技术规范
+- Schema ID: https://farris-design.gitee.io/menu-lookup.schema.json
+- 必填字段: `type`, `fetchNodeApi`
+- 组件类型: object

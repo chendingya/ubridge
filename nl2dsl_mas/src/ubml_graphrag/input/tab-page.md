@@ -1,89 +1,60 @@
-# 组件：tab-page (tab-page)
-
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/tab-page.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
-
-## 概述
-A Farris Container Component
-
-## 必需字段
-- `contents`
-- `id`
-- `type`
+# 标签页容器 (tab-page)
 
 ## 属性说明
-### id
-- 类型: `string`
-- 是否必填: 是
-- 描述: The unique identifier for a tab-page Item
 
-### type
-- 类型: `string`
-- 是否必填: 是
-- 描述: The type string of tab-page Item component
-- 默认值: `"tab-page"`
+**id** (`string`)  
+- 必填  
+- 说明：The unique identifier for a tab-page Item  
 
-### contents
-- 类型: `array`
-- 是否必填: 是
-- 描述: 无描述
-- 默认值: `[]`
+**type** (`string`)  
+- 默认值：`"tab-page"`  
+- 必填  
+- 说明：The type string of tab-page Item component  
 
-### title
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"标题"`
+**contents** (`array`)  
+- 默认值：`[]`  
+- 必填  
+- 说明：(Schema 中无描述)  
 
-### disabled
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**title** (`string`)  
+- 默认值：`"标题"`  
+- 说明：(Schema 中无描述)  
 
-### removeable
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**disabled** (`boolean`)  
+- 默认值：`false`  
+- 说明：(Schema 中无描述)  
 
-### show
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `true`
+**removeable** (`boolean`)  
+- 默认值：`false`  
+- 说明：(Schema 中无描述)  
 
-### toolbar
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
+**show** (`boolean`)  
+- 默认值：`true`  
+- 说明：(Schema 中无描述)  
 
-### tabWidth
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
+**toolbar** (`object`)  
+- 说明：(Schema 中无描述)  
 
-### toolbarPosition
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"inHead"`
+**tabWidth** (`number`)  
+- 说明：(Schema 中无描述)  
 
-### customTitleClass
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+**toolbarPosition** (`string`)  
+- 默认值：`"inHead"`  
+- 说明：(Schema 中无描述)  
 
-### onTabChange
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"切换标签页事件"`
+**customTitleClass** (`string`)  
+- 默认值：`""`  
+- 说明：(Schema 中无描述)  
 
-### onTabRemove
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"移除标签页事件"`
+**onTabChange** (`string`)  
+- 默认值：`"切换标签页事件"`  
+- 说明：(Schema 中无描述)  
+
+**onTabRemove** (`string`)  
+- 默认值：`"移除标签页事件"`  
+- 说明：(Schema 中无描述)  
+
+## 技术规范
+- Schema ID: `https://farris-design.gitee.io/tab-page.schema.json`
+- 必填字段: `id`, `type`, `contents`
+- 组件类型: `object`

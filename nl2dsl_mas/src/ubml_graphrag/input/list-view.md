@@ -1,187 +1,114 @@
-# List View 列表组件
+# List View 列表 (list-view)
 
-List View 列表组件用于以摘要信息的形式展示数据，支持多种视图模式（如内容视图、卡片视图）、拖拽排序、多选等功能。
-
----
+List View 列表组件用来以摘要信息的形式展示数据。
 
 ## 属性说明
 
-### 基础属性
-
 **id** (`string`)  
 - 必填  
-- 说明：列表组件的唯一标识符
+- 说明：列表视图的唯一标识符。
 
 **type** (`string`)  
 - 默认值：`"list-view"`  
-- 说明：组件类型字符串，固定为 `"list-view"`
+- 说明：组件类型字符串，固定为 `"list-view"`。
 
-**visible** (`boolean`)  
-- 默认值：`true`  
-- 说明：控制组件是否可见
-
-**disable** (`string`)  
-- 默认值：`false`  
-- ⚠️ 注意：Schema 中定义为 `string` 类型，但参考文档中对应功能应为布尔逻辑。实际使用时建议传入布尔值或能被转为布尔的字符串（如 `'true'` / `'false'`）
-
-**readonly** (`boolean`)  
-- 默认值：`false`  
-- 说明：是否只读
-
-**editable** (`boolean`)  
-- 默认值：`true`  
-- 说明：是否可编辑
-
-**require** (`boolean`)  
-- 默认值：`false`  
-- 说明：是否为必填项
-
-**tabindex** (`number`)  
-- 默认值：`-1`  
-- 说明：组件的 tabindex，用于键盘导航
-
-**placeholder** (`string`)  
-- 默认值：`""`  
-- 说明：占位符文本，当列表无数据时显示
-
-### 外观配置 (appearance)
-
-**class** (`string`)  
-- 说明：自定义 CSS 类名
-
-**style** (`string`)  
-- 说明：内联样式字符串
-
-### 数据与行为属性（来自参考文档）
-
-> 以下属性在 JSON Schema 中未定义，但在参考文档中有明确说明，属于组件实际支持的属性：
-
-**data** (`Array`)  
-- 默认值：`[]`  
-- 说明：列表数组数据
-
-**draggable** (`boolean`)  
-- 默认值：`false`  
-- 说明：是否启用拖拽排序功能  
-- 演示文件：`demos/list-view/draggable.vue`
-
-**keepOrder** (`boolean`)  
-- 默认值：`false`  
-- 说明：是否在操作后保持原有顺序  
-- 演示文件：`demos/list-view/keepOrder.vue`
-
-**multiSelect** (`boolean`)  
-- 默认值：`false`  
-- 说明：是否支持多选  
-- 演示文件：`demos/list-view/multiSelect.vue`
-
-**multiSelectMode** (`string`)  
-- 默认值：`"OnCheck"`  
-- 说明：多选模式，可选值包括 `'OnCheck'` 等（具体枚举需参考类型定义）  
-- 演示文件：`demos/list-view/multiSelectMode.vue`
-
-**idField** (`string`)  
-- 默认值：`"id"`  
-- 说明：定义列表项的唯一标识字段名
-
-**valueField** (`string`)  
-- 默认值：`"id"`  
-- 说明：绑定值所使用的字段名
-
-**textField** (`string`)  
-- 默认值：`"name"`  
-- 说明：显示文本内容所使用的字段名
-
-**titleField** (`string`)  
-- 默认值：`"name"`  
-- 说明：列表项标题所使用的字段名
-
-**view** (`string`)  
-- 默认值：`"ContentView"`  
-- 说明：列表视图类型，如 `'ContentView'`（摘要视图）、`'CardView'`（卡片视图）等  
-- 相关演示：
-  - 摘要视图：`demos/list-view/common.vue`
-  - 卡片视图：`demos/list-view/card.vue`
-
-**size** (`string`)  
-- 默认值：`"default"`  
-- 说明：组件尺寸
-
-**header** (`string`)  
-- 默认值：`"ContentHeader"`  
-- 说明：列表头部类型
-
-**headerClass** (`string`)  
-- 默认值：`""`  
-- 说明：自定义列表头 CSS 类
-
-**itemClass** (`string`)  
-- 默认值：`""`  
-- 说明：自定义列表项 CSS 类
-
-**selectionValues** (`string`)  
-- 默认值：`"default"`  
-- ⚠️ 注意：参考文档中标注类型为 `string as ListViewSize`，但语义上应为已选项的值集合（可能为数组），此处存在描述不一致，建议以实际 API 为准
-
-**disableField** (`string`)  
-- 默认值：`"disabled"`  
-- 说明：指定数据项中用于控制禁用状态的字段名  
-- 演示文件：`demos/list-view/disableField.vue`
-
-### 绑定配置 (binding)
+**appearance** (`object`)  
+- 默认值：`{}`  
+- 说明：外观配置对象，用于设置样式类和内联样式。
+  - **class** (`string`)：附加的 CSS 类名。
+  - **style** (`string`)：内联样式字符串。
 
 **binding** (`object`)  
 - 默认值：`{}`  
-- 说明：（Schema 中无描述）通常用于数据绑定上下文，如绑定到表单模型等
+- 说明：数据绑定相关配置（具体结构由运行时决定）。
+
+**disable** (`string`)  
+- 默认值：`false`  
+- 说明：是否禁用组件。注意：Schema 中定义为字符串类型，但参考文档中对应属性为布尔逻辑，实际使用应传入 `"true"` 或 `"false"` 字符串。
+
+**editable** (`boolean`)  
+- 默认值：`true`  
+- 说明：是否可编辑。
+
+**placeholder** (`string`)  
+- 默认值：`""`  
+- 说明：占位符文本，当列表无数据时显示。
+
+**readonly** (`boolean`)  
+- 默认值：`false`  
+- 说明：是否只读。
+
+**require** (`boolean`)  
+- 默认值：`false`  
+- 说明：是否为必填项。
+
+**tabindex** (`number`)  
+- 默认值：`-1`  
+- 说明：组件的 tabindex 属性，控制键盘焦点行为。
+
+**visible** (`boolean`)  
+- 默认值：`true`  
+- 说明：是否可见。
 
 ---
 
-## 事件
+### 扩展属性（来自参考文档，未在 Schema 中定义）
 
-> 所有事件参数在参考文档中均标注为 `string`，但实际应为更复杂的对象或数组，此处按参考文档原文保留，使用时请结合演示代码确认真实参数结构。
+以下属性在参考文档中提及，但未包含在 JSON Schema 中，可能由运行时或框架层处理：
 
-**clickItem**  
-- 触发时机：点击列表项时  
-- 参数：`string`（实际应为点击项的数据对象或 ID）  
-- 演示文件：`demos/list-view/clickItem-event.vue`
+- **data** (`Array`)：默认 `[]`，列表数组数据。
+- **draggable** (`boolean`)：默认 `false`，是否可拖拽。
+- **multiSelect** (`boolean`)：默认 `false`，是否支持多选。
+- **multiSelectMode** (`string`)：默认 `'OnCheck'`，多选模式。
+- **idField** (`string`)：默认 `'id'`，定义列表项的唯一标识字段。
+- **valueField** (`string`)：默认 `'id'`，值字段。
+- **textField** (`string`)：默认 `'name'`，文本显示字段。
+- **titleField** (`string`)：默认 `'name'`，标题字段。
+- **view** (`string`)：默认 `'ContentView'`，视图类型（如摘要、卡片等）。
+- **size** (`string`)：默认 `'default'`，组件尺寸。
+- **header** (`string`)：默认 `'ContentHeader'`，列表头类型。
+- **headerClass** (`string`)：默认 `''`，列表头自定义类。
+- **itemClass** (`string`)：默认 `''`，列表项自定义类。
+- **selectionValues** (`string`)：默认 `'default'`，已选项标识（注：参考文档中类型标注疑似错误，应为数组或字符串集合）。
+- **keepOrder** (`boolean`)：默认 `false`，是否保持用户排序。
+- **disableField** (`string`)：默认 `'disabled'`，指定数据项中控制禁用状态的字段名。
 
-**selectionChange**  
-- 触发时机：选择项发生变化时  
-- 参数：`string`（实际应为新选中的值数组）  
-- 演示文件：`demos/list-view/selectionChange-event.vue`
-
-**removeItem**  
-- 触发时机：移除某一项时（如通过删除按钮）  
-- 参数：`string`（实际应为被移除项的标识）  
-- 演示文件：`demos/list-view/removeItem-event.vue`
-
-**change**  
-- 触发时机：列表数据发生变更时（如拖拽排序后）  
-- 参数：`string`（实际应为更新后的完整数据或变更详情）  
-- 演示文件：`demos/list-view/change-event.vue`
-
----
+> ⚠️ 注意：上述扩展属性虽广泛使用于示例和功能描述中，但当前 JSON Schema 未包含它们。集成时需确认运行时是否支持。
 
 ## 使用场景
 
-**基本用法**  
-演示文件：`demos/list-view/basic.vue`
+- **基本用法**：展示简单列表数据。
+- **摘要视图**：以紧凑形式显示关键信息。
+- **卡片视图**：以卡片布局呈现丰富内容。
+- **可拖拽排序**：通过 `draggable` 实现交互式重排。
+- **多选操作**：结合 `multiSelect` 与 `multiSelectMode` 支持批量选择。
+- **分组展示**：对数据按特定维度分组渲染。
+- **动态交互**：响应点击、选择变更、删除等用户操作。
 
-**分组展示**  
-演示文件：`demos/list-view/group.vue`
+## 示例与演示
 
----
+- 基本用法：`{demos/list-view/basic.vue}`
+- 摘要视图：`{demos/list-view/common.vue}`
+- 卡片视图：`{demos/list-view/card.vue}`
+- 可拖拽：`{demos/list-view/draggable.vue}`
+- 保持排序：`{demos/list-view/keepOrder.vue}`
+- 占位符：`{demos/list-view/placeholder.vue}`
+- 禁用字段控制：`{demos/list-view/disableField.vue}`
+- 多选：`{demos/list-view/multiSelect.vue}`
+- 多选模式：`{demos/list-view/multiSelectMode.vue}`
+- 分组：`{demos/list-view/group.vue}`
 
-## 插槽
+## 事件
 
-暂不支持插槽。
+- **clickItem**：点击列表项时触发，参数为该项的值或标识。
+- **selectionChange**：选择项发生变化时触发，参数为当前选中项集合。
+- **removeItem**：触发删除某项时调用，参数为被删除项。
+- **change**：拖拽或顺序变更时触发（如启用 `draggable` 或 `keepOrder`）。
 
----
+> 注：事件参数在参考文档中标注为 `string`，实际可能为对象或数组，需结合具体实现确认。
 
 ## 技术规范
 
 - **Schema ID**: `https://farris-design.gitee.io/list-view.schema.json`
 - **必填字段**: `id`, `type`
-- **组件类型**: `list-view`
-
-> 💡 提示：JSON Schema 与参考文档存在部分属性缺失和类型不一致问题。实际开发中应以参考文档和演示代码为准，Schema 可能未完全同步最新 API。
+- **组件类型**: `object`

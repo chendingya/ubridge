@@ -1,182 +1,127 @@
-# Page Header 页头
+# Page Header 页头 (page-header)
 
-页头组件用于展示标题、图标、操作按钮及翻页控件等内容，常用于页面的头部区域。支持自定义模板插槽和响应式工具栏。
-
----
+页头组件用于展示标题、副标题、操作按钮及翻页控件等内容，常用于页面的头部区域。
 
 ## 属性说明
 
 **id** (`string`)  
 - 必填  
-- 说明：组件唯一标识符
+- 说明：Page Header 的唯一标识符。
 
 **type** (`string`)  
 - 默认值：`"page-header"`  
-- 说明：组件类型字符串
+- 说明：组件类型字符串，固定为 `"page-header"`。
 
-**visible** (`boolean`)  
-- 默认值：`true`  
-- 说明：控制整个页头组件是否可见
+**appearance** (`object`)  
+- 默认值：`{}`  
+- 说明：组件外观配置对象。  
+  - **class** (`string`)：自定义 CSS 类名。  
+  - **style** (`string`)：内联样式字符串。
 
 **showIcon** (`boolean`)  
 - 默认值：`true`  
-- 说明：是否显示左侧图标
+- 说明：是否显示图标。
 
 **icon** (`string`)  
 - 默认值：`"f-icon-page-title-record"`  
-- 说明：图标样式名称（使用 Farris 图标库）
+- 说明：图标名称（使用 Farris 图标库）。
 
 **iconClass** (`string`)  
 - 默认值：`"f-text-orna-bill"`  
-- 说明：图标的自定义 CSS 类名，可用于设置颜色、背景等样式
+- 说明：图标的自定义样式类，可用于设置颜色、背景等。
 
 **title** (`string`)  
 - 默认值：`""`  
-- 说明：主标题文本内容
+- 说明：主标题文本。
 
 **subTitle** (`string`)  
 - 默认值：`""`  
-- 说明：副标题文本内容
+- 说明：副标题文本。
 
-**showPagination** (`boolean`)  
-- 默认值：`false`  
-- 说明：是否显示翻页图标按钮（向前/向后）
-
-**prePaginationDisabled** (`boolean`)  
-- 默认值：`true`  
-- 说明：向前翻页按钮是否禁用
-
-**nextPaginationDisabled** (`boolean`)  
-- 默认值：`false`  
-- 说明：向后翻页按钮是否禁用
-
-**buttonsVisible** (`boolean`)  
-- 默认值：`true`  
-- 说明：是否显示按钮区域（响应式工具栏）
-
-### 外观配置 (appearance)
-
-**class** (`string`)  
-- 说明：组件根元素的自定义 CSS 类名
-
-**style** (`string`)  
-- 说明：组件根元素的内联样式字符串
-
-### 按钮区域配置 (toolbar)
-
-**toolbar.id** (`string`)  
-- 说明：工具栏唯一标识
-
-**toolbar.type** (`string`)  
-- 默认值：`"response-toolbar"`  
-- 说明：工具栏类型
-
-**toolbar.alignment** (`string`)  
-- 默认值：`"right"`  
-- 说明：响应式工具栏按钮的对齐方式
-
-**toolbar.buttons** (`Array<ResponseToolbarItem>`)  
-- 默认值：`[]`  
-- 说明：工具栏按钮项数组
-
-**toolbar.appearance.class** (`string`)  
-- 默认值：`"col-6"`  
-- 说明：工具栏容器的 CSS 类名
-
-### 自定义区域样式类
+**toolbar** (`object`)  
+- 默认值：包含默认结构的对象  
+- 说明：响应式工具栏配置。  
+  - **appearance.class** (`string`)：默认 `"col-6"`，工具栏容器的栅格类。  
+  - **id** (`string`)：工具栏唯一标识。  
+  - **type** (`string`)：默认 `"response-toolbar"`，工具栏类型。  
+  - **alignment** (`string`)：默认 `"right"`，按钮对齐方式。  
+  - **buttons** (`array`)：默认 `[]`，按钮项数组，类型为 `ResponseToolbarItem`。
 
 **buttonClass** (`string`)  
 - 默认值：`"col-6"`  
-- 说明：按钮区域（响应式工具栏）的自定义样式类，常用于设置宽度占比（如 `col-5`）
+- 说明：按钮区域的自定义样式类（如栅格宽度 `col-5`）。
 
 **titleContentClass** (`string`)  
 - 默认值：`""`  
-- 说明：左侧标题区域的自定义 CSS 类名
+- 说明：左侧标题区域的自定义样式类。
 
 **contentClass** (`string`)  
 - 默认值：`""`  
-- 说明：中间内容区域的自定义 CSS 类名
+- 说明：中间内容区域的自定义样式类。
 
 **downContentClass** (`string`)  
 - 默认值：`""`  
-- 说明：下方扩展区域的自定义 CSS 类名
+- 说明：下方扩展区域的自定义样式类。
 
----
+**showPagination** (`boolean`)  
+- 默认值：`false`  
+- 说明：是否显示翻页图标（向前/向后）。
 
-## 按钮项类型定义
+**prePaginationDisabled** (`boolean`)  
+- 默认值：`true`  
+- 说明：向前翻页按钮是否禁用。
+
+**nextPaginationDisabled** (`boolean`)  
+- 默认值：`false`  
+- 说明：向后翻页按钮是否禁用。
+
+**visible** (`boolean`)  
+- 默认值：`true`  
+- 说明：整个页头组件是否可见。
+
+**buttonsVisible** (`boolean`)  
+- 默认值：`true`  
+- 说明：按钮区域是否可见。
+
+### 按钮项类型（ResponseToolbarItem）
 
 ```typescript
 interface ResponseToolbarItem {
-    /** 工具栏项标识 */
-    id: string
-    /** 图标 */
-    icon: string
-    /** 文本 */
-    text: boolean
-    /** 是否可用 */
-    enable: boolean
-    /** 是否可见 */
-    visible: boolean
-    /** 点击事件
-     * $event: 鼠标点击事件对象
-     * itemId: 当前点击的按钮标识 */
-    onClick: ($event: MouseEvent, itemId: string) => void = () => {}
+    id: string;                     // 工具栏项标识
+    icon: string;                   // 图标名称
+    text: boolean;                  // 是否显示文本（注：参考文档中应为 string，但 Schema 未约束）
+    enable: boolean;                // 是否可用
+    visible: boolean;               // 是否可见
+    onClick: ($event: MouseEvent, itemId: string) => void; // 点击事件处理函数
 }
 ```
 
----
-
-## 插槽（Slots）
-
-组件提供以下三个自定义内容区域的插槽：
-
-- **`titleContent`**：左侧标题区域，对应样式属性 `titleContentClass`
-- **`content`**：中间内容区域，对应样式属性 `contentClass`
-- **`downContent`**：下方扩展区域，对应样式属性 `downContentClass`
-
----
-
-## 事件
-
-**click**  
-- 触发时机：工具栏中的按钮被点击时
-- 参数：  
-  - `$event`: 原生鼠标点击事件对象  
-  - `itemId`: 被点击按钮的 `id` 值
-
----
+> 注：参考文档中 `text` 字段描述为“文本”，但类型标注为 `boolean`，可能存在笔误；实际使用建议以字符串为主。
 
 ## 使用场景
 
-### 标题  
-演示文件：`demos/page-header/title.vue`
+- **标题**：展示页面主副标题。
+- **图标**：在标题前显示业务相关图标。
+- **按钮**：提供操作入口，支持响应式布局。
+- **翻页**：适用于单据卡片等需前后切换的场景。
+- **是否可见**：动态控制页头或按钮区域的显示状态。
+- **自定义模板**：通过插槽灵活定制内容区域。
 
-### 图标  
-演示文件：`demos/page-header/icon.vue`
+## 示例与演示
 
-### 按钮（响应式工具栏）  
-演示文件：`demos/page-header/buttons.vue`  
-- 支持根据屏幕尺寸自动调整显示按钮数量
-- 可通过 `buttonClass` 设置按钮区样式（如 `col-5` 控制宽度）
+- 标题：`demos/page-header/title.vue`
+- 图标：`demos/page-header/icon.vue`
+- 按钮：`demos/page-header/buttons.vue`
+- 翻页：`demos/page-header/pagination.vue`
+- 可见性控制：`demos/page-header/visible.vue`
+- 自定义模板：`demos/page-header/template.vue`
 
-### 翻页  
-演示文件：`demos/page-header/pagination.vue`  
-- 适用于卡片类单据页面的前后翻页操作
-- 可分别控制前后翻页按钮的禁用状态
+## 事件
 
-### 可见性控制  
-演示文件：`demos/page-header/visible.vue`  
-- `visible` 控制整个页头显示/隐藏
-- `buttonsVisible` 单独控制按钮区域显示/隐藏
+- **click**：按钮点击时触发，回调函数接收原生鼠标事件和按钮 `id`。
 
-### 自定义模板  
-演示文件：`demos/page-header/template.vue`  
-- 通过插槽自定义标题、内容、扩展区域
-- 配合 `titleContentClass` / `contentClass` / `downContentClass` 设置样式
+## 技术规范
 
---- 
-
-> 💡 **提示**：  
-> - 所有样式类（如 `col-6`）基于 Farris Design 的栅格系统  
-> - 图标使用 Farris 内置图标库，可通过 `icon` 和 `iconClass` 灵活定制  
-> - 响应式工具栏在小屏设备上会自动折叠多余按钮至下拉菜单
+- Schema ID: `https://farris-design.gitee.io/page-header.schema.json`
+- 必填字段: `id`, `type`
+- 组件类型: `object`

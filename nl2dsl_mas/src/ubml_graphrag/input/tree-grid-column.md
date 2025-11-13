@@ -1,145 +1,107 @@
-# 组件：tree-grid-column (tree-grid-column)
-
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/data-grid-column.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
-
-## 概述
-A Farris data-grid-column Component
-
-## 必需字段
-- `id`
-- `type`
+# 树形表格列 (tree-grid-column)
 
 ## 属性说明
-### id
-- 类型: `string`
-- 是否必填: 是
-- 描述: The unique identifier for a data-grid-column
 
-### type
-- 类型: `string`
-- 是否必填: 是
-- 描述: The type string of data-grid-column component
-- 默认值: `"tree-grid-column"`
+**id** (`string`)
+- 必填
+- 说明：The unique identifier for a data-grid-column
 
-### allowGrouping
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `true`
+**type** (`string`)
+- 默认值：`tree-grid-column`
+- 必填
+- 说明：The type string of data-grid-column component
 
-### colspan
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
+**allowGrouping** (`boolean`)
+- 默认值：`true`
+- 说明：(Schema 中无描述)
 
-### dataType
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
+**colspan** (`number`)
+- 无
+- 说明：(Schema 中无描述)
 
-### editor
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
+**dataType** (`string`)
+- 无
+- 说明：(Schema 中无描述)
 
-### field
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
+**editor** (`object`)
+- 无
+- 说明：(Schema 中无描述)
 
-### filterable
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `true`
+**field** (`string`)
+- 无
+- 说明：(Schema 中无描述)
 
-### fixed
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 枚举取值: "left", "right"
+**filterable** (`boolean`)
+- 默认值：`true`
+- 说明：(Schema 中无描述)
 
-### align
-- 类型: `enum`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"left"`
-- 枚举取值: "left", "center", "right"
+**fixed** (`string`)
+- 无
+- 说明：(Schema 中无描述)
+- 可选值：`left` | `right`
 
-### halign
-- 类型: `enum`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"left"`
-- 枚举取值: "left", "center", "right"
+**align** (`enum`)
+- 默认值：`left`
+- 说明：(Schema 中无描述)
+- 可选值：`left` | `center` | `right`
 
-### title
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
+**halign** (`enum`)
+- 默认值：`left`
+- 说明：(Schema 中无描述)
+- 可选值：`left` | `center` | `right`
 
-### readonly
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `true`
+**title** (`string`)
+- 无
+- 说明：(Schema 中无描述)
 
-### resizable
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `true`
+**readonly** (`boolean`)
+- 默认值：`true`
+- 说明：(Schema 中无描述)
 
-### rowspan
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
+**resizable** (`boolean`)
+- 默认值：`true`
+- 说明：(Schema 中无描述)
 
-### showTips
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `true`
+**rowspan** (`number`)
+- 无
+- 说明：(Schema 中无描述)
 
-### sort
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 枚举取值: "asc", "desc", "none"
+**showTips** (`boolean`)
+- 默认值：`true`
+- 说明：(Schema 中无描述)
 
-### sortable
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `true`
+**sort** (`string`)
+- 无
+- 说明：(Schema 中无描述)
+- 可选值：`asc` | `desc` | `none`
 
-### sortOrder
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
+**sortable** (`boolean`)
+- 默认值：`true`
+- 说明：(Schema 中无描述)
 
-### tipMode
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 枚举取值: "allways", "auto"
+**sortOrder** (`number`)
+- 无
+- 说明：(Schema 中无描述)
 
-### valign
-- 类型: `enum`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"middle"`
-- 枚举取值: "top", "middle", "bottom"
+**tipMode** (`string`)
+- 无
+- 说明：(Schema 中无描述)
+- 可选值：`allways` | `auto`
 
-### visible
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `true`
+**valign** (`enum`)
+- 默认值：`middle`
+- 说明：(Schema 中无描述)
+- 可选值：`top` | `middle` | `bottom`
 
-### width
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
+**visible** (`boolean`)
+- 默认值：`true`
+- 说明：(Schema 中无描述)
+
+**width** (`number`)
+- 无
+- 说明：(Schema 中无描述)
+
+## 技术规范
+- Schema ID: https://farris-design.gitee.io/data-grid-column.schema.json
+- 必填字段: ["id", "type"]
+- 组件类型: object

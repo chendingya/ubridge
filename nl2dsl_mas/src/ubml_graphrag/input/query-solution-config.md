@@ -1,44 +1,36 @@
-# 组件：query-solution-config (query-solution-config)
-
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/query-solution-config.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
-
-## 概述
-A Farris Container Component
+# 查询方案配置 (query-solution-config)
 
 ## 属性说明
-### fieldsConfig
-- 类型: `array`
-- 是否必填: 否
-- 描述: 所有字段（树结构）
 
-### flatAllFields
-- 类型: `array`
-- 是否必填: 否
-- 描述: 所有字段（扁平化）
+**fieldsConfig** (`array`)  
+- 默认值：无  
+- 说明：所有字段（树结构）  
 
-### designViewModel
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
+**flatAllFields** (`array`)  
+- 默认值：无  
+- 说明：所有字段（扁平化）  
 
-### pageSchema
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
+**designViewModel** (`object`)  
+- 默认值：无  
+- 说明：(Schema 中无描述)  
 
-### metadataService
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
+**pageSchema** (`object`)  
+- 默认值：无  
+- 说明：(Schema 中无描述)  
 
-### viewModelId
-- 类型: `array`
-- 是否必填: 否
-- 描述: 无描述
+**metadataService** (`object`)  
+- 默认值：无  
+- 说明：(Schema 中无描述)  
 
-### eventEditor
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
+**viewModelId** (`array`)  
+- 默认值：无  
+- 说明：(Schema 中无描述)  
+
+**eventEditor** (`object`)  
+- 默认值：无  
+- 说明：(Schema 中无描述)  
+
+## 技术规范
+- Schema ID: https://farris-design.gitee.io/query-solution-config.schema.json
+- 必填字段: []
+- 组件类型: object

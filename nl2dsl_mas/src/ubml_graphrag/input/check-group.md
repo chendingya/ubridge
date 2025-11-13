@@ -1,113 +1,75 @@
-# 组件：check-group (check-group)
-
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/check-box.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
-
-## 概述
-A Farris Input Component
-
-## 必需字段
-- `type`
+# 复选框组 (check-group)
 
 ## 属性说明
-### id
-- 类型: `string`
-- 是否必填: 否
-- 描述: The unique identifier for a check box
 
-### type
-- 类型: `string`
-- 是否必填: 是
-- 描述: The type string of check box component
-- 默认值: `"check-group"`
+**id** (`string`)
+- 默认值：无
+- 说明：The unique identifier for a check box
 
-### appearance
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `{}`
+**type** (`string`)
+- 默认值：`check-group`
+- 说明：The type string of check box component
 
-### binding
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `{}`
+**appearance** (`object`)
+- 默认值：`{}`
+- 说明：(Schema 中无描述)
+- 子属性：
+  - **class** (`string`)
+  - **style** (`string`)
 
-### disabled
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**binding** (`object`)
+- 默认值：`{}`
+- 说明：(Schema 中无描述)
 
-### textField
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"name"`
+**disabled** (`boolean`)
+- 默认值：`false`
+- 说明：(Schema 中无描述)
 
-### valueField
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"value"`
+**textField** (`string`)
+- 默认值：`name`
+- 说明：(Schema 中无描述)
 
-### dataSourceType
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"static"`
+**valueField** (`string`)
+- 默认值：`value`
+- 说明：(Schema 中无描述)
 
-### data
-- 类型: `array`
-- 是否必填: 否
-- 描述: 无描述
+**dataSourceType** (`string`)
+- 默认值：`static`
+- 说明：(Schema 中无描述)
 
-### bindDataSource
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+**data** (`array`)
+- 默认值：无
+- 说明：(Schema 中无描述)
 
-### readonly
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**bindDataSource** (`string`)
+- 默认值：`""`
+- 说明：(Schema 中无描述)
 
-### tabindex
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `-1`
+**readonly** (`boolean`)
+- 默认值：`false`
+- 说明：(Schema 中无描述)
 
-### separator
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `","`
+**tabindex** (`number`)
+- 默认值：`-1`
+- 说明：(Schema 中无描述)
 
-### name
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+**separator** (`string`)
+- 默认值：`,`
+- 说明：(Schema 中无描述)
 
-### required
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**name** (`string`)
+- 默认值：`""`
+- 说明：(Schema 中无描述)
 
-### direction
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"horizontal"`
+**required** (`boolean`)
+- 默认值：`false`
+- 说明：(Schema 中无描述)
 
-## 忽略字段
-以下字段在某些场景下应该被忽略：
-- `id`
-- `appearance`
-- `binding`
-- `visible`
+**direction** (`string`)
+- 默认值：`horizontal`
+- 说明：(Schema 中无描述)
+
+## 技术规范
+- Schema ID: https://farris-design.gitee.io/check-box.schema.json
+- 必填字段: `type`
+- 组件类型: object

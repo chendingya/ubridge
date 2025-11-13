@@ -1,78 +1,61 @@
-# 组件：splitter-pane (splitter-pane)
-
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/splitter-pane.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
-
-## 概述
-A Farris Container Component
-
-## 必需字段
-- `contents`
-- `id`
-- `type`
+# 分割面板 (splitter-pane)
 
 ## 属性说明
-### id
-- 类型: `string`
-- 是否必填: 是
-- 描述: The unique identifier for a splitter
 
-### type
-- 类型: `string`
-- 是否必填: 是
-- 描述: The type string of splitter component
-- 默认值: `"splitter-pane"`
+**id** (`string`)
+- 必填
+- 说明：The unique identifier for a splitter
 
-### appearance
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `{}`
+**type** (`string`)
+- 默认值：`"splitter-pane"`
+- 必填
+- 说明：The type string of splitter component
 
-### size
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `{}`
+**appearance** (`object`)
+- 默认值：`{}`
+- 说明：(Schema 中无描述)
+- 子属性：
+  - **class** (`string`)
+  - **style** (`string`)
 
-### collapsable
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**size** (`object`)
+- 默认值：`{}`
+- 说明：(Schema 中无描述)
+- 子属性：
+  - **width** (`number`)
+  - **height** (`strnumbering`)
 
-### contents
-- 类型: `array`
-- 是否必填: 是
-- 描述: 无描述
-- 默认值: `[]`
+**collapsable** (`boolean`)
+- 默认值：`false`
+- 说明：(Schema 中无描述)
 
-### minHeight
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
+**contents** (`array`)
+- 默认值：`[]`
+- 必填
+- 说明：(Schema 中无描述)
 
-### minWidth
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
+**minHeight** (`number`)
+- 无
+- 说明：(Schema 中无描述)
 
-### position
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"left"`
-- 枚举取值: "left", "center", "right", "top", "bottom"
+**minWidth** (`number`)
+- 无
+- 说明：(Schema 中无描述)
 
-### resizable
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**position** (`string`)
+- 默认值：`"left"`
+- 说明：(Schema 中无描述)
+- 可选值：`left` | `center` | `right` | `top` | `bottom`
 
-### visible
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `true`
+**resizable** (`boolean`)
+- 默认值：`false`
+- 说明：(Schema 中无描述)
+
+**visible** (`number`)
+- 默认值：`true`
+- 说明：(Schema 中无描述)
+
+## 技术规范
+- Schema ID: https://farris-design.gitee.io/splitter-pane.schema.json
+- 必填字段: id, type, contents
+- 组件类型: object

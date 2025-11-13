@@ -1,49 +1,37 @@
-# 组件：response-form (response-form)
-
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/response-form.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
-
-## 概述
-A Farris Data Collection Component
-
-## 必需字段
-- `contents`
-- `id`
-- `type`
+# 响应表单 (response-form)
 
 ## 属性说明
-### id
-- 类型: `string`
-- 是否必填: 是
-- 描述: The unique identifier for a form group
 
-### type
-- 类型: `string`
-- 是否必填: 是
-- 描述: The type string of form group component
-- 默认值: `"response-form"`
+**id** (`string`)  
+- 必填  
+- 说明：The unique identifier for a form group  
 
-### appearance
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `{}`
+**type** (`string`)  
+- 默认值：`"response-form"`  
+- 必填  
+- 说明：The type string of form group component  
 
-### contents
-- 类型: `array`
-- 是否必填: 是
-- 描述: 无描述
-- 默认值: `[]`
+**appearance** (`object`)  
+- 默认值：`{}`  
+- 说明：(Schema 中无描述)  
+- 子属性：
+  - **class** (`string`)
+  - **style** (`string`)
 
-### visible
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `true`
+**contents** (`array`)  
+- 默认值：`[]`  
+- 必填  
+- 说明：(Schema 中无描述)  
 
-### labelAutoOverflow
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**visible** (`boolean`)  
+- 默认值：`true`  
+- 说明：(Schema 中无描述)  
+
+**labelAutoOverflow** (`boolean`)  
+- 默认值：`false`  
+- 说明：(Schema 中无描述)  
+
+## 技术规范
+- Schema ID: https://farris-design.gitee.io/response-form.schema.json
+- 必填字段: `id`, `type`, `contents`
+- 组件类型: object

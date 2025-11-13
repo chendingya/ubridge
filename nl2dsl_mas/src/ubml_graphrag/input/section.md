@@ -1,183 +1,143 @@
-# Section 面板（`section`）
+# Section 面板 (section)
 
-Section 组件为开发者提供了一个具有标题的组件容器，支持收折、最大化、自定义头部与扩展区域等高级功能，适用于构建结构清晰、交互丰富的表单或布局界面。
-
----
+Section 组件为开发者提供了一个具有标题的组件容器，支持收折、最大化、自定义头部与扩展区域等功能。
 
 ## 属性说明
 
-**`id`** (`string`)  
+**id** (`string`)  
 - 必填  
 - 说明：Section 的唯一标识符。
 
-**`type`** (`string`)  
+**type** (`string`)  
 - 默认值：`"section"`  
 - 说明：组件类型字符串，固定为 `"section"`。
 
-**`appearance`** (`object`)  
+**appearance** (`object`)  
 - 默认值：`{}`  
-- 说明：外观配置对象，用于设置组件的样式类和内联样式。
-  - **`class`** (`string`)：自定义 CSS 类名。
-  - **`style`** (`string`)：内联样式字符串。
+- 说明：组件外观配置对象。  
+  - **class** (`string`)：自定义 CSS 类名。  
+  - **style** (`string`)：内联样式字符串。
 
-**`contentClass`** (`string`)  
+**contentClass** (`string`)  
 - 默认值：`""`  
 - 说明：内容区域的自定义 CSS 类名。
 
-**`contents`** (`array`)  
+**contents** (`array`)  
 - 默认值：`[]`  
 - 必填  
-- 说明：Section 内容区域所包含的子组件列表（UBML 节点数组）。
+- 说明：Section 内容区域包含的子组件列表。
 
-**`enableAccordion`** (`string`)  
+**enableAccordion** (`string`)  
 - 默认值：`""`  
-- 说明：是否启用收折功能。可选值：
-  - `""`：不启用收折
-  - `"default"`：默认收折（点击按钮隐藏全部内容）
-  - `"custom"`：自定义收折（需配合特定 CSS 类实现部分节点可见）
+- 说明：是否启用收折功能。  
+  - 可选值：`""`（不启用） | `"default"`（默认收折） | `"custom"`（自定义收折）
 
-**`accordionMode`** (`string`)  
+**accordionMode** (`string`)  
 - 默认值：`"default"`  
-- 说明：收折模式，当前仅支持 `"default"`。
+- 说明：收折模式，通常与 `enableAccordion` 配合使用。
 
-**`enableMaximize`** (`boolean`)  
+**enableMaximize** (`boolean`)  
 - 默认值：`false`  
-- 说明：是否启用最大化功能。启用后将在头部显示最大化/还原按钮。
+- 说明：是否启用最大化功能。
 
-**`expanded`** (`boolean`)  
+**expanded** (`boolean`)  
 - 默认值：`true`  
-- 说明：（Schema 中定义）控制内容区域是否展开。但参考文档中使用的是 `expandStatus`，可能存在命名差异。
+- 说明：内容区域当前是否展开（运行时状态）。
 
-**`expandStatus`** (`boolean`)  
+**expandStatus** (`boolean`)  
 - 默认值：`true`  
-- 说明：组件默认的展开状态。`true` 表示初始展开，`false` 表示初始收起。
+- 说明：组件默认的展开状态（初始化时使用）。
 
-> ⚠️ **注意**：`expanded` 与 `expandStatus` 同时存在于 Schema 中，但参考文档仅提及 `expandStatus`。建议以 `expandStatus` 为准。
-
-**`fill`** (`boolean`)  
+**fill** (`boolean`)  
 - 默认值：`false`  
 - 说明：内容区域是否占满父容器的剩余空间。
 
-**`headerClass`** (`string`)  
+**headerClass** (`string`)  
 - 默认值：`""`  
-- 说明：头部区域的自定义 CSS 类名。仅在使用 `header` 插槽自定义头部模板时生效。
+- 说明：头部区域的自定义 CSS 类名，仅在使用 `header` 插槽时生效。
 
-**`size`** (`object`)  
+**size** (`object`)  
 - 默认值：`null`  
-- 说明：显式设置组件尺寸。
-  - **`width`** (`number`)：宽度（像素）
-  - **`height`** (`number`)：高度（像素）
+- 说明：组件尺寸配置。  
+  - **width** (`number`)：宽度（像素）。  
+  - **height** (`number`)：高度（像素）。
 
-**`showHeader`** (`string`)  
+**showHeader** (`string`)  
 - 默认值：`true`  
-- 说明：是否显示头部区域。  
-> 📝 **类型不一致**：Schema 定义为 `string`，但参考文档描述为 `boolean`，且默认值为 `true`。实际使用中应传入布尔值（如 `"true"` 或 `"false"` 字符串？），但更可能是 Schema 定义错误，**建议按 `boolean` 使用**。
+- 说明：是否显示头部区域。注意：Schema 中类型为 `string`，但参考文档描述为布尔语义，实际使用建议以布尔值 `"true"` / `"false"` 字符串形式传入。
 
-**`mainTitle`** (`string`)  
+**mainTitle** (`string`)  
 - 默认值：`""`  
-- 说明：面板主标题文本。
+- 说明：面板主标题。
 
-**`subTitle`** (`string`)  
+**subTitle** (`string`)  
 - 默认值：`""`  
-- 说明：面板副标题文本。
+- 说明：面板副标题。
 
-**`headerContentClass`** (`string`)  
+**headerContentClass** (`string`)  
 - 默认值：`""`  
-- 说明：头部中间内容区域的自定义 CSS 类名。仅在使用 `headerContent` 插槽时生效。
+- 说明：头部中间内容区域的自定义 CSS 类名，配合 `headerContent` 插槽使用。
 
-**`extendClass`** (`string`)  
+**extendClass** (`string`)  
 - 默认值：`""`  
-- 说明：扩展区域（位于头部与内容之间）的自定义 CSS 类名。仅在使用 `extend` 插槽时生效。
+- 说明：扩展区域（头部与内容之间）的自定义 CSS 类名，配合 `extend` 插槽使用。
 
-**`visible`** (`boolean`)  
+**visible** (`boolean`)  
 - 默认值：`true`  
-- 说明：组件是否可见。`false` 时整个 Section 将被隐藏。
+- 说明：组件是否可见。
 
-**`toolbar`** (`object`)  
+**toolbar** (`object`)  
 - 默认值：`null`  
-- 说明：工具栏配置。
-  - **`type`** (`string`)：固定为 `"section-toolbar"`
-  - **`position`** (`string`)：工具栏位置，默认 `"inHead"`（位于头部内）
-  - **`buttons`** (`array`)：工具栏按钮配置数组（参考文档未给出按钮结构，但示例中使用）
+- 说明：工具栏配置。  
+  - **type** (`string`)：默认为 `"section-toolbar"`。  
+  - **position** (`string`)：工具栏位置，默认 `"inHead"`（头部内）。  
+  - **buttons** (`array`)：工具栏按钮配置数组，默认为空。
 
----
+## 使用场景
 
-## 插槽（Slots）
+- 基本用法
+- 是否显示头部区域
+- 是否可见
+- 收折内容区域（默认收折 / 自定义收折）
+- 默认展开状态
+- 最大化
+- 按钮（工具栏）
+- 填充（内容区域占满父容器）
+- 自定义头部模板
+- 自定义头部标题模板
+- 自定义头部内容区域模板
+- 自定义扩展区域模板
 
-| 插槽名           | 说明                         |
-|------------------|------------------------------|
-| `header`         | 自定义整个头部区域模板       |
-| `headerTitle`    | 自定义头部标题部分模板       |
-| `headerContent`  | 自定义头部中间内容区域模板   |
-| `extend`         | 自定义头部与内容之间的扩展区域模板 |
+## 示例与演示
 
-> 💡 使用对应插槽时，可通过 `headerClass`、`headerContentClass`、`extendClass` 分别为各区域添加样式。
+- `{demos/section/basic.vue}`：基本用法
+- `{demos/section/show-header.vue}`：控制头部显示
+- `{demos/section/visible.vue}`：控制组件可见性
+- `{demos/section/collapse-expand.vue}`：收折内容区域（含自定义收折样式要求）
+- `{demos/section/expand-status.vue}`：设置默认展开状态
+- `{demos/section/maximize.vue}`：启用最大化功能
+- `{demos/section/toolbar.vue}`：配置工具栏按钮
+- `{demos/section/fill.vue}`：启用填充模式
+- `{demos/section/header-template.vue}`：自定义整个头部（使用 `header` 插槽 + `headerClass`）
+- `{demos/section/title-template.vue}`：自定义标题（使用 `headerTitle` 插槽）
+- `{demos/section/header-content-template.vue}`：自定义头部中间内容（使用 `headerContent` 插槽 + `headerContentClass`）
+- `{demos/section/extend-area-template.vue}`：自定义扩展区域（使用 `extend` 插槽 + `extendClass`）
 
----
+> **自定义收折实现要求**：  
+> 若使用 `enableAccordion="custom"`，需满足以下条件：  
+> 1. 为 Section 添加自定义样式类 `f-section-form`；  
+> 2. 内容区域外层容器需包含 `f-form-layout` 类；  
+> 3. 收折后仍需显示的节点需添加 `f-state-visible` 类。
 
-## 使用场景与演示
+## 插槽
 
-### 基本用法  
-演示文件：`demos/section/basic.vue`
-
-### 是否显示头部区域  
-演示文件：`demos/section/show-header.vue`
-
-### 是否可见  
-演示文件：`demos/section/visible.vue`
-
-### 收折内容区域  
-- **默认收折**：隐藏全部内容  
-- **自定义收折**：需满足以下条件：
-  1. Section 添加样式类 `f-section-form`
-  2. 内容区域外层包裹容器，并添加 `f-form-layout` 类
-  3. 需在收折后仍显示的节点上添加 `f-state-visible` 类  
-演示文件：`demos/section/collapse-expand.vue`
-
-### 默认展开状态  
-演示文件：`demos/section/expand-status.vue`
-
-### 最大化功能  
-演示文件：`demos/section/maximize.vue`
-
-### 工具栏按钮  
-演示文件：`demos/section/toolbar.vue`
-
-### 填充父容器剩余空间  
-演示文件：`demos/section/fill.vue`
-
-### 自定义头部模板  
-- 使用 `header` 插槽  
-- 可通过 `headerClass` 添加样式  
-演示文件：`demos/section/header-template.vue`
-
-### 自定义头部标题模板  
-- 使用 `headerTitle` 插槽  
-演示文件：`demos/section/title-template.vue`
-
-### 自定义头部内容区域模板  
-- 使用 `headerContent` 插槽  
-- 可通过 `headerContentClass` 添加样式  
-演示文件：`demos/section/header-content-template.vue`
-
-### 自定义扩展区域模板  
-- 使用 `extend` 插槽  
-- 可通过 `extendClass` 添加样式  
-演示文件：`demos/section/extend-area-template.vue`
-
----
+- **header**：替换整个头部区域。
+- **headerTitle**：替换头部标题部分。
+- **headerContent**：替换头部中间内容区域。
+- **extend**：自定义头部与内容之间的扩展区域。
 
 ## 技术规范
 
-- **Schema ID**: `https://farris-design.gitee.io/section.schema.json`
-- **必填字段**: `id`, `type`, `contents`
-- **组件类型**: `section`
-- **默认展开**: `true`
-- **默认可见**: `true`
-- **收折模式**: 支持默认收折与自定义收折（需样式配合）
-- **工具栏位置**: 默认 `inHead`（嵌入头部）
-
-> 🔔 **重要提示**：  
-> - `showHeader` 在 Schema 中定义为 `string`，但语义和默认值均为布尔型，**实际使用建议传入布尔值**（框架内部可能做类型转换）。  
-> - `expanded` 与 `expandStatus` 功能重复，**优先使用 `expandStatus`**。  
-> - 自定义收折功能依赖特定 CSS 类，务必按文档要求添加样式类以确保行为正确。
+- Schema ID: `https://farris-design.gitee.io/section.schema.json`
+- 必填字段: `id`, `type`, `contents`
+- 组件类型: `object`

@@ -1,113 +1,77 @@
-# 组件：item-collection-editor (item-collection-editor)
-
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/radio-group.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
-
-## 概述
-A Farris Input Component
-
-## 必需字段
-- `id`
-- `type`
+# 项编辑器 (item-collection-editor)
 
 ## 属性说明
-### id
-- 类型: `string`
-- 是否必填: 是
-- 描述: The unique identifier for a item-collection-editor
 
-### type
-- 类型: `string`
-- 是否必填: 是
-- 描述: The type string of item-collection-editor component
-- 默认值: `"item-collection-editor"`
+**id** (`string`)  
+- 必填  
+- 说明：The unique identifier for a item-collection-editor  
 
-### requiredFields
-- 类型: `array`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `[]`
+**type** (`string`)  
+- 默认值：`"item-collection-editor"`  
+- 必填  
+- 说明：The type string of item-collection-editor component  
 
-### uniqueFields
-- 类型: `array`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `[]`
+**requiredFields** (`array`)  
+- 默认值：`[]`  
+- 说明：(Schema 中无描述)  
 
-### dynamicMappingKeys
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**uniqueFields** (`array`)  
+- 默认值：`[]`  
+- 说明：(Schema 中无描述)  
 
-### columns
-- 类型: `array`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `[]`
+**dynamicMappingKeys** (`boolean`)  
+- 默认值：`false`  
+- 说明：(Schema 中无描述)  
 
-### modalTitle
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+**columns** (`array`)  
+- 默认值：`[]`  
+- 说明：(Schema 中无描述)  
 
-### canEmpty
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `true`
+**modalTitle** (`string`)  
+- 默认值：`""`  
+- 说明：(Schema 中无描述)  
 
-### valueField
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"value"`
+**canEmpty** (`boolean`)  
+- 默认值：`true`  
+- 说明：(Schema 中无描述)  
 
-### nameField
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"name"`
+**valueField** (`string`)  
+- 默认值：`"value"`  
+- 说明：(Schema 中无描述)  
 
-### idField
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"value"`
+**nameField** (`string`)  
+- 默认值：`"name"`  
+- 说明：(Schema 中无描述)  
 
-### readonly
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `false`
+**idField** (`string`)  
+- 默认值：`"value"`  
+- 说明：(Schema 中无描述)  
 
-### modelValue
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `""`
+**readonly** (`boolean`)  
+- 默认值：`false`  
+- 说明：(Schema 中无描述)  
 
-### beforeSubmit
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
+**modelValue** (`string`)  
+- 默认值：`""`  
+- 说明：(Schema 中无描述)  
 
-### title
-- 类型: `string`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `"项编辑器"`
+**beforeSubmit** (`object`)  
+- 默认值：`null`  
+- 说明：(Schema 中无描述)  
 
-### modalWidth
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `900`
+**title** (`string`)  
+- 默认值：`"项编辑器"`  
+- 说明：(Schema 中无描述)  
 
-### modalHeight
-- 类型: `number`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `600`
+**modalWidth** (`number`)  
+- 默认值：`900`  
+- 说明：(Schema 中无描述)  
+
+**modalHeight** (`number`)  
+- 默认值：`600`  
+- 说明：(Schema 中无描述)  
+
+## 技术规范
+- Schema ID: https://farris-design.gitee.io/radio-group.schema.json
+- 必填字段: `id`, `type`
+- 组件类型: object

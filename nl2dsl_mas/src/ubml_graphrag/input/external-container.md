@@ -1,48 +1,40 @@
-# 组件：external-container (external-container)
-
-## 元信息
-- **Schema ID**: https://farris-design.gitee.io/external-container.schema.json
-- **Schema 版本**: https://json-schema.org/draft/2020-12/schema
-
-## 概述
-A Farris Visual Component
-
-## 必需字段
-- `externalComponent`
-- `id`
-- `type`
+# 外部容器组件 (external-container)
 
 ## 属性说明
-### id
-- 类型: `string`
-- 是否必填: 是
-- 描述: The unique identifier for a external-container
 
-### type
-- 类型: `string`
-- 是否必填: 是
-- 描述: The type string of external-container
-- 默认值: `"external-container"`
+**id** (`string`)  
+- 必填  
+- 说明：The unique identifier for a external-container  
 
-### appearance
-- 类型: `object`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `{}`
+**type** (`string`)  
+- 默认值：`external-container`  
+- 必填  
+- 说明：The type string of external-container  
 
-### visible
-- 类型: `boolean`
-- 是否必填: 否
-- 描述: 无描述
-- 默认值: `true`
+**appearance** (`object`)  
+- 默认值：`{}`  
+- 说明：(Schema 中无描述)  
+- 子属性：
+  - **class** (`string`)
+    - 说明：(Schema 中无描述)
+  - **style** (`string`)
+    - 默认值：`""`
+    - 说明：(Schema 中无描述)
 
-### url
-- 类型: `string`
-- 是否必填: 否
-- 描述: The url that load the schema from
+**visible** (`boolean`)  
+- 默认值：`true`  
+- 说明：(Schema 中无描述)  
 
-### externalComponent
-- 类型: `ojbect`
-- 是否必填: 是
-- 描述: The unique identifier for component
-- 默认值: `{}`
+**url** (`string`)  
+- 无默认值  
+- 说明：The url that load the schema from  
+
+**externalComponent** (`ojbect`)  
+- 默认值：`{}`  
+- 必填  
+- 说明：The unique identifier for component  
+
+## 技术规范
+- Schema ID: https://farris-design.gitee.io/external-container.schema.json
+- 必填字段: `id`, `type`, `externalComponent`
+- 组件类型: object
