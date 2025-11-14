@@ -30,20 +30,20 @@ env/
 # ===== UV Lock =====
 uv.lock
 
-# ===== GraphRAG Generated Files (Large, can be rebuilt) =====
-# 这些文件会在运行 build_knowledge_graph.py 时自动生成
-# 注意：如果这些文件已经被Git跟踪，需要先执行 git rm --cached <file> 命令取消跟踪
-ubml_graphrag/output/
+# ===== GraphRAG Generated Files =====
+# cache和logs可以忽略（临时文件）
 ubml_graphrag/cache/
-ubml_graphrag/input/
 ubml_graphrag/logs/
 ubml_graphrag/.env
 
-# src/nl2dsl_mas/ubml_graphrag/output/
 src/nl2dsl_mas/ubml_graphrag/cache/
-# src/nl2dsl_mas/ubml_graphrag/input/
-# src/nl2dsl_mas/ubml_graphrag/logs/
+src/nl2dsl_mas/ubml_graphrag/logs/
 src/nl2dsl_mas/ubml_graphrag/.env
+
+# 注意：output和input目录已构建好，建议提交到Git让用户直接使用
+# 如果不想提交output（7.39MB），可以取消下面两行的注释：
+# src/ubml_graphrag/output/
+# src/nl2dsl_mas/ubml_graphrag/output/
 
 # ===== Keep These (Configuration & Source) =====
 # 以下文件应该保留在版本控制中：
