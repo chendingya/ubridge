@@ -11,9 +11,30 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Iterator, List, Any
 import json
+import os
 from jsonschema import Draft202012Validator, ValidationError
 
 from mcp.server.fastmcp import FastMCP
+import logging
+
+# Configure verbose logging to help debugging MCP/GraphRAG calls
+logging.basicConfig(
+	level=logging.DEBUG,
+	format='[%(asctime)s] %(levelname)s %(name)s: %(message)s',
+)
+logger = logging.getLogger(__name__)
+logger.debug('UBML MCP server module imported')
+
+# 加载环境变量（确保 DASHSCOPE_API_KEY 等可用）
+try:
+	from dotenv import load_dotenv
+	# 从项目根目录加载 .env
+	_project_root = Path(__file__).resolve().parents[2]
+	_env_file = _project_root / ".env"
+	if _env_file.exists():
+		load_dotenv(_env_file)
+except ImportError:
+	pass  # dotenv 不是必需的，环境变量可能已经设置
 
 # GraphRAG 集成
 try:
@@ -282,8 +303,13 @@ if GRAPHRAG_AVAILABLE:
 		Returns:
 			JSON 字符串，包含查询结果和状态信息
 		"""
+		logger.info(f"search_ubml_local called with query='{query}', top_k={top_k}")
+		logger.debug("About to call run_graphrag_query")
 		result = run_graphrag_query(query, method="local", top_k=top_k)
-		return json.dumps(result, ensure_ascii=False, indent=2)
+		logger.debug(f"run_graphrag_query returned, success={result.get('success')}")
+		output = json.dumps(result, ensure_ascii=False, indent=2)
+		logger.info(f"search_ubml_local returning {len(output)} chars")
+		return output
 	
 	
 	@mcp.tool()
@@ -296,8 +322,13 @@ if GRAPHRAG_AVAILABLE:
 		Returns:
 			JSON 字符串，包含查询结果和状态信息
 		"""
+		logger.info(f"search_ubml_global called with query='{query}'")
+		logger.debug("About to call run_graphrag_query")
 		result = run_graphrag_query(query, method="global")
-		return json.dumps(result, ensure_ascii=False, indent=2)
+		logger.debug(f"run_graphrag_query returned, success={result.get('success')}")
+		output = json.dumps(result, ensure_ascii=False, indent=2)
+		logger.info(f"search_ubml_global returning {len(output)} chars")
+		return output
 	
 	
 	@mcp.tool()
@@ -389,6 +420,10 @@ def read_prompt(filename: str) -> str:
 # ---------- Run helper ----------
 def run() -> None:  # entry point for script execution
 	# Import here to avoid mandatory dependency at import time if not needed.
+	mcp.run()
+
+
+if __name__ == "__main__":
 	mcp.run()
 
 
