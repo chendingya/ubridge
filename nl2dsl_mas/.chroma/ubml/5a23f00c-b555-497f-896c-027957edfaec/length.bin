@@ -1,0 +1,1 @@
+invalid type: string "     \"type\": \"boolean\",\n      \"default\": true\n    },\n    \"onClick\": {\n      \"description\": \"点击按钮时触发的事件处理逻辑，通常填写事件处理函数名称或表达式。\",\n      \"type\": \"string\",\n      \"default\": \"\"\n    }\n  },\n  \"required\": [\n    \"id\",\n    \"type\"\n  ]\n}", expected f64oolean  },\n    \"type\": {\n      ,

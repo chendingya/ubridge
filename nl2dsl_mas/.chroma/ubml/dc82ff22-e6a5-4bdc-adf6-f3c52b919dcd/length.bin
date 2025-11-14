@@ -1,5 +1,0 @@
-ces.
-
-- `metadata/route/*.pf`: Pageflow and routing metadata. `.pf` files describe the navigation structure, page transitions, and routing logic for the application, enabling dynamic navigation flows.
-
-,\n        \"pageList\": {\n            \"firstText\": \"每頁\",\n            \"lastText\": \"條\"\n        },\n        \"previous\": \"上一頁\",\n        \"next\": \"下一頁\",\n        \"}

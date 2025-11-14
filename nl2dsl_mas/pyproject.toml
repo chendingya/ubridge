@@ -20,6 +20,7 @@ dependencies = [
 ## ubml = "nl2dsl_mas.ubml:run"  # after you implement a run() in ubml.py
 [project.scripts]
 ubml-mcp = "nl2dsl_mas.ubml:run"
+build-rag = "nl2dsl_mas.build_rag:build_rag"
 
 [build-system]
 requires = ["hatchling"]
