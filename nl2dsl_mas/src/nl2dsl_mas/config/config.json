@@ -2,7 +2,9 @@
     "schemas_directory": "schemas",
     "references_directory": "references",
     "prompts_directory": "prompts",
+    "chroma_path": ".chroma/ubml",
+    "embedding_model": "text-embedding-v3",
     "graphrag_enabled": true,
     "graphrag_root": "src/ubml_graphrag",
-    "description": "UBML MCP Server configuration for schemas, references, prompts and GraphRAG access"
+    "description": "UBML MCP Server configuration for schemas, references, prompts and vector RAG access"
 }
