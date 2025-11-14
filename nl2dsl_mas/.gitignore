@@ -37,6 +37,7 @@ ubml_graphrag/logs/
 ubml_graphrag/.env
 
 src/ubml_graphrag/cache/
+src/ubml_graphrag/output/
 src/ubml_graphrag/logs/
 src/ubml_graphrag/.env
 
