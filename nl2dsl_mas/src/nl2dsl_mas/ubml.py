@@ -448,15 +448,9 @@ def _get_schema_collection(model_name: str | None = None):
 	return client.get_or_create_collection(name=name, embedding_function=ef)
 
 
-def _iter_schema_chunks() -> Iterator[dict]:  # backward-compatible name
-	for file_path in _iter_rag_source_files():
-		for chunk in _file_to_chunks(file_path):
-			yield chunk
-
-
 @mcp.tool()
 def build_schema_vector_index(model: str | None = None, reset: bool = False, batch_size: int = 10, max_chars: int = 1500, overlap_chars: int = 200) -> dict:
-	"""构建通用文件向量索引（兼容旧名称）。
+	"""UBML: 构建通用文件向量索引（兼容旧名称）。
 
 	将 schemas / references / prompts 下的文件进行通用段落切分并写入 Chroma。
 	Args:
@@ -509,13 +503,13 @@ def build_schema_vector_index(model: str | None = None, reset: bool = False, bat
 
 @mcp.tool()
 def build_file_vector_index(model: str | None = None, reset: bool = False, batch_size: int = 10, max_chars: int = 1500, overlap_chars: int = 200) -> dict:
-	"""新接口：构建普通文件向量索引（功能同 build_schema_vector_index）。"""
+	"""UBML: 构建普通文件向量索引（功能同 build_schema_vector_index）。"""
 	return build_schema_vector_index(model=model, reset=reset, batch_size=batch_size, max_chars=max_chars, overlap_chars=overlap_chars)
 
 
 @mcp.tool()
 def schema_vector_stats() -> dict:
-	"""Return Chroma collection stats (count, path)."""
+	"""UBML: Return Chroma collection stats (count, path)."""
 	coll = _get_schema_collection(None)
 	try:
 		cnt = coll.count()
