@@ -622,7 +622,7 @@ def main() -> None:
             print("🧹 清理旧文档...")
             shutil.rmtree(docs_dir)
             print("✓ 已清理\n")
-        # 加载环境变量 - 从 GraphRAG 项目目录中的 .env 加载百炼配置
+        # 加载环境变量 - 统一从 GraphRAG 项目目录中的 .env 加载百炼配置
         print("🔑 Loading configuration...")
         graphrag_env = graphrag_root / ".env"
         if graphrag_env.exists():

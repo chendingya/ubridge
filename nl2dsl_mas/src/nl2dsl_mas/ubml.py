@@ -19,8 +19,16 @@ import math
 import os
 from dotenv import load_dotenv
 
-# 加载 .env 文件
-load_dotenv()
+# 优先从 src/ubml_graphrag/.env 加载配置（统一行为）
+_project_root = Path(__file__).resolve().parents[2]
+_graphrag_env = _project_root / "src" / "ubml_graphrag" / ".env"
+if _graphrag_env.exists():
+	load_dotenv(dotenv_path=_graphrag_env, override=True)
+else:
+	# 回退到仓库根 .env
+	_root_env = _project_root / ".env"
+	if _root_env.exists():
+		load_dotenv(dotenv_path=_root_env, override=True)
 
 import chromadb
 from chromadb.utils import embedding_functions
@@ -36,16 +44,6 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 logger.debug('UBML MCP server module imported')
 
-# 加载环境变量（确保 DASHSCOPE_API_KEY 等可用）
-try:
-	from dotenv import load_dotenv
-	# 从项目根目录加载 .env
-	_project_root = Path(__file__).resolve().parents[2]
-	_env_file = _project_root / ".env"
-	if _env_file.exists():
-		load_dotenv(_env_file)
-except ImportError:
-	pass  # dotenv 不是必需的，环境变量可能已经设置
 
 # GraphRAG 集成
 try:

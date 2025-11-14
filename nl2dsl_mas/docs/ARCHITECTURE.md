@@ -223,7 +223,7 @@ src/ubml_graphrag/output/
 │   ├── text: string             (文本内容)
 │   ├── document_id: string      (所属文档)
 │   ├── n_tokens: int            (Token 数量)
-│   └── embedding: list[float]   (向量表示, 1536 维)
+│   └── embedding: list[float]   (向量表示)
 │
 ├── communities.parquet           [103 个社区]
 │   ├── id: string               (社区 ID)
@@ -489,7 +489,6 @@ default_embedding_model:
 
 **特点**:
 - **中文优化**: 专为中文语义理解设计
-- **向量维度**: 1536 维（与 OpenAI text-embedding-3-small 相同）
 - **最大 Token**: 8192 tokens/请求
 - **批量处理**: 支持批量嵌入，最多 10 个/批
 

@@ -14,6 +14,7 @@ import logging
 import time
 from pathlib import Path
 from typing import Any
+from dotenv import load_dotenv
 
 # logger for graphrag wrapper
 logger = logging.getLogger(__name__)
@@ -21,6 +22,14 @@ logger.setLevel(logging.DEBUG)  # 确保 DEBUG 级别生效
 
 # GraphRAG 根目录
 _GRAPHRAG_ROOT = Path(__file__).resolve().parents[2] / "src" / "ubml_graphrag"
+
+# 统一从 GraphRAG 项目目录加载 .env
+_env_file = _GRAPHRAG_ROOT / ".env"
+if _env_file.exists():
+    load_dotenv(dotenv_path=_env_file, override=True)
+    logger.debug(f"Loaded environment from {_env_file}")
+else:
+    logger.warning(f"No .env file found at {_env_file}")
 
 
 def ensure_graphrag_initialized() -> dict[str, Any]:

@@ -36,9 +36,10 @@ ubml_graphrag/cache/
 ubml_graphrag/logs/
 ubml_graphrag/.env
 
-src/nl2dsl_mas/ubml_graphrag/cache/
-src/nl2dsl_mas/ubml_graphrag/logs/
-src/nl2dsl_mas/ubml_graphrag/.env
+src/ubml_graphrag/cache/
+src/ubml_graphrag/output/
+src/ubml_graphrag/logs/
+src/ubml_graphrag/.env
 
 # 注意：output和input目录已构建好，建议提交到Git让用户直接使用
 # 如果不想提交output（7.39MB），可以取消下面两行的注释：
