@@ -21,6 +21,7 @@ dependencies = [
 [project.scripts]
 ubml-mcp = "nl2dsl_mas.ubml:run"
 build-rag = "nl2dsl_mas.build_rag:build_rag"
+build-knowledge-graph = "nl2dsl_mas.build_knowledge_graph:main"
 
 [build-system]
 requires = ["hatchling"]
