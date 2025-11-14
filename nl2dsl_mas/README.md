@@ -216,10 +216,10 @@ nl2dsl_mas/
 
 - [x] 基础 MCP Server 框架搭建
 - [x] 实现 Resources：Schema 文件访问
-- [ ] 实现 Tools：语义搜索和验证
-- [ ] 集成 ChromaDB 向量数据库
-- [ ] 添加 Prompts：交互模板
-- [ ] 构建知识图谱：元模型关联关系
+- [x] 实现 Tools：语义搜索和验证
+- [x] 集成 ChromaDB 向量数据库
+- [x] 添加 Prompts：交互模板
+- [x] 构建知识图谱：元模型关联关系
 - [ ] 单元测试和集成测试
 - [ ] 性能优化和文档完善
 
