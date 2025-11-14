@@ -34,15 +34,15 @@ import chromadb
 from chromadb.utils import embedding_functions
 
 from mcp.server.fastmcp import FastMCP
-import logging
+# import logging
 
-# Configure verbose logging to help debugging MCP/GraphRAG calls
-logging.basicConfig(
-	level=logging.DEBUG,
-	format='[%(asctime)s] %(levelname)s %(name)s: %(message)s',
-)
-logger = logging.getLogger(__name__)
-logger.debug('UBML MCP server module imported')
+# # Configure verbose logging to help debugging MCP/GraphRAG calls
+# logging.basicConfig(
+# 	level=logging.DEBUG,
+# 	format='[%(asctime)s] %(levelname)s %(name)s: %(message)s',
+# )
+# logger = logging.getLogger(__name__)
+# logger.debug('UBML MCP server module imported')
 
 
 # GraphRAG 集成
