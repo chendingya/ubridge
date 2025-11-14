@@ -12,6 +12,17 @@ from pathlib import Path
 from typing import Iterator, List, Any
 import json
 from jsonschema import Draft202012Validator, ValidationError
+import re
+from collections import Counter
+import math
+import os
+from dotenv import load_dotenv
+
+# 加载 .env 文件
+load_dotenv()
+
+import chromadb
+from chromadb.utils import embedding_functions
 
 from mcp.server.fastmcp import FastMCP
 
@@ -46,6 +57,8 @@ _ROOT_DIR = Path(__file__).resolve().parents[2]
 _SCHEMAS_DIR = (_ROOT_DIR / _CFG.get("schemas_directory", "schemas")).expanduser().resolve()
 _REFERENCES_DIR = (_ROOT_DIR / _CFG.get("references_directory", "references")).expanduser().resolve()
 _PROMPTS_DIR = (_ROOT_DIR / _CFG.get("prompts_directory", "prompts")).expanduser().resolve()
+_CHROMA_PATH = (_ROOT_DIR / _CFG.get("chroma_path", ".chroma/ubml")).expanduser().resolve()
+_EMBED_MODEL_DEFAULT = _CFG.get("embedding_model", "text-embedding-v3")
 
 
 # ---------- Safe file helpers ----------
@@ -97,6 +110,181 @@ def _load_json_safe(base: Path, relpath: str) -> Any:
 		return json.loads(text)
 	except json.JSONDecodeError as e:
 		raise ValueError(f"Invalid JSON in {relpath}: {e.msg} (line {e.lineno} col {e.colno})") from e
+
+
+### -------- Simplified generic file chunking for RAG --------
+def _iter_rag_source_files() -> Iterator[Path]:
+	"""Yield text/JSON files from schemas, references (recursive), prompts (recursive)."""
+	targets = [(_SCHEMAS_DIR, False), (_REFERENCES_DIR, True), (_PROMPTS_DIR, True)]
+	exts = (".json", ".schema.json", ".md", ".txt")
+	for base, recursive in targets:
+		if not base.exists():
+			continue
+		iterable = base.rglob("*") if recursive else base.iterdir()
+		for p in iterable:
+			if p.is_file() and (p.suffix.lower() in exts or any(p.name.endswith(e) for e in exts)):
+				if p.name.startswith('.'):
+					continue
+				yield p
+
+
+def _file_to_chunks(path: Path, max_chars: int = 1500, overlap_chars: int = 200) -> List[dict]:
+	"""Convert one file into generic chunks.
+
+	Strategy:
+	  - JSON: add a summary chunk listing top-level keys; then treat raw text like markdown.
+	  - Markdown/Text/Other: split by blank lines, merge until max_chars.
+	  - Long paragraphs are sliced hard every max_chars.
+	Returns list of {filename, section, text}.
+	"""
+	if _is_relative_to(path, _SCHEMAS_DIR):
+		rel = path.relative_to(_SCHEMAS_DIR).as_posix()
+	elif _is_relative_to(path, _REFERENCES_DIR):
+		rel = path.relative_to(_REFERENCES_DIR).as_posix()
+	elif _is_relative_to(path, _PROMPTS_DIR):
+		rel = path.relative_to(_PROMPTS_DIR).as_posix()
+	else:
+		rel = path.name
+	raw = path.read_text(encoding="utf-8", errors="ignore")
+	chunks: List[dict] = []
+	section_idx = 0
+	# JSON summary
+	if path.suffix.lower() in (".json", ".schema.json"):
+		try:
+			data = json.loads(raw)
+			if isinstance(data, dict):
+				keys = list(data.keys())
+				summary = f"JSON keys: {', '.join(keys[:50])}" if keys else "JSON object"
+				chunks.append({"filename": rel, "section": "summary", "text": summary})
+		except Exception:
+			pass
+	paragraphs = re.split(r"\n\s*\n", raw)
+	buf: List[str] = []
+	size = 0
+	for para in paragraphs:
+		para = para.strip()
+		if not para:
+			continue
+		if len(para) > max_chars:
+			# flush current buffer first
+			if buf:
+				combined = "\n\n".join(buf)
+				chunks.append({"filename": rel, "section": f"chunk:{section_idx}", "text": combined})
+				section_idx += 1
+				buf = []
+				size = 0
+			# slice long paragraph with overlap
+			step = max(1, max_chars - max(0, min(overlap_chars, max_chars - 1)))
+			i = 0
+			while i < len(para):
+				part = para[i:i + max_chars]
+				chunks.append({"filename": rel, "section": f"chunk:{section_idx}", "text": part})
+				section_idx += 1
+				if len(part) < max_chars:
+					break
+				i += step
+			continue
+		if size + len(para) + 2 > max_chars and buf:
+			combined = "\n\n".join(buf)
+			chunks.append({"filename": rel, "section": f"chunk:{section_idx}", "text": combined})
+			section_idx += 1
+			# start new buffer with overlap tail
+			if overlap_chars > 0 and len(combined) > 0:
+				tail = combined[-min(overlap_chars, max_chars - 1):]
+				buf = [tail]
+				size = len(tail)
+			else:
+				buf = []
+				size = 0
+		buf.append(para)
+		size += len(para) + 2
+	if buf:
+		combined = "\n\n".join(buf)
+		chunks.append({"filename": rel, "section": f"chunk:{section_idx}", "text": combined})
+	return chunks
+
+
+@mcp.tool()
+def list_file_chunks(filename: str, source: str = "rechunk", include_text: bool = True, max_chars: int = 1500, overlap_chars: int = 200) -> list[dict]:
+	"""列出某文件的所有分块。
+
+	Args:
+		filename: 可以是文件名（如 button.schema.json）或相对路径（references/button/index.md）。
+		source: 'rechunk' 使用当前切分逻辑重新切分; 'index' 从 Chroma 已构建向量集合里读取。
+		include_text: 是否返回文本内容（为 False 时只返回长度与标识）。
+		max_chars: 当 source='rechunk' 时用于切分的最大 chunk 字符数。
+		overlap_chars: 当 source='rechunk' 时相邻块的重叠字符数（默认 200）。
+	Returns:
+		list[ {id, filename, section, length, text?} ]
+	"""
+	# 寻找实际路径
+	target_path: Path | None = None
+	# 允许用户传入已经带子目录的路径
+	candidates: list[Path] = []
+	for base in [_SCHEMAS_DIR, _REFERENCES_DIR, _PROMPTS_DIR]:
+		if not base.exists():
+			continue
+		# 直接匹配相对路径
+		rel_candidate = (base / filename)
+		if rel_candidate.exists() and rel_candidate.is_file():
+			candidates.append(rel_candidate)
+		# 遍历匹配文件名（不含路径）
+		file_match = list(base.rglob(filename))
+		candidates.extend([p for p in file_match if p.is_file()])
+	if candidates:
+		# 选择最短路径的匹配，避免多层目录重复
+		target_path = sorted(candidates, key=lambda p: len(p.as_posix()))[0]
+	if target_path is None:
+		raise FileNotFoundError(f"文件未找到: {filename}")
+
+	# 规范化相对名称
+	if _is_relative_to(target_path, _SCHEMAS_DIR):
+		rel_name = target_path.relative_to(_SCHEMAS_DIR).as_posix()
+	elif _is_relative_to(target_path, _REFERENCES_DIR):
+		rel_name = target_path.relative_to(_REFERENCES_DIR).as_posix()
+	elif _is_relative_to(target_path, _PROMPTS_DIR):
+		rel_name = target_path.relative_to(_PROMPTS_DIR).as_posix()
+	else:
+		rel_name = target_path.name
+
+	results: list[dict] = []
+	if source == "rechunk":
+		for c in _file_to_chunks(target_path, max_chars=max_chars, overlap_chars=overlap_chars):
+			entry = {
+				"id": f"{c['filename']}::{c['section']}",
+				"filename": c["filename"],
+				"section": c["section"],
+				"length": len(c["text"]),
+			}
+			if include_text:
+				entry["text"] = c["text"]
+			results.append(entry)
+		return results
+	elif source == "index":
+		# 从 Chroma 集合读取（如果之前已 build）
+		coll = _get_schema_collection(None)
+		try:
+			data = coll.get(where={"filename": rel_name})
+		except Exception:
+			return []
+		ids = data.get("ids", [])
+		docs = data.get("documents", [])
+		metas = data.get("metadatas", [])
+		for i, cid in enumerate(ids):
+			meta = metas[i] if i < len(metas) else {}
+			doc = docs[i] if i < len(docs) else ""
+			entry = {
+				"id": cid,
+				"filename": meta.get("filename", rel_name),
+				"section": meta.get("section", "unknown"),
+				"length": len(doc),
+			}
+			if include_text:
+				entry["text"] = doc
+			results.append(entry)
+		return results
+	else:
+		raise ValueError("source 只能是 'rechunk' 或 'index'")
 
 
 # ---------- Resources: Schemas ----------
@@ -219,6 +407,179 @@ def search_schemas(query: str, top_k: int = 5) -> list[dict]:
 			results.append({"filename": p.name, "score": score, "keys": keys})
 	results.sort(key=lambda x: x["score"], reverse=True)
 	return results[:top_k]
+
+
+# ---------- ChromaDB-based Vector RAG over Schemas ----------
+def _get_openai_embedding_function(model_name: str | None = None):
+	# Support DashScope/OpenAI-compatible providers
+	api_key = os.getenv("OPENAI_API_KEY") or os.getenv("DASHSCOPE_API_KEY")
+	if not api_key:
+		raise RuntimeError("OPENAI_API_KEY is not set in environment")
+	model_name = model_name or _EMBED_MODEL_DEFAULT
+	api_base = (
+		os.getenv("OPENAI_BASE_URL")
+		or os.getenv("OPENAI_API_BASE")
+		or os.getenv("DASHSCOPE_BASE_URL")
+	)
+	# chromadb embedding_functions supports api_base kw in recent versions
+	try:
+		return embedding_functions.OpenAIEmbeddingFunction(
+			api_key=api_key,
+			model_name=model_name,
+			api_base=api_base,
+		)
+	except TypeError:
+		# Fallback if api_base not supported by installed chroma version
+		return embedding_functions.OpenAIEmbeddingFunction(
+			api_key=api_key,
+			model_name=model_name,
+		)
+
+
+def _get_chroma_client() -> chromadb.PersistentClient:
+	_CHROMA_PATH.mkdir(parents=True, exist_ok=True)
+	return chromadb.PersistentClient(path=str(_CHROMA_PATH))
+
+
+def _get_schema_collection(model_name: str | None = None):
+	client = _get_chroma_client()
+	ef = _get_openai_embedding_function(model_name)
+	name = "ubml_schemas"
+	return client.get_or_create_collection(name=name, embedding_function=ef)
+
+
+def _iter_schema_chunks() -> Iterator[dict]:  # backward-compatible name
+	for file_path in _iter_rag_source_files():
+		for chunk in _file_to_chunks(file_path):
+			yield chunk
+
+
+@mcp.tool()
+def build_schema_vector_index(model: str | None = None, reset: bool = False, batch_size: int = 10, max_chars: int = 1500, overlap_chars: int = 200) -> dict:
+	"""构建通用文件向量索引（兼容旧名称）。
+
+	将 schemas / references / prompts 下的文件进行通用段落切分并写入 Chroma。
+	Args:
+		model: 嵌入模型名
+		reset: 是否清空已存在集合
+		batch_size: 嵌入批量（<=10 以兼容部分服务）
+		max_chars: 单 chunk 最大字符数
+	Returns:
+		{count, model, chroma_path}
+	"""
+	coll = _get_schema_collection(model)
+	# Many OpenAI-compatible providers (e.g., DashScope) limit embeddings batch to 10
+	try:
+		eff_batch = max(1, int(batch_size))
+	except Exception:
+		eff_batch = 10
+	eff_batch = min(eff_batch, 10)
+	if reset:
+		try:
+			# Delete all existing items
+			print("Resetting schema vector index...")
+			coll.delete(where={})
+		except Exception:
+			pass
+	ids: List[str] = []
+	docs: List[str] = []
+	metas: List[dict] = []
+	count = 0
+	def flush():
+		nonlocal ids, docs, metas, count
+		if ids:
+			coll.upsert(ids=ids, documents=docs, metadatas=metas)
+			count += len(ids)
+			ids, docs, metas = [], [], []
+	for file_path in _iter_rag_source_files():
+		for c in _file_to_chunks(file_path, max_chars=max_chars, overlap_chars=overlap_chars):
+			fid = f"{c['filename']}::{c['section']}"
+			ids.append(fid)
+			# 如果需要截断超长文本，可在此再做 safeguard
+			txt = c["text"]
+			if len(txt) > max_chars:
+				txt = txt[:max_chars]
+			docs.append(txt)
+			metas.append({"filename": c["filename"], "section": c["section"]})
+			if len(ids) >= eff_batch:
+				flush()
+	flush()
+	return {"count": count, "model": model or _EMBED_MODEL_DEFAULT, "chroma_path": str(_CHROMA_PATH)}
+
+
+@mcp.tool()
+def build_file_vector_index(model: str | None = None, reset: bool = False, batch_size: int = 10, max_chars: int = 1500, overlap_chars: int = 200) -> dict:
+	"""新接口：构建普通文件向量索引（功能同 build_schema_vector_index）。"""
+	return build_schema_vector_index(model=model, reset=reset, batch_size=batch_size, max_chars=max_chars, overlap_chars=overlap_chars)
+
+
+@mcp.tool()
+def schema_vector_stats() -> dict:
+	"""Return Chroma collection stats (count, path)."""
+	coll = _get_schema_collection(None)
+	try:
+		cnt = coll.count()
+	except Exception:
+		cnt = 0
+	return {"count": cnt, "chroma_path": str(_CHROMA_PATH)}
+
+
+@mcp.tool()
+def search_schema_vector(query: str, top_k: int = 5, model: str | None = None) -> list[dict]:
+	"""UBML: 语义检索，在通用文件块中搜索。"""
+	coll = _get_schema_collection(model)
+	res = coll.query(query_texts=[query], n_results=max(1, top_k))
+	items: List[dict] = []
+	docs = res.get("documents") or [[]]
+	metas = res.get("metadatas") or [[]]
+	dists = res.get("distances") or [[]]
+	for i in range(min(len(docs[0]), top_k)):
+		meta = metas[0][i] if i < len(metas[0]) else {}
+		dist = dists[0][i] if i < len(dists[0]) else None
+		score = None
+		if dist is not None:
+			try:
+				score = 1.0 - float(dist)
+			except Exception:
+				score = None
+		items.append({
+			"filename": meta.get("filename"),
+			"section": meta.get("section"),
+			"score": score,
+			"snippet": (docs[0][i] or ""),
+		})
+	return items
+
+@mcp.tool()
+def search_file_vector(query: str, top_k: int = 5, model: str | None = None) -> list[dict]:
+	"""新接口：普通文件向量检索。"""
+	return search_schema_vector(query=query, top_k=top_k, model=model)
+
+@mcp.tool()
+def purge_vector_index(delete_storage: bool = False) -> dict:
+	"""删除当前 Chroma 向量集合；可选物理删除存储目录以完全重建。
+
+	Args:
+		delete_storage: True 时删除 `_CHROMA_PATH` 目录。
+	Returns:
+		{"status": str, "storage_removed": bool, "path": chroma路径}
+	"""
+	client = _get_chroma_client()
+	try:
+		client.delete_collection(name="ubml_schemas")
+		status = "collection_deleted"
+	except Exception:
+		status = "collection_not_found"
+	removed = False
+	if delete_storage:
+		try:
+			import shutil
+			shutil.rmtree(_CHROMA_PATH, ignore_errors=True)
+			removed = True
+			status += "_and_storage_removed"
+		except Exception:
+			status += "_storage_remove_failed"
+	return {"status": status, "storage_removed": removed, "path": str(_CHROMA_PATH)}
 
 
 # ---------- Tools: References (recursive paths) ----------
