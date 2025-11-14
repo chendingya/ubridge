@@ -26,15 +26,15 @@ import chromadb
 from chromadb.utils import embedding_functions
 
 from mcp.server.fastmcp import FastMCP
-import logging
+# import logging
 
-# Configure verbose logging to help debugging MCP/GraphRAG calls
-logging.basicConfig(
-	level=logging.DEBUG,
-	format='[%(asctime)s] %(levelname)s %(name)s: %(message)s',
-)
-logger = logging.getLogger(__name__)
-logger.debug('UBML MCP server module imported')
+# # Configure verbose logging to help debugging MCP/GraphRAG calls
+# logging.basicConfig(
+# 	level=logging.DEBUG,
+# 	format='[%(asctime)s] %(levelname)s %(name)s: %(message)s',
+# )
+# logger = logging.getLogger(__name__)
+# logger.debug('UBML MCP server module imported')
 
 # 加载环境变量（确保 DASHSCOPE_API_KEY 等可用）
 try:
@@ -79,7 +79,7 @@ _SCHEMAS_DIR = (_ROOT_DIR / _CFG.get("schemas_directory", "schemas")).expanduser
 _REFERENCES_DIR = (_ROOT_DIR / _CFG.get("references_directory", "references")).expanduser().resolve()
 _PROMPTS_DIR = (_ROOT_DIR / _CFG.get("prompts_directory", "prompts")).expanduser().resolve()
 _CHROMA_PATH = (_ROOT_DIR / _CFG.get("chroma_path", ".chroma/ubml")).expanduser().resolve()
-_EMBED_MODEL_DEFAULT = _CFG.get("embedding_model", "text-embedding-v3")
+_EMBED_MODEL_DEFAULT = os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-v4")
 
 
 # ---------- Safe file helpers ----------
