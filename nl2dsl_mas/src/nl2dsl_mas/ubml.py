@@ -36,13 +36,13 @@ from chromadb.utils import embedding_functions
 from mcp.server.fastmcp import FastMCP
 import logging
 
-# Configure verbose logging to help debugging MCP/GraphRAG calls
-logging.basicConfig(
-	level=logging.DEBUG,
-	format='[%(asctime)s] %(levelname)s %(name)s: %(message)s',
-)
-logger = logging.getLogger(__name__)
-logger.debug('UBML MCP server module imported')
+# # Configure verbose logging to help debugging MCP/GraphRAG calls
+# logging.basicConfig(
+# 	level=logging.DEBUG,
+# 	format='[%(asctime)s] %(levelname)s %(name)s: %(message)s',
+# )
+# logger = logging.getLogger(__name__)
+# logger.debug('UBML MCP server module imported')
 
 
 # GraphRAG 集成
@@ -467,7 +467,7 @@ def _get_schema_collection(model_name: str | None = None):
 	return client.get_or_create_collection(name=name, embedding_function=ef)
 
 
-@mcp.tool()
+# @mcp.tool()
 def build_schema_vector_index(model: str | None = None, reset: bool = False, batch_size: int = 10, max_chars: int = 1500, overlap_chars: int = 200) -> dict:
 	"""UBML: 构建通用文件向量索引（兼容旧名称）。
 
@@ -520,7 +520,7 @@ def build_schema_vector_index(model: str | None = None, reset: bool = False, bat
 	return {"count": count, "model": model or _EMBED_MODEL_DEFAULT, "chroma_path": str(_CHROMA_PATH)}
 
 
-@mcp.tool()
+# @mcp.tool()
 def build_file_vector_index(model: str | None = None, reset: bool = False, batch_size: int = 10, max_chars: int = 1500, overlap_chars: int = 200) -> dict:
 	"""UBML: 构建普通文件向量索引（功能同 build_schema_vector_index）。"""
 	return build_schema_vector_index(model=model, reset=reset, batch_size=batch_size, max_chars=max_chars, overlap_chars=overlap_chars)
@@ -568,7 +568,7 @@ def search_file_vector(query: str, top_k: int = 5, model: str | None = None) -> 
 	"""新接口：普通文件向量检索。"""
 	return search_schema_vector(query=query, top_k=top_k, model=model)
 
-@mcp.tool()
+# @mcp.tool()
 def purge_vector_index(delete_storage: bool = False) -> dict:
 	"""删除当前 Chroma 向量集合；可选物理删除存储目录以完全重建。
 
@@ -656,12 +656,12 @@ if GRAPHRAG_AVAILABLE:
 		Returns:
 			JSON 字符串，包含查询结果和状态信息
 		"""
-		logger.info(f"search_ubml_local called with query='{query}', top_k={top_k}")
-		logger.debug("About to call run_graphrag_query")
+		# logger.info(f"search_ubml_local called with query='{query}', top_k={top_k}")
+		# logger.debug("About to call run_graphrag_query")
 		result = run_graphrag_query(query, method="local", top_k=top_k)
-		logger.debug(f"run_graphrag_query returned, success={result.get('success')}")
+		# logger.debug(f"run_graphrag_query returned, success={result.get('success')}")
 		output = json.dumps(result, ensure_ascii=False, indent=2)
-		logger.info(f"search_ubml_local returning {len(output)} chars")
+		# logger.info(f"search_ubml_local returning {len(output)} chars")
 		return output
 	
 	
@@ -675,12 +675,12 @@ if GRAPHRAG_AVAILABLE:
 		Returns:
 			JSON 字符串，包含查询结果和状态信息
 		"""
-		logger.info(f"search_ubml_global called with query='{query}'")
-		logger.debug("About to call run_graphrag_query")
+		# logger.info(f"search_ubml_global called with query='{query}'")
+		# logger.debug("About to call run_graphrag_query")
 		result = run_graphrag_query(query, method="global")
-		logger.debug(f"run_graphrag_query returned, success={result.get('success')}")
+		# logger.debug(f"run_graphrag_query returned, success={result.get('success')}")
 		output = json.dumps(result, ensure_ascii=False, indent=2)
-		logger.info(f"search_ubml_global returning {len(output)} chars")
+		# logger.info(f"search_ubml_global returning {len(output)} chars")
 		return output
 	
 	
