@@ -147,6 +147,39 @@ def _iter_rag_source_files() -> Iterator[Path]:
 				yield p
 
 
+def _json_to_multiline(data: Any) -> str | None:
+	"""Flatten JSON data so each dict/list entry occupies one line."""
+	if isinstance(data, dict):
+		lines = [
+			f"{k}: {json.dumps(v, ensure_ascii=False, separators=(',', ':'))}"
+			for k, v in data.items()
+		]
+		return "\n".join(lines)
+	if isinstance(data, list):
+		items = [json.dumps(item, ensure_ascii=False, separators=(',', ':')) for item in data]
+		return "\n".join(items)
+	if data is None:
+		return None
+	return json.dumps(data, ensure_ascii=False, separators=(',', ':'))
+
+
+def _split_text_with_overlap(text: str, max_chars: int, overlap_chars: int) -> list[str]:
+	if not text:
+		return []
+	if len(text) <= max_chars:
+		return [text]
+	chunks: list[str] = []
+	step = max(1, max_chars - max(0, min(overlap_chars, max_chars - 1)))
+	idx = 0
+	while idx < len(text):
+		chunk = text[idx:idx + max_chars]
+		chunks.append(chunk)
+		if len(chunk) < max_chars:
+			break
+		idx += step
+	return chunks
+
+
 def _file_to_chunks(path: Path, max_chars: int = 1500, overlap_chars: int = 200) -> List[dict]:
 	"""Convert one file into generic chunks.
 
@@ -167,16 +200,22 @@ def _file_to_chunks(path: Path, max_chars: int = 1500, overlap_chars: int = 200)
 	raw = path.read_text(encoding="utf-8", errors="ignore")
 	chunks: List[dict] = []
 	section_idx = 0
-	# JSON summary
+	json_data: Any | None = None
 	if path.suffix.lower() in (".json", ".schema.json"):
 		try:
-			data = json.loads(raw)
-			if isinstance(data, dict):
-				keys = list(data.keys())
-				summary = f"JSON keys: {', '.join(keys[:50])}" if keys else "JSON object"
-				chunks.append({"filename": rel, "section": "summary", "text": summary})
+			json_data = json.loads(raw)
 		except Exception:
-			pass
+			json_data = None
+		if isinstance(json_data, dict):
+			keys = list(json_data.keys())
+			summary = f"JSON keys: {', '.join(keys[:50])}" if keys else "JSON object"
+			chunks.append({"filename": rel, "section": "summary", "text": summary})
+		compressed_text = _json_to_multiline(json_data)
+		if compressed_text:
+			comp_chunks = _split_text_with_overlap(compressed_text, max_chars, overlap_chars)
+			for idx, comp_text in enumerate(comp_chunks):
+				section = "json:compressed" if len(comp_chunks) == 1 else f"json:compressed:{idx}"
+				chunks.append({"filename": rel, "section": section, "text": comp_text})
 	paragraphs = re.split(r"\n\s*\n", raw)
 	buf: List[str] = []
 	size = 0
