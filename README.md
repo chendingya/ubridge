@@ -6,6 +6,14 @@
 
 UBML 是一套基于 MOF（Meta-Object Facility）思想的元建模语言，其可视化建模成果大多以 JSON 格式表达，并通过 JSON Schema 定义元模型的结构约束与语义规则。
 
+整个文件分为几个项目，详情可以参见各自`README`
+
+视频演示分为三部分：
+
+- 使用`copilot`搭配`mcp`
+- 使用改编的`Cline`搭配`mcp`
+- 对于`inBuilder`页面的更改
+
 ### 系统构建过程如下：
 
 1. **知识库构建**  
