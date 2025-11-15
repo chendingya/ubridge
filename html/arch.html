@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schema工作流架构</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', 'Arial', sans-serif;
+            background: #ffffff;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 1200px;
+            height: 675px;
+            background: white;
+            position: relative;
+            padding: 15px;
+        }
+
+        .title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding: 10px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 50%, #f8f9fa 100%);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .workflow-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 12px;
+            height: calc(100% - 80px);
+        }
+
+        /* Phase sections */
+        .phase-section {
+            border: 2px solid;
+            border-radius: 6px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: white;
+        }
+
+        .phase-title {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid;
+            text-align: center;
+        }
+
+        .phase-content {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* Color schemes */
+        .input-phase {
+            grid-column: 1;
+            grid-row: 1 / 3;
+            border-color: #27ae60;
+            background: linear-gradient(135deg, #f0fff4 0%, #e8f8f0 100%);
+        }
+
+        .input-phase .phase-title {
+            color: #27ae60;
+            border-bottom-color: #27ae60;
+        }
+
+        .agent-phase {
+            grid-column: 2 / 4;
+            grid-row: 1;
+            border-color: #e67e22;
+            background: linear-gradient(135deg, #fff5f0 0%, #fee8de 100%);
+        }
+
+        .agent-phase .phase-title {
+            color: #e67e22;
+            border-bottom-color: #e67e22;
+        }
+
+        .validate-phase {
+            grid-column: 2;
+            grid-row: 2;
+            border-color: #e74c3c;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+        }
+
+        .validate-phase .phase-title {
+            color: #e74c3c;
+            border-bottom-color: #e74c3c;
+        }
+
+        .result-phase {
+            grid-column: 3;
+            grid-row: 2;
+            border-color: #16a085;
+            background: linear-gradient(135deg, #e6fffa 0%, #d4f4ed 100%);
+        }
+
+        .result-phase .phase-title {
+            color: #16a085;
+            border-bottom-color: #16a085;
+        }
+
+        /* Content items */
+        .content-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .content-icon {
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .content-text {
+            flex: 1;
+        }
+
+        .content-title {
+            font-weight: bold;
+            font-size: 11px;
+            margin-bottom: 3px;
+        }
+
+        .content-desc {
+            font-size: 9px;
+            color: #666;
+            line-height: 1.3;
+        }
+
+        /* Agent layout */
+        .agent-container {
+            display: flex;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .agent-card {
+            flex: 1;
+            border: 2px solid #d35400;
+            border-radius: 6px;
+            padding: 8px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .agent-header {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border: 2px solid #e67e22;
+            border-radius: 5px;
+            padding: 8px;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .agent-name {
+            font-weight: bold;
+            font-size: 12px;
+            color: #d35400;
+            margin-bottom: 3px;
+        }
+
+        .agent-role {
+            font-size: 9px;
+            color: #555;
+        }
+
+        .agent-tools {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .tool-label {
+            font-size: 9px;
+            font-weight: bold;
+            color: #666;
+            text-align: center;
+            margin-bottom: 3px;
+        }
+
+        .tool-item {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 5px 8px;
+            font-size: 9px;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .tool-name {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .tool-desc {
+            font-size: 8px;
+            color: #888;
+        }
+
+        /* Validation steps */
+        .validation-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .validation-step {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 8px;
+        }
+
+        .step-header {
+            font-weight: bold;
+            font-size: 10px;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .step-desc {
+            font-size: 8px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .decision-row {
+            display: flex;
+            gap: 5px;
+        }
+
+        .decision-box {
+            flex: 1;
+            border: 1.5px solid;
+            border-radius: 4px;
+            padding: 5px;
+            text-align: center;
+            font-size: 9px;
+        }
+
+        .decision-pass {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .decision-fail {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        /* Result items */
+        .result-items {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .result-item {
+            border: 2px solid;
+            border-radius: 5px;
+            padding: 8px;
+            text-align: center;
+            background: white;
+        }
+
+        .result-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .result-title {
+            font-weight: bold;
+            font-size: 10px;
+            margin-bottom: 3px;
+        }
+
+        .result-desc {
+            font-size: 8px;
+            color: #666;
+        }
+
+        .result-success {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .result-fail {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .result-stats {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+        }
+
+        /* Flow numbers */
+        .flow-number {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(0,0,0,0.75);
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .legend {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            font-size: 9px;
+        }
+
+        .logo {
+            height: 45px;
+            width: auto;
+            opacity: 0.95;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.1));
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .legend-box {
+            width: 14px;
+            height: 14px;
+            border: 2px solid;
+            border-radius: 3px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ecf0f1;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-size: 7px;
+            margin-left: 4px;
+        }
+
+        .badge-req { background: #d4edda; color: #155724; }
+        .badge-opt { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">
+            <img src="crewai_logo.png" alt="CrewAI Logo" class="logo">
+            <span>Schema 文档生成与校验多智能体架构</span>
+        </div>
+        
+        <div class="workflow-container">
+            <!-- Phase 1: Input -->
+            <div class="phase-section input-phase">
+                <div class="flow-number">1</div>
+                <div class="phase-title">📥 输入准备</div>
+                <div class="phase-content">
+                    <div class="content-item">
+                        <div class="content-icon">📁</div>
+                        <div class="content-text">
+                            <div class="content-title">原始 Schema 文件</div>
+                            <div class="content-desc">JSON 格式的 schema 定义文件</div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-item">
+                        <div class="content-icon">📚</div>
+                        <div class="content-text">
+                            <div class="content-title">历史参考文档 <span class="badge badge-opt">可选</span></div>
+                            <div class="content-desc">旧版本的 Markdown 文档</div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-item">
+                        <div class="content-icon">⚙️</div>
+                        <div class="content-text">
+                            <div class="content-title">属性定义文件 <span class="badge badge-opt">可选</span></div>
+                            <div class="content-desc">TypeScript 属性定义</div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-item">
+                        <div class="content-icon">🔍</div>
+                        <div class="content-text">
+                            <div class="content-title">扫描与预处理</div>
+                            <div class="content-desc">扫描输入文件并构建处理任务</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 2: AI Agent Processing -->
+            <div class="phase-section agent-phase">
+                <div class="flow-number">2</div>
+                <div class="phase-title">🤖 AI Agent 智能处理流程</div>
+                <div class="phase-content">
+                    <div class="agent-container">
+                        <!-- Researcher Agent -->
+                        <div class="agent-card">
+                            <div class="agent-header">
+                                <div class="agent-name">🤖 研究员 Agent</div>
+                                <div class="agent-role">信息收集与汇总</div>
+                            </div>
+                            <div class="agent-tools">
+                                <div class="tool-label">📋 主要职责</div>
+                                <div class="tool-item">
+                                    <span class="tool-name">📖 读取参考文档</span>
+                                    <span class="tool-desc">提取历史文档内容</span>
+                                </div>
+                                <div class="tool-item">
+                                    <span class="tool-name">🔎 搜索属性定义</span>
+                                    <span class="tool-desc">查找相关属性说明</span>
+                                </div>
+                                <div class="tool-item">
+                                    <span class="tool-name">📋 解析 Schema</span>
+                                    <span class="tool-desc">分析结构和字段</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Analyst Agent -->
+                        <div class="agent-card">
+                            <div class="agent-header">
+                                <div class="agent-name">✍️ 分析员 Agent</div>
+                                <div class="agent-role">文档生成与写入</div>
+                            </div>
+                            <div class="agent-tools">
+                                <div class="tool-label">📋 主要职责</div>
+                                <div class="tool-item">
+                                    <span class="tool-name">💾 写入 Schema 文档</span>
+                                    <span class="tool-desc">生成新文档并保存</span>
+                                </div>
+                                <div class="tool-item">
+                                    <span class="tool-name">🔄 内容替换</span>
+                                    <span class="tool-desc">局部内容更新 <span class="badge badge-opt">可选</span></span>
+                                </div>
+                                <div class="tool-item">
+                                    <span class="tool-name">✅ 实时校验</span>
+                                    <span class="tool-desc">检查键结构一致性</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 3: Validation -->
+            <div class="phase-section validate-phase">
+                <div class="flow-number">3</div>
+                <div class="phase-title">🔍 多轮结构校验</div>
+                <div class="phase-content">
+                    <div class="validation-steps">
+                        <div class="validation-step">
+                            <div class="step-header">🔍 第一轮：Agent 内部校验</div>
+                            <div class="step-desc">对比原始与新生成的 schema<br>键集合（忽略 description）</div>
+                            <div class="decision-row">
+                                <div class="decision-box decision-pass">
+                                    <strong>✓ 一致</strong><br>
+                                    <small>保留文件</small>
+                                </div>
+                                <div class="decision-box decision-fail">
+                                    <strong>✗ 不一致</strong><br>
+                                    <small>重新生成</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="validation-step">
+                            <div class="step-header">🔐 第二轮：兜底校验</div>
+                            <div class="step-desc">流程结束后再次验证<br>确保结构完全一致</div>
+                            <div class="decision-row">
+                                <div class="decision-box decision-pass">
+                                    <strong>✓ 通过</strong><br>
+                                    <small>批准发布</small>
+                                </div>
+                                <div class="decision-box decision-fail">
+                                    <strong>✗ 失败</strong><br>
+                                    <small>回滚覆盖</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 4: Output -->
+            <div class="phase-section result-phase">
+                <div class="flow-number">4</div>
+                <div class="phase-title">📊 最终输出结果</div>
+                <div class="phase-content">
+                    <div class="result-items">
+                        <div class="result-item result-success">
+                            <div class="result-icon">🎉</div>
+                            <div class="result-title">校验成功</div>
+                            <div class="result-desc">新文档通过验证<br>可供审核上线</div>
+                        </div>
+
+                        <div class="result-item result-fail">
+                            <div class="result-icon">🔙</div>
+                            <div class="result-title">自动回滚</div>
+                            <div class="result-desc">结构不一致<br>恢复原始文件</div>
+                        </div>
+
+                        <div class="result-item result-stats">
+                            <div class="result-icon">📊</div>
+                            <div class="result-title">覆盖率统计</div>
+                            <div class="result-desc">生成详细的<br>质量分析报告</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

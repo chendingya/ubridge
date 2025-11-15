@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding 架构</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', 'Arial', sans-serif;
+            background: #ffffff;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 1200px;
+            height: 675px;
+            background: white;
+            position: relative;
+            padding: 15px;
+        }
+
+        .title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding: 10px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 50%, #f8f9fa 100%);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .workflow-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: auto 1fr 1fr;
+            gap: 12px;
+            height: calc(100% - 80px);
+        }
+
+        .section {
+            border: 2px solid;
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .section-content {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .content-item {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 8px;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .item-title {
+            font-weight: bold;
+            margin-bottom: 4px;
+            font-size: 11px;
+        }
+
+        .item-desc {
+            color: #666;
+            font-size: 9px;
+        }
+
+        /* Header Section */
+        .header-section {
+            grid-column: 1 / 5;
+            grid-row: 1;
+            border-color: #8e44ad;
+            background: linear-gradient(135deg, #f4ecf7 0%, #e8daef 100%);
+            padding: 15px;
+        }
+
+        .header-section .section-title {
+            color: #8e44ad;
+            border-bottom-color: #8e44ad;
+            font-size: 14px;
+        }
+
+        .vibe-features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .feature-box {
+            background: white;
+            border: 2px solid #8e44ad;
+            border-radius: 6px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .feature-title {
+            font-weight: bold;
+            font-size: 11px;
+            color: #8e44ad;
+            margin-bottom: 3px;
+        }
+
+        .feature-desc {
+            font-size: 9px;
+            color: #666;
+        }
+
+        /* Developer Section */
+        .developer-section {
+            grid-column: 1;
+            grid-row: 2 / 4;
+            border-color: #3498db;
+            background: linear-gradient(135deg, #ebf5fb 0%, #d6eaf8 100%);
+        }
+
+        .developer-section .section-title {
+            color: #3498db;
+            border-bottom-color: #3498db;
+        }
+
+        /* AI Assistant Section */
+        .ai-section {
+            grid-column: 2;
+            grid-row: 2 / 4;
+            border-color: #e74c3c;
+            background: linear-gradient(135deg, #fdedec 0%, #fadbd8 100%);
+        }
+
+        .ai-section .section-title {
+            color: #e74c3c;
+            border-bottom-color: #e74c3c;
+        }
+
+        /* Code Generation Section */
+        .code-gen-section {
+            grid-column: 3;
+            grid-row: 2;
+            border-color: #f39c12;
+            background: linear-gradient(135deg, #fef5e7 0%, #fdebd0 100%);
+        }
+
+        .code-gen-section .section-title {
+            color: #f39c12;
+            border-bottom-color: #f39c12;
+        }
+
+        /* Testing Section */
+        .testing-section {
+            grid-column: 3;
+            grid-row: 3;
+            border-color: #16a085;
+            background: linear-gradient(135deg, #e8f8f5 0%, #d1f2eb 100%);
+        }
+
+        .testing-section .section-title {
+            color: #16a085;
+            border-bottom-color: #16a085;
+        }
+
+        /* Output Section */
+        .output-section {
+            grid-column: 4;
+            grid-row: 2 / 4;
+            border-color: #27ae60;
+            background: linear-gradient(135deg, #eafaf1 0%, #d5f4e6 100%);
+        }
+
+        .output-section .section-title {
+            color: #27ae60;
+            border-bottom-color: #27ae60;
+        }
+
+        .step-number {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(0,0,0,0.75);
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .flow-arrow {
+            font-size: 20px;
+            text-align: center;
+            color: #95a5a6;
+        }
+
+        .highlight {
+            background: #fff9e6;
+            border: 1px solid #f39c12;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-size: 9px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">
+            <span>🎵 Vibe Coding 开发架构</span>
+        </div>
+        
+        <div class="workflow-container">
+            <!-- Header: Vibe Coding Core -->
+            <div class="section header-section">
+                <div class="section-title">✨ Vibe Coding 核心特性</div>
+                <div class="vibe-features">
+                    <div class="feature-box">
+                        <div class="feature-icon">💬</div>
+                        <div class="feature-title">自然语言交互</div>
+                        <div class="feature-desc">用人类语言描述需求</div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">🤖</div>
+                        <div class="feature-title">AI 智能理解</div>
+                        <div class="feature-desc">深度理解开发意图</div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-title">实时代码生成</div>
+                        <div class="feature-desc">即时转化为可执行代码</div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">🔄</div>
+                        <div class="feature-title">迭代优化</div>
+                        <div class="feature-desc">持续对话式改进</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Developer Input -->
+            <div class="section developer-section">
+                <div class="step-number">1</div>
+                <div class="section-title">👨‍💻 开发者输入</div>
+                <div class="section-content">
+                    <div class="content-item">
+                        <div class="item-title">💭 需求描述</div>
+                        <div class="item-desc">用自然语言描述功能需求和期望</div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-title">🎯 目标设定</div>
+                        <div class="item-desc">明确开发目标和验收标准</div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-title">📝 上下文信息</div>
+                        <div class="item-desc">提供项目背景和技术栈信息</div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-title">🔧 约束条件</div>
+                        <div class="item-desc">说明性能要求和技术限制</div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-title">💡 灵感想法</div>
+                        <div class="item-desc">分享创意和实现思路</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Assistant -->
+            <div class="section ai-section">
+                <div class="step-number">2</div>
+                <div class="section-title">🤖 AI 助手处理</div>
+                <div class="section-content">
+                    <div class="content-item">
+                        <div class="item-title">🧠 意图识别</div>
+                        <div class="item-desc">理解开发者的真实意图和需求</div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-title">📊 需求分析</div>
+                        <div class="item-desc">拆解需求为可执行的开发任务</div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-title">🎨 方案设计</div>
+                        <div class="item-desc">生成最佳技术方案和架构设计</div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-title">🔍 知识检索</div>
+                        <div class="item-desc">调用相关知识库和最佳实践</div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-title">💬 交互反馈</div>
+                        <div class="item-desc">澄清疑问并确认实现细节</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Generation -->
+            <div class="section code-gen-section">
+                <div class="step-number">3</div>
+                <div class="section-title">⚡ 代码生成</div>
+                <div class="section-content">
+                    <div class="content-item">
+                        <div class="item-title">📝 代码编写</div>
+                        <div class="item-desc">自动生成符合规范的代码</div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-title">🎨 结构优化</div>
+                        <div class="item-desc">优化代码结构和可读性</div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-title">📚 注释文档</div>
+                        <div class="item-desc">添加清晰的代码注释和文档</div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-title">🔧 依赖管理</div>
+                        <div class="item-desc">配置必要的依赖和环境</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testing & Validation -->
+            <div class="section testing-section">
+                <div class="step-number">4</div>
+                <div class="section-title">🧪 测试验证</div>
+                <div class="section-content">
+                    <div class="content-item">
+                        <div class="item-title">✅ 语法检查</div>
+                        <div class="item-desc">验证代码语法正确性</div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-title">🔍 逻辑验证</div>
+                        <div class="item-desc">检查业务逻辑完整性</div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-title">🎯 功能测试</div>
+                        <div class="item-desc">验证功能符合预期</div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-title">🔄 迭代优化</div>
+                        <div class="item-desc">根据反馈持续改进</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output -->
+            <div class="section output-section">
+                <div class="step-number">5</div>
+                <div class="section-title">📦 最终输出</div>
+                <div class="section-content">
+                    <div class="content-item">
+                        <div class="item-title">✨ 高质量代码</div>
+                        <div class="item-desc">符合最佳实践的生产级代码</div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-title">📖 完整文档</div>
+                        <div class="item-desc">API 文档和使用说明</div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-title">🧪 测试用例</div>
+                        <div class="item-desc">全面的单元测试和集成测试</div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-title">🎯 部署配置</div>
+                        <div class="item-desc">环境配置和部署脚本</div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-title">📊 质量报告</div>
+                        <div class="item-desc">代码质量分析和改进建议</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

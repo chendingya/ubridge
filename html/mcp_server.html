@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP Server 架构</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', 'Arial', sans-serif;
+            background: #ffffff;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 1200px;
+            height: 675px;
+            background: white;
+            position: relative;
+            padding: 15px;
+        }
+
+        .title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding: 10px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 50%, #f8f9fa 100%);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: auto 1fr 1fr;
+            gap: 12px;
+            height: calc(100% - 80px);
+        }
+
+        .section {
+            border: 2px solid;
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid;
+            text-align: center;
+        }
+
+        .section-content {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            grid-column: 1 / 4;
+            grid-row: 1;
+            border-color: #9b59b6;
+            background: linear-gradient(135deg, #f4ecf7 0%, #e8daef 100%);
+            padding: 15px 20px;
+        }
+
+        .hero-section .section-title {
+            color: #9b59b6;
+            border-bottom-color: #9b59b6;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .hero-desc {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .stat-box {
+            background: white;
+            border: 2px solid #9b59b6;
+            border-radius: 6px;
+            padding: 8px 20px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #9b59b6;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        /* MCP Server Section */
+        .mcp-section {
+            grid-column: 1 / 3;
+            grid-row: 2 / 4;
+            border-color: #e67e22;
+            background: linear-gradient(135deg, #fef5e7 0%, #fdebd0 100%);
+        }
+
+        .mcp-section .section-title {
+            color: #e67e22;
+            border-bottom-color: #e67e22;
+        }
+
+        /* Tools Section */
+        .tools-section {
+            grid-column: 3;
+            grid-row: 2;
+            border-color: #27ae60;
+            background: linear-gradient(135deg, #eafaf1 0%, #d5f4e6 100%);
+        }
+
+        .tools-section .section-title {
+            color: #27ae60;
+            border-bottom-color: #27ae60;
+        }
+
+        /* Resources Section */
+        .resources-section {
+            grid-column: 3;
+            grid-row: 3;
+            border-color: #16a085;
+            background: linear-gradient(135deg, #e8f8f5 0%, #d1f2eb 100%);
+        }
+
+        .resources-section .section-title {
+            color: #16a085;
+            border-bottom-color: #16a085;
+        }
+
+        .content-item {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 8px;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .item-title {
+            font-weight: bold;
+            margin-bottom: 4px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .item-desc {
+            color: #666;
+            font-size: 9px;
+        }
+
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .capability-card {
+            background: white;
+            border: 2px solid #e67e22;
+            border-radius: 6px;
+            padding: 10px;
+        }
+
+        .capability-icon {
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .capability-title {
+            font-weight: bold;
+            font-size: 13px;
+            color: #e67e22;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .capability-desc {
+            font-size: 11px;
+            color: #666;
+            text-align: center;
+        }
+
+        .count-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .count-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #27ae60;
+            margin-bottom: 10px;
+        }
+
+        .count-label {
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }
+
+        .count-desc {
+            font-size: 9px;
+            color: #999;
+            text-align: center;
+            margin-top: 8px;
+            padding: 0 10px;
+        }
+
+        .badge {
+            background: #e67e22;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 8px;
+            font-weight: bold;
+        }
+
+        .badge-tools {
+            background: #27ae60;
+        }
+
+        .badge-resources {
+            background: #16a085;
+        }
+
+        .step-number {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(0,0,0,0.75);
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffeaa7 100%);
+            border: 2px solid #f39c12;
+            border-radius: 6px;
+            padding: 10px;
+        }
+
+        .highlight-title {
+            font-weight: bold;
+            font-size: 13px;
+            color: #f39c12;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .highlight-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #555;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .count-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .count-number {
+            font-size: 56px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .count-label {
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .count-desc {
+            font-size: 11px;
+            color: #666;
+            text-align: center;
+            margin-top: 8px;
+            padding: 0 15px;
+            line-height: 1.4;
+        }
+
+        .tools-section .count-number {
+            color: #27ae60;
+        }
+
+        .resources-section .count-number {
+            color: #16a085;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">
+            <span>🔌 nl2dsl_mas MCP Server 概况</span>
+        </div>
+        
+        <div class="main-container">
+            <!-- Hero Section -->
+            <div class="section hero-section">
+                <div class="section-title">📡 nl2dsl_mas MCP Server</div>
+                <div class="hero-desc">
+                    专为 UBML 低代码平台设计的 MCP Server，为 LLM 提供 Schema 访问、GraphRAG 检索和知识库查询能力
+                </div>
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <div class="stat-number">14</div>
+                        <div class="stat-label">MCP Tools</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">7</div>
+                        <div class="stat-label">MCP Resources</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MCP Server Section -->
+            <div class="section mcp-section">
+                <div class="section-title">🔌 MCP Server 核心能力</div>
+                <div class="section-content">
+                    <div class="capabilities-grid">
+                        <div class="capability-card">
+                            <div class="capability-icon">📋</div>
+                            <div class="capability-title">Schema 访问</div>
+                            <div class="capability-desc">获取 JSON Schema 定义</div>
+                        </div>
+                        <div class="capability-card">
+                            <div class="capability-icon">📁</div>
+                            <div class="capability-title">文件读取</div>
+                            <div class="capability-desc">读取 Schema 文件</div>
+                        </div>
+                        <div class="capability-card">
+                            <div class="capability-icon">🔍</div>
+                            <div class="capability-title">GraphRAG 检索</div>
+                            <div class="capability-desc">知识图谱语义搜索</div>
+                        </div>
+                        <div class="capability-card">
+                            <div class="capability-icon">📚</div>
+                            <div class="capability-title">知识库查询</div>
+                            <div class="capability-desc">样本和约束规则</div>
+                        </div>
+                    </div>
+                    <div class="highlight-box">
+                        <div class="highlight-title">🎯 核心价值</div>
+                        <div class="highlight-text">
+                            让 AI 准确理解 UBML 规则，生成符合规范的元模型<br>
+                            一次开发，多次复用，可适配市面上主流编码助手
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools Section -->
+            <div class="section tools-section">
+                <div class="section-title">🔧 MCP Tools</div>
+                <div class="section-content">
+                    <div class="count-display">
+                        <div class="count-number">14</div>
+                        <div class="count-label">MCP Tools</div>
+                        <div class="count-desc">功能接口</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resources Section -->
+            <div class="section resources-section">
+                <div class="section-title">📦 MCP Resources</div>
+                <div class="section-content">
+                    <div class="count-display">
+                        <div class="count-number">7</div>
+                        <div class="count-label">MCP Resources</div>
+                        <div class="count-desc">数据资源端点</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

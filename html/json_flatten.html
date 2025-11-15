@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON 扁平化处理</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', 'Arial', sans-serif;
+            background: #ffffff;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 1200px;
+            height: 675px;
+            background: white;
+            position: relative;
+            padding: 15px;
+        }
+
+        .title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding: 10px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 50%, #f8f9fa 100%);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: calc(100% - 80px);
+            position: relative;
+        }
+
+        .flow-row {
+            display: flex;
+            align-items: stretch;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .section {
+            border: 2px solid;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            position: relative;
+            flex: 1;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid;
+            text-align: center;
+        }
+
+        /* Before Section */
+        .before-section {
+            border-color: #e74c3c;
+            background: linear-gradient(135deg, #fdedec 0%, #fadbd8 100%);
+        }
+
+        .before-section .section-title {
+            color: #e74c3c;
+            border-bottom-color: #e74c3c;
+        }
+
+        /* Process Section */
+        .process-section {
+            border-color: #f39c12;
+            background: linear-gradient(135deg, #fef5e7 0%, #fdebd0 100%);
+            flex: 1.5;
+        }
+
+        .process-section .section-title {
+            color: #f39c12;
+            border-bottom-color: #f39c12;
+        }
+
+        /* After Section */
+        .after-section {
+            border-color: #27ae60;
+            background: linear-gradient(135deg, #eafaf1 0%, #d5f4e6 100%);
+        }
+
+        .after-section .section-title {
+            color: #27ae60;
+            border-bottom-color: #27ae60;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            border-radius: 6px;
+            padding: 12px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 10px;
+            line-height: 1.5;
+            overflow-y: auto;
+            flex: 1;
+            white-space: pre;
+        }
+
+        .code-comment {
+            color: #95a5a6;
+        }
+
+        .process-steps {
+            display: flex;
+            flex-direction: row;
+            gap: 12px;
+            flex: 1;
+            align-items: center;
+            justify-content: space-around;
+        }
+
+        .process-step {
+            background: white;
+            border: 2px solid #f39c12;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            padding: 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .step-icon {
+            font-size: 20px;
+            margin-bottom: 3px;
+        }
+
+        .step-title {
+            font-weight: bold;
+            font-size: 11px;
+            color: #f39c12;
+            margin-bottom: 3px;
+        }
+
+        .step-desc {
+            font-size: 9px;
+            color: #666;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffeaa7 100%);
+            border: 2px solid #f39c12;
+            border-radius: 6px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .highlight-title {
+            font-weight: bold;
+            font-size: 13px;
+            color: #f39c12;
+            margin-bottom: 5px;
+        }
+
+        .highlight-text {
+            font-size: 11px;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        .content-desc {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .desc-title {
+            font-weight: bold;
+            font-size: 14px;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .desc-text {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+
+        .badge.good {
+            background: #27ae60;
+        }
+
+        .section-icon {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .flow-arrow {
+            font-size: 40px;
+            color: #f39c12;
+            align-self: center;
+        }
+
+        .vertical-arrow {
+            font-size: 40px;
+            color: #f39c12;
+            text-align: center;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">
+            <span>📊 JSON 扁平化处理优化</span>
+        </div>
+        
+        <div class="main-container">
+            <!-- First Row -->
+            <div class="flow-row">
+                <div class="section before-section">
+                    <div class="section-title">📄 原始 JSON</div>
+                    <div class="section-icon">📊</div>
+                    <div class="content-desc">
+                        <div class="desc-title">标准格式</div>
+                        <div class="desc-text">• 多层嵌套结构<br>• 大量缩进和换行<br>• 占用字符数多<br>• RAG 检索效率低</div>
+                    </div>
+                    <div class="highlight-box">
+                        <div class="highlight-title">❌ 问题</div>
+                        <div class="highlight-text">冗余的格式化字符消耗大量 Token，增加 RAG 成本</div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">→</div>
+
+                <div class="section after-section">
+                    <div class="section-title">✅ 扁平化 JSON</div>
+                    <div class="section-icon">🎯</div>
+                    <div class="content-desc">
+                        <div class="desc-title">单行格式</div>
+                        <div class="desc-text">• 每个键值对一行<br>• 去除多余空白<br>• 占用字符数少<br>• RAG 检索精准高效</div>
+                    </div>
+                    <div class="highlight-box">
+                        <div class="highlight-title">✨ 优势</div>
+                        <div class="highlight-text">大幅减少 Token 消耗，提升 RAG 检索效率和准确性</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vertical-arrow">↓</div>
+
+            <!-- Second Row: Process -->
+            <div class="section process-section">
+                <div class="section-title">⚙️ 扁平化处理流程</div>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-icon">📋</div>
+                        <div class="step-title">Dict 处理</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-icon">📝</div>
+                        <div class="step-title">List 处理</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-icon">🔧</div>
+                        <div class="step-title">格式优化</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-icon">✂️</div>
+                        <div class="step-title">压缩输出</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
