@@ -1,0 +1,11 @@
+[project]
+name = "mas-demo"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=1.0.7",
+    "langchain-mcp-adapters>=0.1.13",
+    "langchain-openai>=1.0.3",
+]
