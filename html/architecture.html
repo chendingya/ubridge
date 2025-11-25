@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UBML GraphRAG 分层架构图</title>
+<style>
+html,body{height:100%}
+ body{margin:0;background:#ffffff;color:#1f2937;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Heiti SC,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:40px 24px}
+.title{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.title-badge{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#5b8dff,#2dd1ff);box-shadow:0 8px 24px rgba(45,209,255,.35)}
+.title h1{font-size:30px;letter-spacing:.4px;margin:0;background:linear-gradient(90deg,#0b1324,#1f2937 50%,#334155);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{opacity:.95;font-size:15px;margin:8px 0 24px;color:#334155}
+.diagram{position:relative;display:grid;grid-template-columns:3fr 2fr;gap:18px}
+.stack{display:flex;flex-direction:column;gap:18px}
+ .layer{position:relative;border-radius:16px;padding:16px 16px 18px;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(16,24,40,.06),inset 0 1px 0 rgba(255,255,255,.4)}
+.layer-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.layer-left{display:flex;align-items:center;gap:10px}
+.layer-icon{width:36px;height:36px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:600}
+.layer-title{font-size:18px;font-weight:800;letter-spacing:.2px;color:#0b1324}
+.layer-meta{font-size:13px;color:#475569;font-weight:500}
+.items{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:#ffffff;border:1px solid #d1d5db;box-shadow:0 1px 2px rgba(16,24,40,.08);font-size:14px;color:#0f172a;font-weight:600}
+.tag{font-size:12px;opacity:.95;padding:2px 6px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;color:#0f172a}
+.accent-client{background:linear-gradient(135deg,#4da3ff,#1c6eff)}
+.accent-mcp{background:linear-gradient(135deg,#36c2ff,#1192e8)}
+.accent-integration{background:linear-gradient(135deg,#3be1c1,#007d79)}
+.accent-engine{background:linear-gradient(135deg,#5ce27b,#198038)}
+.accent-storage{background:linear-gradient(135deg,#a385ff,#5d43a5)}
+.accent-config{background:linear-gradient(135deg,#ff78c4,#6f2b57)}
+.border-client{box-shadow:inset 0 0 0 2px rgba(31,98,254,.45)}
+.border-mcp{box-shadow:inset 0 0 0 2px rgba(17,146,232,.45)}
+.border-integration{box-shadow:inset 0 0 0 2px rgba(0,125,121,.5)}
+.border-engine{box-shadow:inset 0 0 0 2px rgba(25,128,56,.5)}
+.border-storage{box-shadow:inset 0 0 0 2px rgba(93,67,165,.5)}
+.border-config{box-shadow:inset 0 0 0 2px rgba(111,43,87,.55)}
+ #connections{position:absolute;inset:0;pointer-events:none;z-index:10}
+ .label-bg{fill:#ffffff;stroke:#e5e7eb;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.1))}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.legend .pill{background:transparent;border-color:rgba(255,255,255,.15)}
+@media(max-width:960px){.diagram{grid-template-columns:1fr}.legend{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="title">
+    <div class="title-badge"></div>
+    <h1>UBML GraphRAG 分层架构图</h1>
+  </div>
+  <div class="subtitle">体现 MCP 标准通信、GraphRAG 子进程集成、LanceDB 向量检索与配置注入等关键特性</div>
+
+  <div class="diagram">
+    <div class="stack">
+      <section class="layer border-client" id="layer-client">
+        <div class="layer-header">
+          <div class="layer-left">
+            <div class="layer-icon accent-client">CL</div>
+            <div>
+              <div class="layer-title">客户端层｜Client Layer</div>
+              <div class="layer-meta">stdio 与 MCP Server 通信</div>
+            </div>
+          </div>
+          <div class="tag">实时交互</div>
+        </div>
+        <div class="items">
+          <div class="pill">VSCode + GitHub Copilot</div>
+          <div class="pill">Cursor Editor</div>
+          <div class="pill">其他 MCP 客户端</div>
+        </div>
+      </section>
+
+      <section class="layer border-mcp" id="layer-mcp">
+        <div class="layer-header">
+          <div class="layer-left">
+            <div class="layer-icon accent-mcp">MCP</div>
+            <div>
+              <div class="layer-title">MCP Server 层｜ubml.py</div>
+              <div class="layer-meta">FastMCP · 工具与资源 · 环境变量</div>
+            </div>
+          </div>
+          <div class="tag">标准协议</div>
+        </div>
+        <div class="items">
+          <div class="pill">GraphRAG 工具</div>
+          <div class="pill">Schema 工具</div>
+          <div class="pill">Reference 工具</div>
+        </div>
+      </section>
+
+      <section class="layer border-integration" id="layer-integration">
+        <div class="layer-header">
+          <div class="layer-left">
+            <div class="layer-icon accent-integration">INT</div>
+            <div>
+              <div class="layer-title">GraphRAG 集成层｜graphrag_wrapper.py</div>
+              <div class="layer-meta">Python 封装 · 子进程管理 · 错误重试 · 缓存控制</div>
+            </div>
+          </div>
+          <div class="tag">稳健封装</div>
+        </div>
+        <div class="items">
+          <div class="pill">超时控制</div>
+          <div class="pill">环境继承</div>
+          <div class="pill">详细日志</div>
+          <div class="pill">索引检查</div>
+        </div>
+      </section>
+
+      <section class="layer border-engine" id="layer-engine">
+        <div class="layer-header">
+          <div class="layer-left">
+            <div class="layer-icon accent-engine">ENG</div>
+            <div>
+              <div class="layer-title">GraphRAG 引擎层</div>
+              <div class="layer-meta">CLI · LLM 与 Embedding · 向量库</div>
+            </div>
+          </div>
+          <div class="tag">RAG 引擎</div>
+        </div>
+        <div class="items">
+          <div class="pill">graphrag CLI</div>
+          <div class="pill">qwen-max（DashScope）</div>
+          <div class="pill">text-embedding-v4</div>
+          <div class="pill">LanceDB 向量库</div>
+          <div class="pill">Local/Global Search</div>
+        </div>
+      </section>
+
+      <section class="layer border-storage" id="layer-storage">
+        <div class="layer-header">
+          <div class="layer-left">
+            <div class="layer-icon accent-storage">STO</div>
+            <div>
+              <div class="layer-title">数据存储层｜src/ubml_graphrag/</div>
+              <div class="layer-meta">输入 · 索引 · 缓存 · 向量索引</div>
+            </div>
+          </div>
+          <div class="tag">高效持久化</div>
+        </div>
+        <div class="items">
+          <div class="pill">input/（Markdown 转换）</div>
+          <div class="pill">output/（GraphRAG 索引）</div>
+          <div class="pill">cache/（查询缓存）</div>
+          <div class="pill">lancedb/（向量索引）</div>
+          <div class="pill">entities.parquet</div>
+          <div class="pill">relationships.parquet</div>
+          <div class="pill">community_reports.parquet</div>
+        </div>
+      </section>
+    </div>
+
+    <section class="layer border-config" id="layer-config">
+      <div class="layer-header">
+        <div class="layer-left">
+          <div class="layer-icon accent-config">CFG</div>
+          <div>
+            <div class="layer-title">源数据与配置</div>
+            <div class="layer-meta">运行时配置与构建时注入</div>
+          </div>
+        </div>
+        <div class="tag">可扩展</div>
+      </div>
+      <div class="items">
+        <div class="pill">schemas/ JSON Schema</div>
+        <div class="pill">references/ 文档</div>
+        <div class="pill">settings.yaml + .env</div>
+        <div class="pill">prompts/ 中文提示词</div>
+        <div class="pill">多模型兼容</div>
+      </div>
+      <div class="legend">
+        <div class="pill"><span class="tag">通信</span> stdio</div>
+        <div class="pill"><span class="tag">调用</span> Python API</div>
+        <div class="pill"><span class="tag">集成</span> subprocess</div>
+        <div class="pill"><span class="tag">数据</span> 读写</div>
+        <div class="pill"><span class="tag">注入</span> 构建/运行时注入</div>
+        <div class="pill"><span class="tag">配置</span> 运行时配置</div>
+      </div>
+    </section>
+
+    <svg id="connections"></svg>
+  </div>
+</div>
+
+<script>
+const connections=[
+  {from:'layer-client',to:'layer-mcp',label:'stdio 通信',color:'#0F62FE'},
+  {from:'layer-mcp',to:'layer-integration',label:'Python API',color:'#1192E8'},
+  {from:'layer-integration',to:'layer-engine',label:'subprocess',color:'#007D79'},
+  {from:'layer-engine',to:'layer-storage',label:'读写',color:'#198038'}
+]
+
+function midTop(el){const r=el.getBoundingClientRect();const p=svg.getBoundingClientRect();return{ x:r.left+r.width/2-p.left, y:r.top-p.top }}
+function midBottom(el){const r=el.getBoundingClientRect();const p=svg.getBoundingClientRect();return{ x:r.left+r.width/2-p.left, y:r.bottom-p.top }}
+function midLeft(el){const r=el.getBoundingClientRect();const p=svg.getBoundingClientRect();return{ x:r.left-p.left, y:r.top+r.height/2-p.top }}
+function midRight(el){const r=el.getBoundingClientRect();const p=svg.getBoundingClientRect();return{ x:r.right-p.left, y:r.top+r.height/2-p.top }}
+function makeMarker(svg){
+  const defs=document.createElementNS('http://www.w3.org/2000/svg','defs');
+  const marker=document.createElementNS('http://www.w3.org/2000/svg','marker');
+  marker.setAttribute('id','arrow');
+  marker.setAttribute('viewBox','0 0 10 10');
+  marker.setAttribute('refX','10');
+  marker.setAttribute('refY','5');
+  marker.setAttribute('markerWidth','8');
+  marker.setAttribute('markerHeight','8');
+  marker.setAttribute('orient','auto-start-reverse');
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d','M 0 0 L 10 5 L 0 10 z');
+  p.setAttribute('fill','#9fb3ff');
+  marker.appendChild(p);
+  defs.appendChild(marker);
+  svg.appendChild(defs);
+}
+function draw(){
+  if(window.innerWidth<960){svg.innerHTML='';return}
+  svg.innerHTML='';
+  makeMarker(svg);
+  connections.forEach(c=>{
+    const from=document.getElementById(c.from);
+    const to=document.getElementById(c.to);
+    if(!from||!to)return;
+    const s=midBottom(from);
+    const e=midTop(to);
+    const dy=Math.max(40,(e.y-s.y)/2);
+    const ctrl1={x:s.x,y:s.y+dy};
+    const ctrl2={x:e.x,y:e.y-dy};
+    const d=`M ${s.x},${s.y} C ${ctrl1.x},${ctrl1.y} ${ctrl2.x},${ctrl2.y} ${e.x},${e.y}`;
+    
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',d);
+    path.setAttribute('fill','none');
+    path.setAttribute('stroke',c.color);
+    path.setAttribute('stroke-width','2.4');
+    path.setAttribute('marker-end','url(#arrow)');
+    path.setAttribute('opacity','0.95');
+    svg.appendChild(path);
+    
+    // 改用偏移到箭头左侧的方式显示标签
+    const mx=(s.x+e.x)/2;const my=(s.y+e.y)/2;
+    
+    // 背景矩形
+    const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    rect.setAttribute('x',mx+15);
+    rect.setAttribute('y',my-14);
+    rect.setAttribute('width','90');
+    rect.setAttribute('height','24');
+    rect.setAttribute('rx','12');
+    rect.setAttribute('fill','#ffffff');
+    rect.setAttribute('stroke',c.color);
+    rect.setAttribute('stroke-width','2');
+    rect.setAttribute('opacity','0.95');
+    rect.setAttribute('filter','drop-shadow(0 2px 6px rgba(0,0,0,0.15))');
+    svg.appendChild(rect);
+    
+    // 标签文字
+    const label=document.createElementNS('http://www.w3.org/2000/svg','text');
+    label.setAttribute('x',mx+60);
+    label.setAttribute('y',my+4);
+    label.setAttribute('text-anchor','middle');
+    label.setAttribute('font-size','12');
+    label.setAttribute('fill',c.color);
+    label.setAttribute('style','font-weight:700;pointer-events:none');
+    label.textContent=c.label;
+    svg.appendChild(label);
+  })
+}
+const svg=document.getElementById('connections');
+function resize(){const root=document.querySelector('.diagram');const r=root.getBoundingClientRect();svg.setAttribute('width',r.width);svg.setAttribute('height',r.height);svg.style.width=r.width+'px';svg.style.height=r.height+'px';svg.style.left=root.offsetLeft+'px';svg.style.top=root.offsetTop+'px';draw();}
+window.addEventListener('load',resize);window.addEventListener('resize',resize)
+</script>
+</body>
+</html>

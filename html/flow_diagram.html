@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UBML GraphRAG 系统流程图</title>
+<style>
+html,body{height:100%;margin:0;padding:0;background:#f8fafc;color:#1f2937;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Heiti SC,sans-serif}
+.wrap{max-width:1400px;margin:0 auto;padding:40px 24px}
+.title{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.title-badge{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#5b8dff,#2dd1ff);box-shadow:0 8px 24px rgba(45,209,255,.35)}
+.title h1{font-size:32px;letter-spacing:.4px;margin:0;background:linear-gradient(90deg,#0b1324,#1f2937 50%,#334155);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{opacity:.95;font-size:16px;margin:8px 0 32px;color:#334155}
+
+/* 流程图容器 */
+.flow-container{position:relative;min-height:800px;background:#ffffff;border-radius:20px;padding:40px;box-shadow:0 10px 40px rgba(0,0,0,.08);border:1px solid #e5e7eb}
+
+/* 层样式 */
+.layer{position:relative;margin-bottom:60px;padding:24px;border-radius:16px;background:#ffffff;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(16,24,40,.06)}
+.layer-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #f1f5f9}
+.layer-title{font-size:20px;font-weight:800;color:#0b1324;display:flex;align-items:center;gap:12px}
+.layer-title::before{content:'';width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#5b8dff,#2dd1ff)}
+.layer-meta{font-size:14px;color:#64748b;font-weight:500}
+.layer-tag{font-size:12px;padding:4px 12px;border-radius:20px;background:#f1f5f9;color:#475569;font-weight:600}
+
+/* 组件网格 */
+.components-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.component{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;transition:all .2s ease}
+.component:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.component-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.component-name{font-size:16px;font-weight:700;color:#0f172a}
+.component-type{font-size:12px;padding:2px 8px;border-radius:8px;background:#e2e8f0;color:#475569}
+.component-desc{font-size:14px;color:#64748b;line-height:1.5}
+.component-meta{display:flex;gap:12px;margin-top:12px;font-size:12px;color:#94a3b8}
+
+/* 连接线 */
+.connector{position:absolute;height:40px;width:2px;background:linear-gradient(to bottom,#5b8dff,#2dd1ff);left:50%;transform:translateX(-50%)}
+.connector::before{content:'';position:absolute;top:-8px;left:-4px;width:10px;height:10px;border-radius:50%;background:#5b8dff}
+.connector::after{content:'';position:absolute;bottom:-8px;left:-4px;width:10px;height:10px;border-radius:50%;background:#2dd1ff}
+
+/* 数据流标签 */
+.data-flow{position:absolute;background:#ffffff;padding:8px 16px;border-radius:20px;border:1px solid #e2e8f0;font-size:12px;font-weight:600;color:#334155;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:10}
+
+/* 响应式 */
+@media(max-width:1200px){.components-grid{grid-template-columns:1fr}.flow-container{padding:24px}}
+@media(max-width:768px){.wrap{padding:20px}.flow-container{padding:16px}.layer{padding:16px}}
+
+/* 颜色主题 */
+.layer-client{background:linear-gradient(135deg,#f0f9ff,#e0f2fe)}
+.layer-mcp{background:linear-gradient(135deg,#fff7ed,#ffedd5)}
+.layer-integration{background:linear-gradient(135deg,#f0fdf4,#dcfce7)}
+.layer-engine{background:linear-gradient(135deg,#fef7ff,#f3e8ff)}
+.layer-storage{background:linear-gradient(135deg,#fefce8,#fef9c3)}
+.layer-source{background:linear-gradient(135deg,#f1f5f9,#f8fafc)}
+
+/* 动画 */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.layer{animation:fadeInUp .6s ease}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="title">
+    <div class="title-badge"></div>
+    <h1>UBML GraphRAG 系统流程图</h1>
+  </div>
+  <div class="subtitle">展示从客户端到数据存储的完整数据流和组件交互</div>
+
+  <div class="flow-container">
+    <!-- 客户端层 -->
+    <section class="layer layer-client">
+      <div class="layer-header">
+        <div>
+          <div class="layer-title">客户端层 (Client Layer)</div>
+          <div class="layer-meta">AI 开发工具通过 stdio 与 MCP Server 通信</div>
+        </div>
+        <div class="layer-tag">实时交互</div>
+      </div>
+      <div class="components-grid">
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">VSCode + GitHub Copilot</div>
+            <div class="component-type">IDE</div>
+          </div>
+          <div class="component-desc">主要开发环境，通过 MCP 协议与后端通信</div>
+          <div class="component-meta">
+            <span>stdio 通信</span>
+            <span>JSON-RPC 2.0</span>
+          </div>
+        </div>
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">Cursor Editor</div>
+            <div class="component-type">AI 编辑器</div>
+          </div>
+          <div class="component-desc">AI 原生代码编辑器，支持 MCP 协议</div>
+          <div class="component-meta">
+            <span>MCP 客户端</span>
+            <span>实时响应</span>
+          </div>
+        </div>
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">其他 MCP 客户端</div>
+            <div class="component-type">兼容工具</div>
+          </div>
+          <div class="component-desc">支持 MCP 协议的任何 AI 开发工具</div>
+          <div class="component-meta">
+            <span>协议兼容</span>
+            <span>标准接口</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector" style="top:280px;"></div>
+    <div class="data-flow" style="top:300px;left:50%;transform:translateX(-50%);">MCP Protocol (stdio)</div>
+
+    <!-- MCP Server 层 -->
+    <section class="layer layer-mcp" style="margin-top:80px;">
+      <div class="layer-header">
+        <div>
+          <div class="layer-title">MCP Server 层 (ubml.py)</div>
+          <div class="layer-meta">FastMCP 服务器，提供 10 个工具和 5 个资源</div>
+        </div>
+        <div class="layer-tag">标准协议</div>
+      </div>
+      <div class="components-grid">
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">GraphRAG Tools</div>
+            <div class="component-type">工具集</div>
+          </div>
+          <div class="component-desc">向量检索、知识图谱查询、状态查询、重建索引</div>
+          <div class="component-meta">
+            <span>4 个工具</span>
+            <span>Python API</span>
+          </div>
+        </div>
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">Schema Tools</div>
+            <div class="component-type">工具集</div>
+          </div>
+          <div class="component-desc">列出、读取、验证、搜索 JSON Schema 文件</div>
+          <div class="component-meta">
+            <span>4 个工具</span>
+            <span>直接访问</span>
+          </div>
+        </div>
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">Reference Tools</div>
+            <div class="component-type">工具集</div>
+          </div>
+          <div class="component-desc">列出和读取参考文档，支持 Markdown 格式</div>
+          <div class="component-meta">
+            <span>2 个工具</span>
+            <span>文档管理</span>
+          </div>
+        </div>
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">Resources & Prompts</div>
+            <div class="component-type">资源管理</div>
+          </div>
+          <div class="component-desc">知识库状态资源、中文提示词模板</div>
+          <div class="component-meta">
+            <span>5 个资源</span>
+            <span>2 个提示</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector" style="top:580px;"></div>
+    <div class="data-flow" style="top:600px;left:50%;transform:translateX(-50%);">Python API 调用</div>
+
+    <!-- GraphRAG 集成层 -->
+    <section class="layer layer-integration" style="margin-top:80px;">
+      <div class="layer-header">
+        <div>
+          <div class="layer-title">GraphRAG 集成层 (graphrag_wrapper.py)</div>
+          <div class="layer-meta">封装 GraphRAG CLI 调用，管理子进程生命周期</div>
+        </div>
+        <div class="layer-tag">稳健封装</div>
+      </div>
+      <div class="components-grid">
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">子进程管理</div>
+            <div class="component-type">核心功能</div>
+          </div>
+          <div class="component-desc">使用 subprocess 调用 graphrag.exe，设置超时和错误处理</div>
+          <div class="component-meta">
+            <span>stdin=DEVNULL</span>
+            <span>5 分钟超时</span>
+          </div>
+        </div>
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">环境变量继承</div>
+            <div class="component-type">配置管理</div>
+          </div>
+          <div class="component-desc">确保 DASHSCOPE_API_KEY 等环境变量正确传递</div>
+          <div class="component-meta">
+            <span>env.copy()</span>
+            <span>API Key 安全</span>
+          </div>
+        </div>
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">索引检查</div>
+            <div class="component-type">状态管理</div>
+          </div>
+          <div class="component-desc">查询前验证索引文件是否存在，避免无效调用</div>
+          <div class="component-meta">
+            <span>自动检测</span>
+            <span>错误预防</span>
+          </div>
+        </div>
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">详细日志</div>
+            <div class="component-type">监控调试</div>
+          </div>
+          <div class="component-desc">记录命令执行、耗时、stdout/stderr 片段</div>
+          <div class="component-meta">
+            <span>DEBUG 级别</span>
+            <span>故障排查</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector" style="top:880px;"></div>
+    <div class="data-flow" style="top:900px;left:50%;transform:translateX(-50%);">subprocess + env</div>
+
+    <!-- GraphRAG 引擎层 -->
+    <section class="layer layer-engine" style="margin-top:80px;">
+      <div class="layer-header">
+        <div>
+          <div class="layer-title">GraphRAG 引擎层</div>
+          <div class="layer-meta">graphrag.exe CLI，集成阿里云百炼 LLM 和向量模型</div>
+        </div>
+        <div class="layer-tag">RAG 引擎</div>
+      </div>
+      <div class="components-grid">
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">graphrag CLI</div>
+            <div class="component-type">命令行工具</div>
+          </div>
+          <div class="component-desc">Microsoft GraphRAG 核心引擎，支持本地和全局搜索</div>
+          <div class="component-meta">
+            <span>v0.3.0+</span>
+            <span>中文优化</span>
+          </div>
+        </div>
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">阿里云百炼 LLM</div>
+            <div class="component-type">大语言模型</div>
+          </div>
+          <div class="component-desc">qwen-max 模型，用于实体提取、关系识别、答案生成</div>
+          <div class="component-meta">
+            <span>60k Token/分钟</span>
+            <span>60 请求/分钟</span>
+          </div>
+        </div>
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">文本嵌入模型</div>
+            <div class="component-type">向量模型</div>
+          </div>
+          <div class="component-desc">text-embedding-v4，生成 1536 维向量，支持语义搜索</div>
+          <div class="component-meta">
+            <span>10 个/批次</span>
+            <span>8192 Token/请求</span>
+          </div>
+        </div>
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">LanceDB 向量库</div>
+            <div class="component-type">向量数据库</div>
+          </div>
+          <div class="component-desc">存储实体、文本块、社区的向量表示，支持快速相似度搜索</div>
+          <div class="component-meta">
+            <span>本地存储</span>
+            <span>高性能检索</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector" style="top:1180px;"></div>
+    <div class="data-flow" style="top:1200px;left:50%;transform:translateX(-50%);">数据读写</div>
+
+    <!-- 数据存储层 -->
+    <section class="layer layer-storage" style="margin-top:80px;">
+      <div class="layer-header">
+        <div>
+          <div class="layer-title">数据存储层 (src/ubml_graphrag/)</div>
+          <div class="layer-meta">输入数据、GraphRAG 索引、向量数据库和缓存</div>
+        </div>
+        <div class="layer-tag">高效持久化</div>
+      </div>
+      <div class="components-grid">
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">输入数据 (input/)</div>
+            <div class="component-type">原始数据</div>
+          </div>
+          <div class="component-desc">从 schemas/ 转换的 Markdown 文档和复制的参考文档</div>
+          <div class="component-meta">
+            <span>55 个文档</span>
+            <span>UTF-8-sig 编码</span>
+          </div>
+        </div>
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">GraphRAG 索引 (output/)</div>
+            <div class="component-type">索引数据</div>
+          </div>
+          <div class="component-desc">597 个实体、1122 个关系、103 个社区的索引文件</div>
+          <div class="component-meta">
+            <span>Parquet 格式</span>
+            <span>社区检测</span>
+          </div>
+        </div>
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">向量数据库 (lancedb/)</div>
+            <div class="component-type">向量存储</div>
+          </div>
+          <div class="component-desc">存储实体描述、文本块文本、社区内容的向量索引</div>
+          <div class="component-meta">
+            <span>3 个向量表</span>
+            <span>相似度搜索</span>
+          </div>
+        </div>
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">缓存系统 (cache/)</div>
+            <div class="component-type">性能优化</div>
+          </div>
+          <div class="component-desc">SQLite 和 JSON 缓存，减少重复 API 调用和计算</div>
+          <div class="component-meta">
+            <span>嵌入缓存</span>
+            <span>LLM 响应缓存</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 源数据层 -->
+    <section class="layer layer-source" style="margin-top:80px;">
+      <div class="layer-header">
+        <div>
+          <div class="layer-title">源数据层</div>
+          <div class="layer-meta">构建时注入的原始 Schema 和参考文档</div>
+        </div>
+        <div class="layer-tag">构建时注入</div>
+      </div>
+      <div class="components-grid">
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">JSON Schema (schemas/)</div>
+            <div class="component-type">组件定义</div>
+          </div>
+          <div class="component-desc">60+ 个 UBML 组件、属性、事件的 JSON Schema 定义文件</div>
+          <div class="component-meta">
+            <span>结构化数据</span>
+            <span>自动转换</span>
+          </div>
+        </div>
+        <div class="component">
+          <div class="component-header">
+            <div class="component-name">参考文档 (references/)</div>
+            <div class="component-type">文档资料</div>
+          </div>
+          <div class="component-desc">组件参考文档、API 文档、设计模式等 Markdown 文档</div>
+          <div class="component-meta">
+            <span>Markdown 格式</span>
+            <span>直接复制</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 性能指标 -->
+  <div style="margin-top:60px;background:#ffffff;border-radius:16px;padding:32px;box-shadow:0 6px 18px rgba(16,24,40,.06);border:1px solid #e5e7eb">
+    <h3 style="margin:0 0 24px 0;font-size:20px;color:#0b1324;display:flex;align-items:center;gap:12px;">
+      <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#5b8dff,#2dd1ff)"></span>
+      性能指标
+    </h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;">
+      <div style="text-align:center;padding:20px;background:#f8fafc;border-radius:12px;">
+        <div style="font-size:24px;font-weight:800;color:#0f172a;">30-50s</div>
+        <div style="font-size:14px;color:#64748b;">Local Search 耗时</div>
+      </div>
+      <div style="text-align:center;padding:20px;background:#f8fafc;border-radius:12px;">
+        <div style="font-size:24px;font-weight:800;color:#0f172a;">50-80s</div>
+        <div style="font-size:14px;color:#64748b;">Global Search 耗时</div>
+      </div>
+      <div style="text-align:center;padding:20px;background:#f8fafc;border-radius:12px;">
+        <div style="font-size:24px;font-weight:800;color:#0f172a;">597</div>
+        <div style="font-size:14px;color:#64748b;">实体数量</div>
+      </div>
+      <div style="text-align:center;padding:20px;background:#f8fafc;border-radius:12px;">
+        <div style="font-size:24px;font-weight:800;color:#0f172a;">1122</div>
+        <div style="font-size:14px;color:#64748b;">关系数量</div>
+      </div>
+      <div style="text-align:center;padding:20px;background:#f8fafc;border-radius:12px;">
+        <div style="font-size:24px;font-weight:800;color:#0f172a;">55</div>
+        <div style="font-size:14px;color:#64748b;">文档数量</div>
+      </div>
+      <div style="text-align:center;padding:20px;background:#f8fafc;border-radius:12px;">
+        <div style="font-size:24px;font-weight:800;color:#0f172a;">103</div>
+        <div style="font-size:14px;color:#64748b;">社区数量</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// 添加滚动动画效果
+document.addEventListener('DOMContentLoaded', function() {
+  const layers = document.querySelectorAll('.layer');
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, {
+    threshold: 0.1
+  });
+
+  layers.forEach(layer => {
+    layer.style.opacity = '0';
+    layer.style.transform = 'translateY(20px)';
+    layer.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(layer);
+  });
+});
+</script>
+</body>
+</html>
